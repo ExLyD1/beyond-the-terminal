@@ -205,6 +205,23 @@ BEGIN
     ('Reply drafts from the knowledge base', 'blocked', sara, opencode, 3),
     ('Test with 50 real tenant emails', 'todo', lena, NULL, 4);
 
+  -- Extra issues from a previous Replan (for example "SMS notifications")
+  -- leave the default board so a fresh seed is the four issues below.
+  UPDATE issue
+  SET status = 'cancelled', updated_at = now()
+  WHERE workspace_id = ws
+    AND project_id = proj
+    AND title NOT IN (
+      'Connect the shared mailbox',
+      'Sort incoming tenant emails',
+      'Reply drafts from the knowledge base',
+      'Test with 50 real tenant emails'
+    )
+    AND status IS DISTINCT FROM 'cancelled';
+
+  DELETE FROM client_change
+  WHERE workspace_id = ws AND project_id = proj;
+
   FOR rec IN SELECT * FROM demo_issue ORDER BY position LOOP
     SELECT i.id INTO demo_issue_id
     FROM issue i
@@ -229,7 +246,14 @@ BEGIN
           WHEN rec.agent IS NULL THEN '{}'::jsonb
           ELSE jsonb_build_object('demo_agent_id', rec.agent::text)
         END
-      );
+      )
+      RETURNING id INTO demo_issue_id;
+
+      IF rec.title = 'Test with 50 real tenant emails' THEN
+        UPDATE issue
+        SET description = 'Post a short progress note on this task. Do not wait for a mailbox export.'
+        WHERE id = demo_issue_id;
+      END IF;
     ELSE
       UPDATE issue
       SET status = rec.status,
@@ -237,10 +261,17 @@ BEGIN
           assignee_id = rec.assignee,
           project_id = proj,
           position = rec.position,
-          metadata = CASE
-            WHEN rec.agent IS NULL THEN metadata - 'demo_agent_id'
-            ELSE jsonb_set(metadata, '{demo_agent_id}', to_jsonb(rec.agent::text), true)
+          description = CASE
+            WHEN rec.title = 'Test with 50 real tenant emails' THEN
+              'Post a short progress note on this task. Do not wait for a mailbox export.'
+            ELSE description
           END,
+          metadata = (
+            CASE
+              WHEN rec.agent IS NULL THEN metadata - 'demo_agent_id'
+              ELSE jsonb_set(metadata, '{demo_agent_id}', to_jsonb(rec.agent::text), true)
+            END
+          ) - 'impact_reason' - 'scope_note',
           updated_at = now()
       WHERE id = demo_issue_id;
     END IF;
@@ -276,18 +307,29 @@ BEGIN
 
   IF qid IS NULL THEN
     INSERT INTO comment (issue_id, workspace_id, author_type, author_id, content, type, question)
-    VALUES (demo_issue_id, ws, 'agent', opencode, question_text, 'comment', question_payload);
-  ELSIF NOT EXISTS (
-    SELECT 1 FROM comment c WHERE c.id = qid AND c.question_answered_at IS NOT NULL
-  ) THEN
+    VALUES (demo_issue_id, ws, 'agent', opencode, question_text, 'comment', question_payload)
+    RETURNING id INTO qid;
+  ELSE
     UPDATE comment
     SET author_type = 'agent',
         author_id = opencode,
         content = question_text,
         question = question_payload,
+        question_answer = NULL,
+        question_answered_at = NULL,
+        question_answer_comment_id = NULL,
+        deleted_at = NULL,
         updated_at = now()
     WHERE id = qid;
   END IF;
+
+  -- Hide leftover answers and impact comments so the open question is the
+  -- only comment on Sara's task after a fresh seed.
+  UPDATE comment
+  SET deleted_at = now(), updated_at = now()
+  WHERE issue_id = demo_issue_id
+    AND id IS DISTINCT FROM qid
+    AND deleted_at IS NULL;
 END $$;
 
 COMMIT;
