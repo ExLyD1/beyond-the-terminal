@@ -8,10 +8,10 @@
     "no_agent_action": "Nuevo agente"
   },
   "fab": {
-    "running": "Multica está trabajando...",
+    "running": "Ripplan está trabajando...",
     "unread_one": "{{count}} chat sin leer",
     "unread_other": "{{count}} chats sin leer",
-    "default": "Pregunta a Multica"
+    "default": "Pregunta a Ripplan"
   },
   "bar": {
     "history": "Historial de chats",

@@ -8,10 +8,10 @@
     "no_agent_action": "Новый агент"
   },
   "fab": {
-    "running": "Multica работает...",
+    "running": "Ripplan работает...",
     "unread_one": "{{count}} непрочитанный чат",
     "unread_other": "{{count}} непрочитанных чата",
-    "default": "Спросить Multica",
+    "default": "Спросить Ripplan",
     "unread_few": "{{count}} непрочитанных чата",
     "unread_many": "{{count}} непрочитанных чатов"
   },

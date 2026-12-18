@@ -5,60 +5,60 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
   demo: jaDemoCopy,
   meta: {
     home: {
-      title: "Multica — コーディングエージェントのためのチームワークスペース",
+      title: "Ripplan — コーディングエージェントのためのチームワークスペース",
       description:
         "コーディングエージェントのためのチームワークスペース。Antigravity、Claude Code、Codex などを 1 つの共有ボードにつなぎ、定期的な開発作業とレビューをチームで進めます。",
-      ogTitle: "Multica — コーディングエージェントのためのチームワークスペース",
+      ogTitle: "Ripplan — コーディングエージェントのためのチームワークスペース",
       ogDescription: "チームと使い慣れたコーディングエージェントのための共有ボード。クラウドでもセルフホストでも。",
     },
     about: {
       title: "会社概要",
       description:
-        "Multica（Multiplexed Information and Computing Agent）について。ソース公開の、コーディングエージェントのためのチームワークスペースです。",
-      ogTitle: "Multica について",
-      ogDescription: "Multica が生まれた経緯と、コーディングエージェントのためのチームワークスペースをつくる理由。",
+        "Ripplan（Multiplexed Information and Computing Agent）について。ソース公開の、コーディングエージェントのためのチームワークスペースです。",
+      ogTitle: "Ripplan について",
+      ogDescription: "Ripplan が生まれた経緯と、コーディングエージェントのためのチームワークスペースをつくる理由。",
     },
     changelog: {
       title: "変更履歴",
-      description: "Multica の最新情報。新機能、改善、修正をまとめています。",
-      ogTitle: "変更履歴 | Multica",
-      ogDescription: "Multica の最新のアップデートとリリース。",
+      description: "Ripplan の最新情報。新機能、改善、修正をまとめています。",
+      ogTitle: "変更履歴 | Ripplan",
+      ogDescription: "Ripplan の最新のアップデートとリリース。",
     },
     contactSales: {
       title: "営業に問い合わせる",
-      description: "開発チームとコーディングエージェントをひとつのワークスペースにまとめる導入について、Multica チームにご相談ください。",
-      ogTitle: "営業に問い合わせる — Multica",
+      description: "開発チームとコーディングエージェントをひとつのワークスペースにまとめる導入について、Ripplan チームにご相談ください。",
+      ogTitle: "営業に問い合わせる — Ripplan",
       ogDescription: "チームについて教えてください。3 営業日以内にご返信します。",
     },
     download: {
-      title: "Multica をダウンロード",
-      description: "macOS、Windows、Linux 版の Multica をダウンロード。サーバーやリモート開発環境には CLI をインストールできます。",
-      ogTitle: "Multica をダウンロード",
-      ogDescription: "デーモン同梱の Multica デスクトップアプリを入手するか、サーバーやリモート開発環境に CLI をインストールしましょう。",
+      title: "Ripplan をダウンロード",
+      description: "macOS、Windows、Linux 版の Ripplan をダウンロード。サーバーやリモート開発環境には CLI をインストールできます。",
+      ogTitle: "Ripplan をダウンロード",
+      ogDescription: "デーモン同梱の Ripplan デスクトップアプリを入手するか、サーバーやリモート開発環境に CLI をインストールしましょう。",
     },
     licensing: {
       title: "ライセンス",
-      description: "Multica を無料で使える場合と商用ライセンスが必要な場合を、よくあるケースで説明します。",
-      ogTitle: "ライセンス — Multica",
-      ogDescription: "組織内でのセルフホストは無料です。Multica をホスティングサービスとして他者に提供するには商用ライセンスが必要です。",
+      description: "Ripplan を無料で使える場合と商用ライセンスが必要な場合を、よくあるケースで説明します。",
+      ogTitle: "ライセンス — Ripplan",
+      ogDescription: "組織内でのセルフホストは無料です。Ripplan をホスティングサービスとして他者に提供するには商用ライセンスが必要です。",
     },
     pricing: {
       title: "料金",
       description: "小さなチームは無料。Pro と Business はメンバー単位、Enterprise はセキュリティとセルフホスト向け。エージェントはどのプランでも無制限です。",
-      ogTitle: "料金 — Multica",
+      ogTitle: "料金 — Ripplan",
       ogDescription: "支払うのはチームの人数分。エージェントは使い放題。",
     },
     privacy: {
       title: "プライバシーポリシー",
-      description: "Multica が multica.ai と Multica Cloud で個人情報をどのように収集、利用、保護するか。",
-      ogTitle: "プライバシーポリシー — Multica",
-      ogDescription: "Multica が個人情報をどのように収集、利用、保護するか。",
+      description: "Ripplan が multica.ai と Ripplan Cloud で個人情報をどのように収集、利用、保護するか。",
+      ogTitle: "プライバシーポリシー — Ripplan",
+      ogDescription: "Ripplan が個人情報をどのように収集、利用、保護するか。",
     },
     terms: {
       title: "利用規約",
-      description: "multica.ai でホストされている Multica サービスの利用に適用される規約。",
-      ogTitle: "利用規約 — Multica",
-      ogDescription: "ホスト型の Multica サービスの利用に適用される規約。",
+      description: "multica.ai でホストされている Ripplan サービスの利用に適用される規約。",
+      ogTitle: "利用規約 — Ripplan",
+      ogDescription: "ホスト型の Ripplan サービスの利用に適用される規約。",
     },
   },
   site: {
@@ -85,7 +85,7 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       terms: "利用規約",
     },
     header: {
-      home: "Multica ホーム",
+      home: "Ripplan ホーム",
       navigation: "メインナビゲーション",
       docs: "ドキュメント",
       menu: "メニュー",
@@ -98,11 +98,11 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       tagline: "コーディングエージェントのためのチームワークスペース。",
       navigation: "フッター",
       language: "言語",
-      copyright: "© {year} Multica. All rights reserved.",
+      copyright: "© {year} Ripplan. All rights reserved.",
       starTurns: "みんなでこの星を {count} 回転させました",
     },
     localeSuggestion: {
-      message: "Multica は日本語でもご覧いただけます。",
+      message: "Ripplan は日本語でもご覧いただけます。",
       action: "日本語で表示",
       dismiss: "閉じる",
     },
@@ -127,7 +127,7 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
           label: "機能をリリース",
           short: "リリース",
           description:
-            "ワークフローで動く Multica のプロジェクトボード。タスクが仕様、実装、コードレビュー、承認、リリース済みと進み、計画エージェント、コーディングエージェント、レビューエージェント、チームメンバーへ順に引き継がれます",
+            "ワークフローで動く Ripplan のプロジェクトボード。タスクが仕様、実装、コードレビュー、承認、リリース済みと進み、計画エージェント、コーディングエージェント、レビューエージェント、チームメンバーへ順に引き継がれます",
         },
         triage: {
           label: "バグの仕分けと修正",
@@ -143,14 +143,14 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
         },
       },
     },
-    logoWall: { title: "これらの企業や大学の人たちが Multica を利用中" },
+    logoWall: { title: "これらの企業や大学の人たちが Ripplan を利用中" },
     features: {
       title: "コーディングエージェントで開発するチームのために",
       items: {
         runtimes: {
           title: "チームのマシンやサーバーをそのまま接続",
           body: "コマンドひとつでノート PC やチームサーバーをつなぐと、Antigravity、Claude Code、Codex などのツールを自動検出。マネージドなクラウドサンドボックスも近日公開予定です。",
-          alt: "ランタイムのページ。2 台のチームマシンと自動検出されたコーディングツール、近日公開の Multica Cloud が並んでいる",
+          alt: "ランタイムのページ。2 台のチームマシンと自動検出されたコーディングツール、近日公開の Ripplan Cloud が並んでいる",
         },
         workflows: {
           title: "ワークフローが、すべてのステップを引き継ぐ",
@@ -160,7 +160,7 @@ export const jaSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
         chat: {
           title: "チャットでエージェントにメンション",
           body: "Slack、Lark、DingTalk、WeCom、WeChat、Telegram から。エージェントがスレッドを読み、タスクを作って作業を始めます。",
-          alt: "チームのチャットチャンネル。Mia がエクスポートの失敗について Backend Agent にメンションし、エージェントが作成して対応中の Multica タスクへのリンク付きで返信している",
+          alt: "チームのチャットチャンネル。Mia がエクスポートの失敗について Backend Agent にメンションし、エージェントが作成して対応中の Ripplan タスクへのリンク付きで返信している",
         },
         autopilots: {
           title: "オートパイロットがバックグラウンドで定期チェック",

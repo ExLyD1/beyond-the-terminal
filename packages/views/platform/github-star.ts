@@ -127,7 +127,7 @@ function normalizeStatus(raw: unknown): GithubStarStatus {
 
 /**
  * Probes whether the user's local GitHub CLI is authenticated and has already
- * starred Multica. Prefers Desktop IPC directly; on Web, relays through the
+ * starred Ripplan. Prefers Desktop IPC directly; on Web, relays through the
  * signed-in user's own online local daemon (returning `"unavailable"` cleanly
  * when no personal local daemon is online).
  *

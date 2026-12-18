@@ -296,7 +296,7 @@
     "workspace_missing_title": "Could not find that workspace",
     "workspace_missing_description": "You came back from Stripe, but this workspace is no longer available to you — it may have been removed, or your access changed. Open Billing in the workspace you expected to check the current state.",
     "retry": "Try again",
-    "go_to_app": "Go to Multica"
+    "go_to_app": "Go to Ripplan"
   },
   "paid_feature": {
     "read_only": "You can still remove, but adding needs an upgrade.",
@@ -396,7 +396,7 @@
   },
   "launch": {
     "eyebrow": "Free · Pro · Business",
-    "headline": "Introducing Multica plans",
+    "headline": "Introducing Ripplan plans",
     "subtitle": "Your workspace is on Free — agents and runtimes stay unlimited.",
     "trial_title_one": "Try Business free for {{count}} day",
     "trial_title_other": "Try Business free for {{count}} days",

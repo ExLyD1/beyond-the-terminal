@@ -893,7 +893,7 @@ describe("McpConfigTab effective set", () => {
     renderTab({ mcp_config: null }, vi.fn(), onlineRuntime);
 
     expect(
-      await screen.findByText("Overridden by Multica"),
+      await screen.findByText("Overridden by Ripplan"),
     ).toBeInTheDocument();
   });
 
@@ -909,11 +909,11 @@ describe("McpConfigTab effective set", () => {
     // "fetch" renders twice — once as the (disabled) assignment, once as the
     // runtime's own server — which is exactly the state under test.
     await waitFor(() => expect(screen.getAllByText("fetch")).toHaveLength(2));
-    expect(screen.queryByText("Overridden by Multica")).toBeNull();
+    expect(screen.queryByText("Overridden by Ripplan")).toBeNull();
   });
 
   // Antigravity keeps its own server on a name clash and the daemon fails
-  // the run, so the badge must not promise that Multica's server wins.
+  // the run, so the badge must not promise that Ripplan's server wins.
   it("marks a same-named Antigravity runtime server as a conflict", async () => {
     mockRuntimeCapabilities.mockResolvedValue({
       mcpSupported: true,
@@ -926,7 +926,7 @@ describe("McpConfigTab effective set", () => {
     );
 
     expect(await screen.findByText("Name conflict")).toBeInTheDocument();
-    expect(screen.queryByText("Overridden by Multica")).toBeNull();
+    expect(screen.queryByText("Overridden by Ripplan")).toBeNull();
     expect(
       screen.getByText(/Antigravity loads these servers on every run/),
     ).toBeInTheDocument();

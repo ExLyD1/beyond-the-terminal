@@ -290,7 +290,7 @@
     "workspace_missing_title": "워크스페이스를 찾을 수 없습니다",
     "workspace_missing_description": "Stripe에서 돌아왔지만 이 워크스페이스를 사용할 수 없습니다. 삭제되었거나 접근 권한이 변경되었을 수 있습니다. 원하는 워크스페이스의 결제 페이지에서 현재 상태를 확인해 주세요.",
     "retry": "다시 시도",
-    "go_to_app": "Multica로 이동"
+    "go_to_app": "Ripplan로 이동"
   },
   "paid_feature": {
     "read_only": "제거는 할 수 있지만, 추가하려면 업그레이드가 필요합니다.",
@@ -384,7 +384,7 @@
   },
   "launch": {
     "eyebrow": "Free · Pro · Business",
-    "headline": "Multica 요금제를 소개합니다",
+    "headline": "Ripplan 요금제를 소개합니다",
     "subtitle": "이 워크스페이스는 Free 요금제입니다. 에이전트와 런타임은 계속 무제한입니다.",
     "trial_title_other": "Business {{count}}일 무료 체험",
     "trial_body": "카드가 필요 없습니다. 비공개 프로젝트와 멤버 단위 접근 권한이 포함됩니다.",

@@ -447,7 +447,7 @@
         "description": "打开或关闭悬浮聊天窗，打开时自动聚焦输入框。"
       },
       "newChat": {
-        "label": "问 Multica",
+        "label": "问 Ripplan",
         "description": "在悬浮聊天窗里开始新对话。"
       },
       "findInIssue": {
@@ -644,7 +644,7 @@
   "chat": {
     "floating_label": "悬浮聊天窗",
     "floating_hint": "在每个页面显示悬浮聊天按钮。",
-    "ask_agent_label": "\"问 Multica\"的智能体",
+    "ask_agent_label": "\"问 Ripplan\"的智能体",
     "ask_agent_hint": "在此工作区从底栏发起新对话时使用的智能体。",
     "ask_agent_last_used": "上次使用的"
   },
@@ -722,7 +722,7 @@
       "channels": "消息渠道",
       "workflows": "工作流",
       "voice_input": "语音输入",
-      "multica_mcp": "Multica MCP"
+      "multica_mcp": "Ripplan MCP"
     },
     "groups": {
       "personal": "个人",
@@ -1032,7 +1032,7 @@
       "git_name_hint": "写入 Co-authored-by 的显示名称。",
       "git_name_placeholder": "你的姓名",
       "git_email_label": "Git 提交邮箱",
-      "git_email_hint": "请填写你在代码托管平台绑定的邮箱（不会自动沿用 Multica 登录邮箱）。",
+      "git_email_hint": "请填写你在代码托管平台绑定的邮箱（不会自动沿用 Ripplan 登录邮箱）。",
       "git_email_placeholder": "you@example.com",
       "preview_label": "最终署名预览",
       "toast_connected": "已关联 GitHub 身份",
@@ -1137,7 +1137,7 @@
     },
     "system": {
       "title": "系统通知",
-      "label": "Multica 在后台时显示系统通知"
+      "label": "Ripplan 在后台时显示系统通知"
     },
     "browser": {
       "label": "浏览器通知",
@@ -1285,13 +1285,13 @@
     "add_account": "添加账号或组织",
     "disconnect_account": "断开 {{login}}",
     "errors": {
-      "missing_authorization": "GitHub 未返回用户授权。请重新连接并完成授权。如果已有安装反复出现此问题，请联系 Multica 运维人员。",
+      "missing_authorization": "GitHub 未返回用户授权。请重新连接并完成授权。如果已有安装反复出现此问题，请联系 Ripplan 运维人员。",
       "installation_not_authorized": "个人安装请使用所属的 GitHub 账号；组织安装请使用对所有已授权仓库都有管理员权限的账号，并至少选择一个仓库。",
       "invalid_state": "GitHub 连接请求已过期或无效。请从设置 → 代码重新连接。",
       "incomplete_callback": "GitHub 返回的连接信息不完整。请从设置 → 代码重新连接。",
       "bad_workspace": "找不到此次连接的工作区。请打开目标工作区，从设置 → 代码重试。",
-      "verification_failed": "无法验证你对 GitHub 安装的管理权限。请重新连接；若仍失败，请联系 Multica 运维人员检查 GitHub App 配置。",
-      "persist_failed": "无法保存 GitHub 连接。请从设置 → 代码重试；若仍失败，请联系 Multica 运维人员。"
+      "verification_failed": "无法验证你对 GitHub 安装的管理权限。请重新连接；若仍失败，请联系 Ripplan 运维人员检查 GitHub App 配置。",
+      "persist_failed": "无法保存 GitHub 连接。请从设置 → 代码重试；若仍失败，请联系 Ripplan 运维人员。"
     },
     "feature_co_author_bot_description": "托管 Bot 模式下智能体作为 commit 主作者，自动追加触发者的 Co-authored-by 署名（未绑定身份或无人值守任务时自动省略）。"
   },
@@ -1365,7 +1365,7 @@
     "install_error_expired": "二维码过期，请重新扫码。",
     "install_error_access_denied": "已在飞书内取消安装。",
     "install_error_protocol": "飞书拒绝了安装请求，请重试。",
-    "install_error_bot_info": "授权完成，但 Multica 无法获取 Bot 身份信息，请重试。",
+    "install_error_bot_info": "授权完成，但 Ripplan 无法获取 Bot 身份信息，请重试。",
     "install_error_conflict": "未能保存安装信息：该智能体可能已绑定其他 Bot。",
     "install_error_installer_bind": "已安装 Bot，但未能绑定你的飞书身份。请重试或联系管理员。",
     "install_error_session_lost": "安装会话已失效或丢失，请重新扫码。",
@@ -1409,7 +1409,7 @@
     "group_mentions_other": "被 @ {{count}} 次",
     "group_forget": "忘记",
     "group_forget_title": "忘记这个群？",
-    "group_forget_description": "该群会从 Multica 的群列表中移除，对话和消息记录不会删除。以后再次 @ 机器人时，群会重新出现。",
+    "group_forget_description": "该群会从 Ripplan 的群列表中移除，对话和消息记录不会删除。以后再次 @ 机器人时，群会重新出现。",
     "group_forget_cancel": "取消",
     "group_forget_confirm": "忘记群",
     "group_forget_success": "已从群列表移除",
@@ -1466,7 +1466,7 @@
     "byo_secret_label": "长连接 Secret",
     "byo_secret_placeholder": "粘贴在管理后台仅显示一次的 Secret",
     "byo_bot_name_label": "机器人在聊天里的名字（可选）",
-    "byo_bot_name_placeholder": "例如 Multica Bot",
+    "byo_bot_name_placeholder": "例如 Ripplan Bot",
     "byo_bot_name_hint": "名字里有空格时才需要填，机器人靠它把自己的 @ 和后面的命令分开。之后想改（包括在企业微信后台改名后），要先断开这个机器人再重新连接。",
     "byo_submit": "连接",
     "byo_submitting": "连接中...",
@@ -1474,7 +1474,7 @@
     "byo_success_toast": "企业微信机器人已连接",
     "byo_conflict_same_workspace": "该机器人已连接到本工作区的另一个智能体。请先在那里断开，再连接到这里。",
     "byo_conflict_archived_agent": "该机器人连接在本工作区一个已归档的智能体上。请先恢复那个智能体，或断开它的机器人，再连接到这里。",
-    "byo_conflict_other_workspace": "该机器人已连接到另一个 Multica 工作区。请先在那边断开，再连接到这里。",
+    "byo_conflict_other_workspace": "该机器人已连接到另一个 Ripplan 工作区。请先在那边断开，再连接到这里。",
     "byo_rejected": "无法连接机器人。请核对企业微信管理后台的 Bot ID 与密钥，并确认它是已开启长连接的智能机器人。",
     "byo_credentials_rejected": "企业微信拒绝了这组 Bot ID 和密钥。请在企业微信管理后台核对这两项，并确认它是已开启长连接的智能机器人。",
     "byo_credentials_unverifiable": "没能连上企业微信来校验这个机器人。你的凭据没有被改动，请稍后重试。",
@@ -1513,7 +1513,7 @@
     "disconnect": "断开连接",
     "disconnecting": "正在断开...",
     "disconnect_confirm_title": "断开此 Telegram 机器人？",
-    "disconnect_confirm_description": "机器人将停止接收本工作区的 Telegram 消息。Multica 中的会话记录会保留；之后可在同一智能体上重新连接。",
+    "disconnect_confirm_description": "机器人将停止接收本工作区的 Telegram 消息。Ripplan 中的会话记录会保留；之后可在同一智能体上重新连接。",
     "disconnect_confirm_cancel": "取消",
     "toast_disconnected": "已断开 Telegram 机器人",
     "toast_disconnect_failed": "断开失败",
@@ -1703,8 +1703,8 @@
     },
     "storage": {
       "title": "存储空间",
-      "description": "Multica 会自动回收已完成的任务缓存与闲置工作区。",
-      "description_with_quota": "Multica 会自动回收已完成的任务缓存，并在占用超过 {{quota}} 时自动清理闲置目录。",
+      "description": "Ripplan 会自动回收已完成的任务缓存与闲置工作区。",
+      "description_with_quota": "Ripplan 会自动回收已完成的任务缓存，并在占用超过 {{quota}} 时自动清理闲置目录。",
       "refresh": "刷新",
       "used_label": "已占用",
       "reclaimable_summary": "可安全释放 {{size}}，不影响进行中的任务或未提交代码",
@@ -1971,7 +1971,7 @@
     "title": "为智能体接入工具的方式",
     "current": "当前页面",
     "mcp": "由管理员添加、在工作区内共享，再按智能体分配。",
-    "apps": "通过 Multica 连接团队或个人账号，再将应用添加到智能体。",
+    "apps": "通过 Ripplan 连接团队或个人账号，再将应用添加到智能体。",
     "plugins": "安装后可提供工具、定时 hook 和存储，每个插件单独授权。"
   },
   "weixin": {
@@ -2342,13 +2342,13 @@
       "selected_domains": "已选业务域（{{count}} 项）",
       "incremental_scopes_badge": "增量权限",
       "scan_auth_hint": "扫码同意授权",
-      "token_managed_note": "授权后凭证加密托管在 Multica 服务端并自动续期；后续缺域可按需增量补授。",
+      "token_managed_note": "授权后凭证加密托管在 Ripplan 服务端并自动续期；后续缺域可按需增量补授。",
       "auto_resume_note": "完成后自动恢复等待中的智能体。",
       "manage_scopes": "管理授权域",
       "granted_domains_summary": "已授权 {{count}} 个业务域",
       "team_coming_soon_badge": "即将支持",
       "team_coming_soon_hint": "飞书 / Lark 目前仅支持个人账号。",
-      "capabilities_note": "通过飞书 / Lark 授权域与 Multica 代理路径规则双重约束。支持直接读写工作区本地文件；默认禁用事件长连接与本地配置命令。",
+      "capabilities_note": "通过飞书 / Lark 授权域与 Ripplan 代理路径规则双重约束。支持直接读写工作区本地文件；默认禁用事件长连接与本地配置命令。",
       "grant_scopes_cta": "去补充授权",
       "domains": {
         "docs": "云文档 Docs",
@@ -2553,7 +2553,7 @@
     "disconnect": "断开",
     "disconnect_dialog": {
       "title": "断开客户端连接？",
-      "description": "{{name}} 将立即失去 Multica MCP 访问权限。",
+      "description": "{{name}} 将立即失去 Ripplan MCP 访问权限。",
       "cancel": "取消",
       "confirm": "断开"
     },
@@ -2564,7 +2564,7 @@
     "connect_description": "支持标准 MCP OAuth 2.1，复制端点后在客户端登录即可自动授权，无需管理静态密钥。",
     "oauth_badge": "OAuth 2.1 免密钥",
     "oauth_hint": {
-      "claude": "在终端执行后运行 /mcp，浏览器将自动打开 Multica 授权确认页。",
+      "claude": "在终端执行后运行 /mcp，浏览器将自动打开 Ripplan 授权确认页。",
       "codex": "粘贴到 ~/.codex/config.toml，首次连接时在浏览器完成授权。",
       "cursor": "点击 \"添加到 Cursor\" 或写入 mcp.json，连接时通过浏览器授权。",
       "claude_ai": "在 Claude.ai → Settings → Connectors → Add custom connector 中填入此 URL。",

@@ -296,7 +296,7 @@
     "workspace_missing_title": "No se ha podido encontrar ese espacio de trabajo",
     "workspace_missing_description": "Has vuelto de Stripe, pero este espacio de trabajo ya no está disponible para ti: puede que se haya eliminado o que tu acceso haya cambiado. Abre Facturación en el espacio de trabajo que esperabas para comprobar el estado actual.",
     "retry": "Reintentar",
-    "go_to_app": "Ir a Multica"
+    "go_to_app": "Ir a Ripplan"
   },
   "paid_feature": {
     "read_only": "Aún puedes quitar, pero para añadir necesitas mejorar el plan.",
@@ -396,7 +396,7 @@
   },
   "launch": {
     "eyebrow": "Free · Pro · Business",
-    "headline": "Presentamos los planes de Multica",
+    "headline": "Presentamos los planes de Ripplan",
     "subtitle": "Tu espacio de trabajo está en Free; los agentes y los runtimes siguen siendo ilimitados.",
     "trial_title_one": "Prueba Business gratis durante {{count}} día",
     "trial_title_other": "Prueba Business gratis durante {{count}} días",

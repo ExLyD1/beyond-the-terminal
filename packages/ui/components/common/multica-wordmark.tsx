@@ -1,7 +1,6 @@
 import { cn } from "../../lib/utils";
-import { WORDMARK, WORDMARK_STROKE } from "../../lib/multica-brand";
 
-interface MulticaWordmarkProps extends React.ComponentProps<"svg"> {
+interface MulticaWordmarkProps extends React.ComponentProps<"span"> {
   /**
    * Write the letters along their centre lines and spin the star onto the i
    * (M1, ~2s), starting after this many ms. Omit for the static mark.
@@ -11,51 +10,27 @@ interface MulticaWordmarkProps extends React.ComponentProps<"svg"> {
   title?: string;
 }
 
-const LETTER_MS = 150;
-const STAR_AFTER_MS = 6 * LETTER_MS + 420;
-
 /**
- * The Multica wordmark (G2 with the star on the i). Drawn, not typed — never
- * substitute a font. Colour follows `currentColor`; height follows `className`
- * (1em default), measured from the top of the star to the baseline.
+ * The Ripplan wordmark. Colour follows `currentColor`; height follows `className`
+ * (1em default).
  */
 export function MulticaWordmark({
-  writeDelayMs,
-  title = "Multica",
+  writeDelayMs: _writeDelayMs,
+  title = "Ripplan",
   className,
   ...props
 }: MulticaWordmarkProps) {
-  const write = writeDelayMs != null;
   return (
-    <svg
-      viewBox={WORDMARK.viewBox}
+    <span
       role="img"
       aria-label={title}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={WORDMARK_STROKE}
-      className={cn("inline-block h-[1em] w-auto shrink-0 overflow-visible", className)}
+      className={cn(
+        "inline-block h-[1em] shrink-0 font-semibold leading-none tracking-tight",
+        className,
+      )}
       {...props}
     >
-      {WORDMARK.letters.map((letter, i) => (
-        <g key={i}>
-          <path
-            d={letter.d}
-            pathLength={write ? 1 : undefined}
-            className={write ? "multica-write" : undefined}
-            style={write ? { animationDelay: `${writeDelayMs + i * LETTER_MS}ms` } : undefined}
-          />
-          {letter.star ? (
-            <path
-              d={letter.star}
-              fill="currentColor"
-              stroke="none"
-              className={cn("multica-star", write && "multica-star-in")}
-              style={write ? { animationDelay: `${writeDelayMs + STAR_AFTER_MS}ms` } : undefined}
-            />
-          ) : null}
-        </g>
-      ))}
-    </svg>
+      Ripplan
+    </span>
   );
 }

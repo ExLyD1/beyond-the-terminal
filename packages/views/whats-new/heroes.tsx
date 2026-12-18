@@ -137,7 +137,7 @@ function MenuItem({
 
 /** Names in the art: proper nouns that read the same in every locale. */
 const SAMPLE = {
-  author: "Multica",
+  author: "Ripplan",
   machine: "MacBook Pro",
   webApp: "Web app",
   desktopApp: "Desktop app",
@@ -1006,7 +1006,7 @@ function BlockEditingArt() {
   );
 }
 
-/* ── Multica MCP: the endpoint URL, and a comment an MCP client posted ── */
+/* ── Ripplan MCP: the endpoint URL, and a comment an MCP client posted ── */
 
 function MulticaMcpArt() {
   const { t } = useT("settings");

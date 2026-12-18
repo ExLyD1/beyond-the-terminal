@@ -5,62 +5,62 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
   demo: enDemoCopy,
   meta: {
     home: {
-      title: "Multica — The Team Workspace for Coding Agents",
+      title: "Ripplan — The Team Workspace for Coding Agents",
       description:
         "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board — run recurring engineering work and review every result.",
-      ogTitle: "Multica — The Team Workspace for Coding Agents",
+      ogTitle: "Ripplan — The Team Workspace for Coding Agents",
       ogDescription: "One shared board for your team and the coding agents you already use. Self-hostable or cloud.",
     },
     about: {
       title: "About",
       description:
-        "Learn about Multica — multiplexed information and computing agent. A source-available team workspace for coding agents.",
-      ogTitle: "About Multica",
-      ogDescription: "The story behind Multica and why we're building the team workspace for coding agents.",
+        "Learn about Ripplan — multiplexed information and computing agent. A source-available team workspace for coding agents.",
+      ogTitle: "About Ripplan",
+      ogDescription: "The story behind Ripplan and why we're building the team workspace for coding agents.",
     },
     changelog: {
       title: "Changelog",
-      description: "See what's new in Multica — latest features, improvements, and fixes.",
-      ogTitle: "Changelog | Multica",
-      ogDescription: "Latest updates and releases from Multica.",
+      description: "See what's new in Ripplan — latest features, improvements, and fixes.",
+      ogTitle: "Changelog | Ripplan",
+      ogDescription: "Latest updates and releases from Ripplan.",
     },
     contactSales: {
       title: "Contact Sales",
-      description: "Talk to the Multica team about bringing your engineering team and coding agents onto one workspace.",
-      ogTitle: "Contact Sales — Multica",
+      description: "Talk to the Ripplan team about bringing your engineering team and coding agents onto one workspace.",
+      ogTitle: "Contact Sales — Ripplan",
       ogDescription: "Tell us about your team. We’ll respond within three business days.",
     },
     download: {
-      title: "Download Multica",
-      description: "Download Multica for macOS, Windows, or Linux — or install the CLI for servers and remote dev boxes.",
-      ogTitle: "Download Multica",
-      ogDescription: "Get the Multica desktop app with a bundled daemon, or install the CLI for servers and remote dev boxes.",
+      title: "Download Ripplan",
+      description: "Download Ripplan for macOS, Windows, or Linux — or install the CLI for servers and remote dev boxes.",
+      ogTitle: "Download Ripplan",
+      ogDescription: "Get the Ripplan desktop app with a bundled daemon, or install the CLI for servers and remote dev boxes.",
     },
     licensing: {
       title: "Licensing",
       description:
-        "When you can use Multica for free and when you need a commercial license, explained with common scenarios.",
-      ogTitle: "Licensing — Multica",
+        "When you can use Ripplan for free and when you need a commercial license, explained with common scenarios.",
+      ogTitle: "Licensing — Ripplan",
       ogDescription:
-        "Free to self-host inside your organization. Offering Multica to others as a hosted service needs a commercial license.",
+        "Free to self-host inside your organization. Offering Ripplan to others as a hosted service needs a commercial license.",
     },
     pricing: {
       title: "Pricing",
       description: "Free for small teams, Pro and Business per member, and Enterprise for security and self-hosting. Agents are unlimited on every plan.",
-      ogTitle: "Pricing — Multica",
+      ogTitle: "Pricing — Ripplan",
       ogDescription: "Pay for your team. Run as many agents as you like.",
     },
     privacy: {
       title: "Privacy Policy",
-      description: "How Multica collects, uses, and protects personal information on multica.ai and Multica Cloud.",
-      ogTitle: "Privacy Policy — Multica",
-      ogDescription: "How Multica collects, uses, and protects personal information.",
+      description: "How Ripplan collects, uses, and protects personal information on multica.ai and Ripplan Cloud.",
+      ogTitle: "Privacy Policy — Ripplan",
+      ogDescription: "How Ripplan collects, uses, and protects personal information.",
     },
     terms: {
       title: "Terms of Service",
-      description: "The terms that govern your use of the hosted Multica service at multica.ai.",
-      ogTitle: "Terms of Service — Multica",
-      ogDescription: "The terms for using the hosted Multica service.",
+      description: "The terms that govern your use of the hosted Ripplan service at multica.ai.",
+      ogTitle: "Terms of Service — Ripplan",
+      ogDescription: "The terms for using the hosted Ripplan service.",
     },
   },
   site: {
@@ -87,7 +87,7 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       terms: "Terms",
     },
     header: {
-      home: "Multica home",
+      home: "Ripplan home",
       navigation: "Primary",
       docs: "Docs",
       menu: "Menu",
@@ -100,11 +100,11 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       tagline: "The team workspace for coding agents.",
       navigation: "Footer",
       language: "Language",
-      copyright: "© {year} Multica. All rights reserved.",
+      copyright: "© {year} Ripplan. All rights reserved.",
       starTurns: "Everyone has blown the star round {count} times",
     },
     localeSuggestion: {
-      message: "Multica is available in English.",
+      message: "Ripplan is available in English.",
       action: "View in English",
       dismiss: "Dismiss",
     },
@@ -129,19 +129,19 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
           label: "Ship a feature",
           short: "Ship",
           description:
-            "A Multica project board run by a workflow: an issue moves from Spec to Build, Code review, Approve and Shipped, handed to a planning agent, a coding agent, a review agent and a teammate in turn",
+            "A Ripplan project board run by a workflow: an issue moves from Spec to Build, Code review, Approve and Shipped, handed to a planning agent, a coding agent, a review agent and a teammate in turn",
         },
         triage: {
           label: "Triage & fix bugs",
           short: "Triage",
           description:
-            "A Multica project board for bug triage run by a workflow: an autopilot files reports into Inbox, and the issue moves to Reproduce, Fix, Reply and Resolved, handed to a triage agent, a QA agent and a coding agent in turn",
+            "A Ripplan project board for bug triage run by a workflow: an autopilot files reports into Inbox, and the issue moves to Reproduce, Fix, Reply and Resolved, handed to a triage agent, a QA agent and a coding agent in turn",
         },
         checks: {
           label: "Nightly checks",
           short: "Checks",
           description:
-            "A Multica project board for scheduled engineering checks: an autopilot files overnight failures into Scheduled, and the issue moves through Investigate, Fix, Review and Merged with a human approving the pull request",
+            "A Ripplan project board for scheduled engineering checks: an autopilot files overnight failures into Scheduled, and the issue moves through Investigate, Fix, Review and Merged with a human approving the pull request",
         },
       },
     },
@@ -151,8 +151,8 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       items: {
         runtimes: {
           title: "Runs on every machine your team brings",
-          body: "Connect a laptop or team server with one command — Multica auto-detects Antigravity, Claude Code, Codex, and more. Managed cloud sandboxes are coming soon.",
-          alt: "The Runtimes page listing two team machines with the coding tools found on each, plus Multica Cloud marked coming soon",
+          body: "Connect a laptop or team server with one command — Ripplan auto-detects Antigravity, Claude Code, Codex, and more. Managed cloud sandboxes are coming soon.",
+          alt: "The Runtimes page listing two team machines with the coding tools found on each, plus Ripplan Cloud marked coming soon",
         },
         workflows: {
           title: "Workflows hand off every step",
@@ -162,7 +162,7 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
         chat: {
           title: "Mention an agent in chat",
           body: "From Slack, Lark, DingTalk, WeCom, Telegram, or WeChat. The agent reads the thread, files the issue, and gets to work.",
-          alt: "A team chat channel where Mia mentions Backend Agent about failing exports, and the agent replies in the channel with a link to the Multica issue it filed and is working on",
+          alt: "A team chat channel where Mia mentions Backend Agent about failing exports, and the agent replies in the channel with a link to the Ripplan issue it filed and is working on",
         },
         autopilots: {
           title: "Autopilots run recurring checks in the background",

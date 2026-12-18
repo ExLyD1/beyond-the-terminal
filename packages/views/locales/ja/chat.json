@@ -8,9 +8,9 @@
     "agent_link_no_access": "このエージェントとチャットする権限がありません。"
   },
   "fab": {
-    "running": "Multica が作業中です...",
+    "running": "Ripplan が作業中です...",
     "unread_other": "未読のチャット {{count}}件",
-    "default": "Multica に質問"
+    "default": "Ripplan に質問"
   },
   "bar": {
     "history": "チャット履歴",

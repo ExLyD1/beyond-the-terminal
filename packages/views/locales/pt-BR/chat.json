@@ -8,10 +8,10 @@
     "agent_link_no_access": "Você não tem acesso para conversar com este agente."
   },
   "fab": {
-    "running": "O Multica está trabalhando...",
+    "running": "O Ripplan está trabalhando...",
     "unread_one": "{{count}} chat não lido",
     "unread_other": "{{count}} chats não lidos",
-    "default": "Perguntar ao Multica"
+    "default": "Perguntar ao Ripplan"
   },
   "bar": {
     "history": "Histórico de chats",

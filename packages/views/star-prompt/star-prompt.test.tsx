@@ -182,7 +182,7 @@ describe("StarPrompt", () => {
     await userCompletesThreeAgentIssues();
 
     expect(await screen.findByText("Lambda has completed 4 issues")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Star Ripplan on GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/multica-ai/multica",
     );
@@ -206,7 +206,7 @@ describe("StarPrompt", () => {
   it("closes with exit fade without falsely marking starred when clicking browser handoff link", async () => {
     renderPrompt();
     await userCompletesThreeAgentIssues();
-    fireEvent.click(await screen.findByRole("link", { name: "Star Multica on GitHub" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Star Ripplan on GitHub" }));
     await advanceExit();
 
     expect(markStarPromptStarred).not.toHaveBeenCalled();
@@ -452,10 +452,10 @@ describe("StarPrompt with Desktop local gh bridge", () => {
     renderPrompt();
     await userCompletesThreeAgentIssues();
 
-    const starBtn = await screen.findByRole("button", { name: "Star Multica on GitHub" });
+    const starBtn = await screen.findByRole("button", { name: "Star Ripplan on GitHub" });
     fireEvent.click(starBtn);
 
-    expect(await screen.findByText("Thanks for starring Multica")).toBeInTheDocument();
+    expect(await screen.findByText("Thanks for starring Ripplan")).toBeInTheDocument();
     expect(starGithubRepo).toHaveBeenCalledTimes(1);
     expect(markStarPromptStarred).toHaveBeenCalledTimes(1);
     expect(useGithubStarLocalStore.getState().status).toBe("starred");
@@ -464,12 +464,12 @@ describe("StarPrompt with Desktop local gh bridge", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3500);
     });
-    expect(screen.getByText("Thanks for starring Multica").closest("section")).toHaveAttribute(
+    expect(screen.getByText("Thanks for starring Ripplan").closest("section")).toHaveAttribute(
       "data-state",
       "leaving",
     );
     await advanceExit();
-    expect(screen.queryByText("Thanks for starring Multica")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thanks for starring Ripplan")).not.toBeInTheDocument();
   });
 
   it("immediately retires an open StarPrompt card when starred from Help menu", async () => {
@@ -496,13 +496,13 @@ describe("StarPrompt with Desktop local gh bridge", () => {
     renderPrompt();
     await userCompletesThreeAgentIssues();
 
-    const starBtn = await screen.findByRole("button", { name: "Star Multica on GitHub" });
+    const starBtn = await screen.findByRole("button", { name: "Star Ripplan on GitHub" });
     fireEvent.click(starBtn);
 
     expect(
       await screen.findByText("Local gh could not complete the star. You can open GitHub directly instead."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveTextContent("Open GitHub");
+    expect(screen.getByRole("link", { name: "Star Ripplan on GitHub" })).toHaveTextContent("Open GitHub");
     expect(markStarPromptStarred).not.toHaveBeenCalled();
   });
 
@@ -566,7 +566,7 @@ describe("StarPrompt coordination with SourceBackfillModal", () => {
       await vi.advanceTimersByTimeAsync(STAR_PROMPT_DELAY_MS);
     });
 
-    expect(screen.queryByText("How did you hear about Multica?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How did you hear about Ripplan?")).not.toBeInTheDocument();
     expect(await screen.findByText("Your agents have completed 3 tasks")).toBeInTheDocument();
   });
 
@@ -591,7 +591,7 @@ describe("StarPrompt coordination with SourceBackfillModal", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1000);
     });
-    expect(screen.getByText("How did you hear about Multica?")).toBeInTheDocument();
+    expect(screen.getByText("How did you hear about Ripplan?")).toBeInTheDocument();
 
     await finishSurvey();
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
@@ -632,7 +632,7 @@ describe("StarPrompt for a workspace that finishes work in custom done statuses"
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1000);
     });
-    expect(screen.getByText("How did you hear about Multica?")).toBeInTheDocument();
+    expect(screen.getByText("How did you hear about Ripplan?")).toBeInTheDocument();
     await finishSurvey();
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await userCompletesThreeAgentIssues("s1-");
@@ -646,7 +646,7 @@ describe("StarPrompt for a workspace that finishes work in custom done statuses"
     await userCompletesThreeAgentIssues("s2-");
 
     expect(await screen.findByText("Lambda has completed 3 issues")).toBeInTheDocument();
-    expect(screen.queryByText("How did you hear about Multica?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How did you hear about Ripplan?")).not.toBeInTheDocument();
   });
 
   it("never opens SourceBackfillModal in the same session after StarPrompt was already shown", async () => {
@@ -659,7 +659,7 @@ describe("StarPrompt for a workspace that finishes work in custom done statuses"
     await act(async () => {
       await vi.advanceTimersByTimeAsync(200);
     });
-    expect(screen.queryByText("How did you hear about Multica?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How did you hear about Ripplan?")).not.toBeInTheDocument();
 
     // User completes 3 chat tasks and sees + closes StarPrompt.
     await act(async () => {
@@ -684,7 +684,7 @@ describe("StarPrompt for a workspace that finishes work in custom done statuses"
       await qc.invalidateQueries();
       await vi.advanceTimersByTimeAsync(1000);
     });
-    expect(screen.queryByText("How did you hear about Multica?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How did you hear about Ripplan?")).not.toBeInTheDocument();
   });
 
   it("cancels a claimed-but-deferred prompt when the user stars from the Help menu before it reveals", async () => {
@@ -783,7 +783,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     renderPrompt();
     await userCompletesThreeAgentIssues("web-gh-");
 
-    const starButton = screen.getByRole("button", { name: "Star Multica on GitHub" });
+    const starButton = screen.getByRole("button", { name: "Star Ripplan on GitHub" });
     await act(async () => {
       fireEvent.click(starButton);
     });
@@ -791,7 +791,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     expect(starGithubRepoViaDaemon).toHaveBeenCalledWith("probe-card-1");
     expect(markStarPromptStarred).toHaveBeenCalledTimes(1);
     expect(useGithubStarLocalStore.getState().status).toBe("starred");
-    expect(screen.getByText("Thanks for starring Multica")).toBeInTheDocument();
+    expect(screen.getByText("Thanks for starring Ripplan")).toBeInTheDocument();
   });
 
   it("degrades in place to Open GitHub link on web when the daemon relay star fails", async () => {
@@ -809,14 +809,14 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     renderPrompt();
     await userCompletesThreeAgentIssues("web-fail-");
 
-    const starButton = screen.getByRole("button", { name: "Star Multica on GitHub" });
+    const starButton = screen.getByRole("button", { name: "Star Ripplan on GitHub" });
     await act(async () => {
       fireEvent.click(starButton);
     });
 
     expect(starGithubRepoViaDaemon).toHaveBeenCalledWith("probe-card-2");
     expect(markStarPromptStarred).not.toHaveBeenCalled();
-    expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Star Ripplan on GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/multica-ai/multica",
     );
@@ -842,7 +842,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
 
     // Card probed machine A and opened.
     expect(checkGithubStarViaDaemon).toHaveBeenCalledTimes(1);
-    const starButton = screen.getByRole("button", { name: "Star Multica on GitHub" });
+    const starButton = screen.getByRole("button", { name: "Star Ripplan on GitHub" });
 
     // Another surface (Help menu) opens and probes machine B.
     const helpProbe = await checkDirectGithubStar();
@@ -859,7 +859,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     expect(starGithubRepoViaDaemon).toHaveBeenCalledWith("probe-machine-a");
     expect(markStarPromptStarred).toHaveBeenCalledTimes(1);
     expect(useGithubStarLocalStore.getState().status).toBe("starred");
-    expect(screen.getByText("Thanks for starring Multica")).toBeInTheDocument();
+    expect(screen.getByText("Thanks for starring Ripplan")).toBeInTheDocument();
   });
 
   it("degrades the card to an external link when machine A goes offline, even after Help probes online machine B", async () => {
@@ -889,7 +889,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
 
     // Clicking the original card sends machine A's grant, fails, and degrades
     // in place without ever starring machine B.
-    const starButton = screen.getByRole("button", { name: "Star Multica on GitHub" });
+    const starButton = screen.getByRole("button", { name: "Star Ripplan on GitHub" });
     await act(async () => {
       fireEvent.click(starButton);
     });
@@ -898,7 +898,7 @@ describe("StarPrompt on Web with personal online local daemon relay", () => {
     expect(starGithubRepoViaDaemon).toHaveBeenCalledWith("probe-machine-a");
     expect(markStarPromptStarred).not.toHaveBeenCalled();
     expect(useGithubStarLocalStore.getState().status).not.toBe("starred");
-    expect(screen.getByRole("link", { name: "Star Multica on GitHub" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Star Ripplan on GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/multica-ai/multica",
     );

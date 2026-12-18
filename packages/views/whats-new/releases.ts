@@ -241,39 +241,39 @@ export const WHATS_NEW_RELEASES: CompleteWhatsNewRelease[] = [
         copy: {
           en: {
             title: "Choose a plan for your workspace",
-            body: "On Multica Cloud, owners and admins can open Settings → Billing to try Business free for 14 days, upgrade, or buy more autopilot runs. Agents and runtimes are unlimited on every plan.",
+            body: "On Ripplan Cloud, owners and admins can open Settings → Billing to try Business free for 14 days, upgrade, or buy more autopilot runs. Agents and runtimes are unlimited on every plan.",
           },
           "zh-Hans": {
             title: "为工作区选择套餐",
-            body: "在 Multica Cloud 上，所有者和管理员可以在「设置 → 账单与套餐」免费试用 Business 14 天、升级套餐或加购自动化运行次数。所有套餐的智能体与运行时均不限量。",
+            body: "在 Ripplan Cloud 上，所有者和管理员可以在「设置 → 账单与套餐」免费试用 Business 14 天、升级套餐或加购自动化运行次数。所有套餐的智能体与运行时均不限量。",
           },
           "zh-Hant": {
             title: "為工作區選擇方案",
-            body: "在 Multica Cloud 上，所有者和管理員可以在「設定 → 帳單與套餐」免費試用 Business 14 天、升級方案或加購自動化執行次數。所有方案的 AI 代理與執行環境均不限量。",
+            body: "在 Ripplan Cloud 上，所有者和管理員可以在「設定 → 帳單與套餐」免費試用 Business 14 天、升級方案或加購自動化執行次數。所有方案的 AI 代理與執行環境均不限量。",
           },
           ja: {
             title: "ワークスペースのプランを選ぶ",
-            body: "Multica Cloud では、オーナーと管理者が「設定 → 請求とプラン」で Business を 14 日間無料で試したり、アップグレードしたり、自動化の実行回数を追加購入したりできます。エージェントとランタイムはどのプランでも無制限です。",
+            body: "Ripplan Cloud では、オーナーと管理者が「設定 → 請求とプラン」で Business を 14 日間無料で試したり、アップグレードしたり、自動化の実行回数を追加購入したりできます。エージェントとランタイムはどのプランでも無制限です。",
           },
           ko: {
             title: "워크스페이스 요금제 고르기",
-            body: "Multica Cloud에서는 소유자와 관리자가 '설정 → 결제 및 요금제'에서 Business를 14일 동안 무료로 체험하거나, 업그레이드하거나, 자동화 실행 횟수를 추가 구매할 수 있습니다. 에이전트와 런타임은 모든 요금제에서 무제한입니다.",
+            body: "Ripplan Cloud에서는 소유자와 관리자가 '설정 → 결제 및 요금제'에서 Business를 14일 동안 무료로 체험하거나, 업그레이드하거나, 자동화 실행 횟수를 추가 구매할 수 있습니다. 에이전트와 런타임은 모든 요금제에서 무제한입니다.",
           },
           fr: {
             title: "Choisissez le forfait de votre espace",
-            body: "Sur Multica Cloud, les propriétaires et administrateurs peuvent ouvrir Paramètres → Facturation pour essayer Business gratuitement pendant 14 jours, changer de forfait ou acheter des exécutions d'automatisation. Agents et environnements d'exécution sont illimités sur tous les forfaits.",
+            body: "Sur Ripplan Cloud, les propriétaires et administrateurs peuvent ouvrir Paramètres → Facturation pour essayer Business gratuitement pendant 14 jours, changer de forfait ou acheter des exécutions d'automatisation. Agents et environnements d'exécution sont illimités sur tous les forfaits.",
           },
           es: {
             title: "Elige el plan de tu espacio",
-            body: "En Multica Cloud, los propietarios y administradores pueden abrir Configuración → Facturación para probar Business gratis durante 14 días, actualizar el plan o comprar más ejecuciones de automatización. Los agentes y entornos de ejecución son ilimitados en todos los planes.",
+            body: "En Ripplan Cloud, los propietarios y administradores pueden abrir Configuración → Facturación para probar Business gratis durante 14 días, actualizar el plan o comprar más ejecuciones de automatización. Los agentes y entornos de ejecución son ilimitados en todos los planes.",
           },
           ru: {
             title: "Выберите тариф для пространства",
-            body: "В Multica Cloud владельцы и администраторы могут в разделе «Настройки → Оплата» бесплатно попробовать Business 14 дней, повысить тариф или купить дополнительные запуски автоматизации. Агенты и среды выполнения не ограничены ни на одном тарифе.",
+            body: "В Ripplan Cloud владельцы и администраторы могут в разделе «Настройки → Оплата» бесплатно попробовать Business 14 дней, повысить тариф или купить дополнительные запуски автоматизации. Агенты и среды выполнения не ограничены ни на одном тарифе.",
           },
           "pt-BR": {
             title: "Escolha o plano do seu espaço",
-            body: "No Multica Cloud, proprietários e administradores podem abrir Configurações → Faturamento para testar o Business grátis por 14 dias, fazer upgrade ou comprar mais execuções de automação. Agentes e runtimes são ilimitados em todos os planos.",
+            body: "No Ripplan Cloud, proprietários e administradores podem abrir Configurações → Faturamento para testar o Business grátis por 14 dias, fazer upgrade ou comprar mais execuções de automação. Agentes e runtimes são ilimitados em todos os planos.",
           },
         },
       },
@@ -382,40 +382,40 @@ export const WHATS_NEW_RELEASES: CompleteWhatsNewRelease[] = [
         action: { kind: "route", to: (p) => `${p.settings()}?tab=multica-mcp` },
         copy: {
           en: {
-            title: "Connect your AI tools to Multica",
-            body: "Open Settings → Multica MCP, copy the URL into Claude Code, Codex, Cursor, or another MCP client, and approve it in your browser. The client can then read and update your issues and docs.",
+            title: "Connect your AI tools to Ripplan",
+            body: "Open Settings → Ripplan MCP, copy the URL into Claude Code, Codex, Cursor, or another MCP client, and approve it in your browser. The client can then read and update your issues and docs.",
           },
           "zh-Hans": {
-            title: "把你的 AI 工具连接到 Multica",
-            body: "打开「设置 → Multica MCP」，把 URL 复制到 Claude Code、Codex、Cursor 或其他 MCP 客户端，再在浏览器里授权。之后客户端就能读取和更新你的任务与文档。",
+            title: "把你的 AI 工具连接到 Ripplan",
+            body: "打开「设置 → Ripplan MCP」，把 URL 复制到 Claude Code、Codex、Cursor 或其他 MCP 客户端，再在浏览器里授权。之后客户端就能读取和更新你的任务与文档。",
           },
           "zh-Hant": {
-            title: "把你的 AI 工具連接到 Multica",
-            body: "打開「設定 → Multica MCP」，把 URL 複製到 Claude Code、Codex、Cursor 或其他 MCP 用戶端，再在瀏覽器中授權。之後用戶端就能讀取和更新你的任務與文件。",
+            title: "把你的 AI 工具連接到 Ripplan",
+            body: "打開「設定 → Ripplan MCP」，把 URL 複製到 Claude Code、Codex、Cursor 或其他 MCP 用戶端，再在瀏覽器中授權。之後用戶端就能讀取和更新你的任務與文件。",
           },
           ja: {
-            title: "AI ツールを Multica に接続",
-            body: "「設定 → Multica MCP」で URL をコピーして Claude Code、Codex、Cursor などの MCP クライアントに貼り付け、ブラウザーで承認します。以降はクライアントからタスクやドキュメントを読んだり更新したりできます。",
+            title: "AI ツールを Ripplan に接続",
+            body: "「設定 → Ripplan MCP」で URL をコピーして Claude Code、Codex、Cursor などの MCP クライアントに貼り付け、ブラウザーで承認します。以降はクライアントからタスクやドキュメントを読んだり更新したりできます。",
           },
           ko: {
-            title: "AI 도구를 Multica에 연결하기",
-            body: "'설정 → Multica MCP'에서 URL을 복사해 Claude Code, Codex, Cursor 등 MCP 클라이언트에 붙여 넣고 브라우저에서 승인하세요. 이후 클라이언트에서 태스크와 문서를 읽고 수정할 수 있습니다.",
+            title: "AI 도구를 Ripplan에 연결하기",
+            body: "'설정 → Ripplan MCP'에서 URL을 복사해 Claude Code, Codex, Cursor 등 MCP 클라이언트에 붙여 넣고 브라우저에서 승인하세요. 이후 클라이언트에서 태스크와 문서를 읽고 수정할 수 있습니다.",
           },
           fr: {
-            title: "Connectez vos outils d'IA à Multica",
-            body: "Ouvrez Paramètres → Multica MCP, copiez l'URL dans Claude Code, Codex, Cursor ou un autre client MCP, puis autorisez-le dans votre navigateur. Le client peut ensuite lire et modifier vos tâches et vos documents.",
+            title: "Connectez vos outils d'IA à Ripplan",
+            body: "Ouvrez Paramètres → Ripplan MCP, copiez l'URL dans Claude Code, Codex, Cursor ou un autre client MCP, puis autorisez-le dans votre navigateur. Le client peut ensuite lire et modifier vos tâches et vos documents.",
           },
           es: {
-            title: "Conecta tus herramientas de IA a Multica",
-            body: "Abre Configuración → Multica MCP, copia la URL en Claude Code, Codex, Cursor u otro cliente MCP y autorízalo en tu navegador. Después, el cliente podrá leer y actualizar tus tareas y documentos.",
+            title: "Conecta tus herramientas de IA a Ripplan",
+            body: "Abre Configuración → Ripplan MCP, copia la URL en Claude Code, Codex, Cursor u otro cliente MCP y autorízalo en tu navegador. Después, el cliente podrá leer y actualizar tus tareas y documentos.",
           },
           ru: {
-            title: "Подключите свои ИИ-инструменты к Multica",
-            body: "Откройте «Настройки → Multica MCP», скопируйте URL в Claude Code, Codex, Cursor или другой MCP-клиент и подтвердите доступ в браузере. После этого клиент сможет читать и обновлять ваши задачи и документы.",
+            title: "Подключите свои ИИ-инструменты к Ripplan",
+            body: "Откройте «Настройки → Ripplan MCP», скопируйте URL в Claude Code, Codex, Cursor или другой MCP-клиент и подтвердите доступ в браузере. После этого клиент сможет читать и обновлять ваши задачи и документы.",
           },
           "pt-BR": {
-            title: "Conecte suas ferramentas de IA ao Multica",
-            body: "Abra Configurações → Multica MCP, copie a URL para o Claude Code, o Codex, o Cursor ou outro cliente MCP e autorize no navegador. Depois, o cliente pode ler e atualizar suas tarefas e documentos.",
+            title: "Conecte suas ferramentas de IA ao Ripplan",
+            body: "Abra Configurações → Ripplan MCP, copie a URL para o Claude Code, o Codex, o Cursor ou outro cliente MCP e autorize no navegador. Depois, o cliente pode ler e atualizar suas tarefas e documentos.",
           },
         },
       },
@@ -602,39 +602,39 @@ export const WHATS_NEW_RELEASES: CompleteWhatsNewRelease[] = [
         copy: {
           en: {
             title: "Check local runs from the menu bar",
-            body: "In the desktop app, click the Multica icon in the macOS menu bar or the Windows and Linux system tray to see runs in progress on this computer, jump to one, or start, restart, or stop the local daemon.",
+            body: "In the desktop app, click the Ripplan icon in the macOS menu bar or the Windows and Linux system tray to see runs in progress on this computer, jump to one, or start, restart, or stop the local daemon.",
           },
           "zh-Hans": {
             title: "在菜单栏查看本地运行",
-            body: "在桌面端点击 macOS 菜单栏或 Windows、Linux 系统托盘里的 Multica 图标，可查看这台电脑上正在进行的运行并直接跳转，也能启动、重启或停止本地守护进程。",
+            body: "在桌面端点击 macOS 菜单栏或 Windows、Linux 系统托盘里的 Ripplan 图标，可查看这台电脑上正在进行的运行并直接跳转，也能启动、重启或停止本地守护进程。",
           },
           "zh-Hant": {
             title: "在選單列查看本地執行",
-            body: "在桌面端點選 macOS 選單列或 Windows、Linux 系統匣中的 Multica 圖示，可查看這台電腦上正在進行的執行並直接跳轉，也能啟動、重新啟動或停止本地守護程序。",
+            body: "在桌面端點選 macOS 選單列或 Windows、Linux 系統匣中的 Ripplan 圖示，可查看這台電腦上正在進行的執行並直接跳轉，也能啟動、重新啟動或停止本地守護程序。",
           },
           ja: {
             title: "メニューバーからローカルの実行を確認",
-            body: "デスクトップアプリで、macOS のメニューバーか Windows・Linux のシステムトレイにある Multica アイコンをクリックすると、このコンピューターで進行中の実行を確認して移動したり、ローカルデーモンを起動・再起動・停止したりできます。",
+            body: "デスクトップアプリで、macOS のメニューバーか Windows・Linux のシステムトレイにある Ripplan アイコンをクリックすると、このコンピューターで進行中の実行を確認して移動したり、ローカルデーモンを起動・再起動・停止したりできます。",
           },
           ko: {
             title: "메뉴 막대에서 로컬 실행 확인하기",
-            body: "데스크톱 앱에서 macOS 메뉴 막대나 Windows·Linux 시스템 트레이의 Multica 아이콘을 누르면, 이 컴퓨터에서 진행 중인 실행을 보고 바로 이동하거나 로컬 데몬을 시작, 재시작, 중지할 수 있습니다.",
+            body: "데스크톱 앱에서 macOS 메뉴 막대나 Windows·Linux 시스템 트레이의 Ripplan 아이콘을 누르면, 이 컴퓨터에서 진행 중인 실행을 보고 바로 이동하거나 로컬 데몬을 시작, 재시작, 중지할 수 있습니다.",
           },
           fr: {
             title: "Suivez les exécutions locales depuis la barre des menus",
-            body: "Dans l'app de bureau, cliquez sur l'icône Multica dans la barre des menus de macOS ou la zone de notification de Windows et Linux pour voir les exécutions en cours sur cet ordinateur, ouvrir l'une d'elles, ou démarrer, redémarrer ou arrêter le daemon local.",
+            body: "Dans l'app de bureau, cliquez sur l'icône Ripplan dans la barre des menus de macOS ou la zone de notification de Windows et Linux pour voir les exécutions en cours sur cet ordinateur, ouvrir l'une d'elles, ou démarrer, redémarrer ou arrêter le daemon local.",
           },
           es: {
             title: "Consulta las ejecuciones locales desde la barra de menús",
-            body: "En la app de escritorio, haz clic en el icono de Multica en la barra de menús de macOS o en la bandeja del sistema de Windows y Linux para ver las ejecuciones en curso en este equipo, abrir una, o iniciar, reiniciar o detener el daemon local.",
+            body: "En la app de escritorio, haz clic en el icono de Ripplan en la barra de menús de macOS o en la bandeja del sistema de Windows y Linux para ver las ejecuciones en curso en este equipo, abrir una, o iniciar, reiniciar o detener el daemon local.",
           },
           ru: {
             title: "Следите за локальными запусками из строки меню",
-            body: "В десктопном приложении нажмите значок Multica в строке меню macOS или в системном трее Windows и Linux, чтобы увидеть текущие запуски на этом компьютере, перейти к любому из них, а также запустить, перезапустить или остановить локальный демон.",
+            body: "В десктопном приложении нажмите значок Ripplan в строке меню macOS или в системном трее Windows и Linux, чтобы увидеть текущие запуски на этом компьютере, перейти к любому из них, а также запустить, перезапустить или остановить локальный демон.",
           },
           "pt-BR": {
             title: "Acompanhe execuções locais pela barra de menus",
-            body: "No app desktop, clique no ícone do Multica na barra de menus do macOS ou na bandeja do sistema do Windows e do Linux para ver as execuções em andamento neste computador, abrir uma delas, ou iniciar, reiniciar ou parar o daemon local.",
+            body: "No app desktop, clique no ícone do Ripplan na barra de menus do macOS ou na bandeja do sistema do Windows e do Linux para ver as execuções em andamento neste computador, abrir uma delas, ou iniciar, reiniciar ou parar o daemon local.",
           },
         },
       },
@@ -2411,7 +2411,7 @@ export const WHATS_NEW_RELEASES: CompleteWhatsNewRelease[] = [
         action: { kind: "route", to: (p) => `${p.settings()}?tab=preferences` },
         copy: {
           en: {
-            title: "Multica in Traditional Chinese",
+            title: "Ripplan in Traditional Chinese",
             body: "Switch the app language in Settings → Preferences.",
           },
           "zh-Hans": {
@@ -2431,19 +2431,19 @@ export const WHATS_NEW_RELEASES: CompleteWhatsNewRelease[] = [
             body: "설정 → 환경설정에서 앱 언어를 바꿀 수 있습니다.",
           },
           fr: {
-            title: "Multica en chinois traditionnel",
+            title: "Ripplan en chinois traditionnel",
             body: "Changez la langue de l'application dans Paramètres → Préférences.",
           },
           es: {
-            title: "Multica en chino tradicional",
+            title: "Ripplan en chino tradicional",
             body: "Cambia el idioma de la aplicación en Ajustes → Preferencias.",
           },
           ru: {
-            title: "Multica на традиционном китайском",
+            title: "Ripplan на традиционном китайском",
             body: "Переключить язык интерфейса можно в разделе «Настройки» → «Язык».",
           },
           "pt-BR": {
-            title: "Multica em chinês tradicional",
+            title: "Ripplan em chinês tradicional",
             body: "Altere o idioma do aplicativo em Configurações → Preferências.",
           },
         },

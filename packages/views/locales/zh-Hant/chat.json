@@ -8,9 +8,9 @@
     "agent_link_no_access": "你沒有權限與該 AI 代理聊天。"
   },
   "fab": {
-    "running": "Multica 正在工作...",
+    "running": "Ripplan 正在工作...",
     "unread_other": "{{count}} 條未讀對話",
-    "default": "問 Multica"
+    "default": "問 Ripplan"
   },
   "bar": {
     "history": "對話記錄",

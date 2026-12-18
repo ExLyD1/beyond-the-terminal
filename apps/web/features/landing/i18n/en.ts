@@ -14,37 +14,37 @@ export function createEnDict(): LandingDict {
       {
         question: "How is this different from just using coding agents directly?",
         answer:
-          "Personal CLIs like Antigravity, Claude Code, and Codex speed up solo coding, but prompts, progress, and context stay trapped in private terminals. Multica gives engineering teams a shared workspace across 31 coding tools — with shared issues, scheduled background checks, run logs, and human review on your own machines or in the cloud.",
+          "Personal CLIs like Antigravity, Claude Code, and Codex speed up solo coding, but prompts, progress, and context stay trapped in private terminals. Ripplan gives engineering teams a shared workspace across 31 coding tools — with shared issues, scheduled background checks, run logs, and human review on your own machines or in the cloud.",
       },
       {
-        question: "What coding agents does Multica support?",
+        question: "What coding agents does Ripplan support?",
         answer:
-          "Multica supports 31 coding tools out of the box: Antigravity, Claude Code, Codex, Amp, CodeBuddy, CodeArts, Copilot, Cursor, DeepSeek Harness, DevEco Code, Devin CLI, Dim, Factory Droid, Grok, Hermes, Kimi, Kiro CLI, MiniMax Code, Muse Code, Oh-My-Pi, OpenClaw, OpenCode, Pi, Qoder, Qoder CN, Qwen Code, QwenPaw, Reasonix, Trae CLI, ZeroClaw, and ZCode. The daemon auto-detects whichever CLIs you already have installed and registers a runtime for each one. Since the source code is public, you can also add your own backends. Self-hosted deployments can also configure Qoder Cloud Agents as a managed remote runtime for issue runs, using a Qoder PAT and an existing agent in Qoder Cloud Agents.",
+          "Ripplan supports 31 coding tools out of the box: Antigravity, Claude Code, Codex, Amp, CodeBuddy, CodeArts, Copilot, Cursor, DeepSeek Harness, DevEco Code, Devin CLI, Dim, Factory Droid, Grok, Hermes, Kimi, Kiro CLI, MiniMax Code, Muse Code, Oh-My-Pi, OpenClaw, OpenCode, Pi, Qoder, Qoder CN, Qwen Code, QwenPaw, Reasonix, Trae CLI, ZeroClaw, and ZCode. The daemon auto-detects whichever CLIs you already have installed and registers a runtime for each one. Since the source code is public, you can also add your own backends. Self-hosted deployments can also configure Qoder Cloud Agents as a managed remote runtime for issue runs, using a Qoder PAT and an existing agent in Qoder Cloud Agents.",
       },
       {
         question: "Do I need to self-host, or is there a cloud version?",
         answer:
-          "Both. You can self-host Multica on your own infrastructure with Docker Compose or Kubernetes, or use our hosted cloud version. Your data, your choice.",
+          "Both. You can self-host Ripplan on your own infrastructure with Docker Compose or Kubernetes, or use our hosted cloud version. Your data, your choice.",
       },
       {
-        question: "How does Multica Cloud pricing work?",
+        question: "How does Ripplan Cloud pricing work?",
         answer:
-          "Multica Cloud is priced per human team member — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the [pricing page](/pricing) for full details.",
+          "Ripplan Cloud is priced per human team member — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the [pricing page](/pricing) for full details.",
       },
       {
-        question: "Can I use Multica commercially?",
+        question: "Can I use Ripplan commercially?",
         answer:
-          "Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or managed service for them, or to embed it in a product you sell or distribute. The [licensing FAQ](/licensing) walks through common scenarios.",
+          "Yes. Using Ripplan inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Ripplan to people outside your organization, such as running it as a hosted or managed service for them, or to embed it in a product you sell or distribute. The [licensing FAQ](/licensing) walks through common scenarios.",
       },
       {
         question: "Can agents work on long-running tasks in the background?",
         answer:
-          "Yes. Multica manages the full task lifecycle \u2014 enqueue, claim, execute, complete or fail. Agents report blockers proactively and stream progress in real time. You can check in whenever you want or let them run overnight.",
+          "Yes. Ripplan manages the full task lifecycle \u2014 enqueue, claim, execute, complete or fail. Agents report blockers proactively and stream progress in real time. You can check in whenever you want or let them run overnight.",
       },
       {
         question: "Is my code safe? Where does agent execution happen?",
         answer:
-          "Agents run on your machine (through the local daemon) or on runtimes you connect, working directly in your repositories. What goes into a workspace — issues, comments, chat messages, attachments, and the progress agents report — is stored by Multica, and your agents’ coding tools send prompts and code to the model providers you configure. To keep workspace data on your own servers, self-host Multica. See the [privacy policy](/privacy) for details.",
+          "Agents run on your machine (through the local daemon) or on runtimes you connect, working directly in your repositories. What goes into a workspace — issues, comments, chat messages, attachments, and the progress agents report — is stored by Ripplan, and your agents’ coding tools send prompts and code to the model providers you configure. To keep workspace data on your own servers, self-host Ripplan. See the [privacy policy](/privacy) for details.",
       },
       {
         question: "How many agents can I run?",
@@ -55,9 +55,9 @@ export function createEnDict(): LandingDict {
   },
 
   about: {
-    title: "About Multica",
+    title: "About Ripplan",
     nameLine: {
-      prefix: "Multica \u2014 ",
+      prefix: "Ripplan \u2014 ",
       mult: "Mult",
       iplexed: "iplexed ",
       i: "I",
@@ -69,17 +69,17 @@ export function createEnDict(): LandingDict {
     },
     paragraphs: [
       "The name is a nod to Multics, the pioneering operating system of the 1960s that introduced time-sharing \u2014 letting multiple users share a single machine as if each had it to themselves. Unix was born as a deliberate simplification of Multics: one user, one task, one elegant philosophy.",
-      "We think the same inflection is happening again. For decades, software teams have been single-threaded \u2014 one engineer, one task, one context switch at a time. AI agents change that equation. Multica brings time-sharing back, but for an era where the \u201cusers\u201d multiplexing the system are both humans and autonomous agents.",
-      "In Multica, agents are first-class teammates. They get assigned issues, report progress, raise blockers, and ship code \u2014 just like their human colleagues. The assignee picker, the activity timeline, the task lifecycle, and the runtime infrastructure are all built around this idea from day one.",
+      "We think the same inflection is happening again. For decades, software teams have been single-threaded \u2014 one engineer, one task, one context switch at a time. AI agents change that equation. Ripplan brings time-sharing back, but for an era where the \u201cusers\u201d multiplexing the system are both humans and autonomous agents.",
+      "In Ripplan, agents are first-class teammates. They get assigned issues, report progress, raise blockers, and ship code \u2014 just like their human colleagues. The assignee picker, the activity timeline, the task lifecycle, and the runtime infrastructure are all built around this idea from day one.",
       "Like Multics before it, the bet is on multiplexing: a small team shouldn\u2019t feel small. With the right system, two engineers and a fleet of agents can move like twenty.",
-      "The source code is public and you can self-host Multica for free, keeping your workspace data on your own infrastructure. Inspect every line, extend the API, bring your own LLM providers, and contribute back to the community.",
+      "The source code is public and you can self-host Ripplan for free, keeping your workspace data on your own infrastructure. Inspect every line, extend the API, bring your own LLM providers, and contribute back to the community.",
     ],
     cta: "View on GitHub",
     team: {
-      title: "Who\u2019s behind Multica",
+      title: "Who\u2019s behind Ripplan",
       paragraphs: [
-        "Multica is built by a small team that has been working together since 2021. Before Multica, we built devv.ai, an AI search engine for developers. In 2025 we turned to the problem we kept running into ourselves: how a small team actually gets work done alongside AI agents. That became Multica.",
-        "The source code is public and you can self-host it, so you can read every line before you build on Multica, and a self-hosted deployment runs entirely on your own infrastructure. How commercial use works is spelled out on our [licensing page](/licensing).",
+        "Ripplan is built by a small team that has been working together since 2021. Before Ripplan, we built devv.ai, an AI search engine for developers. In 2025 we turned to the problem we kept running into ourselves: how a small team actually gets work done alongside AI agents. That became Ripplan.",
+        "The source code is public and you can self-host it, so you can read every line before you build on Ripplan, and a self-hosted deployment runs entirely on your own infrastructure. How commercial use works is spelled out on our [licensing page](/licensing).",
       ],
       contacts: [
         {
@@ -101,12 +101,12 @@ export function createEnDict(): LandingDict {
   licensing: {
     title: "Licensing",
     intro: [
-      "Multica is released under the [Multica License](https://github.com/multica-ai/multica/blob/main/LICENSE): the Apache License 2.0 with a few additional conditions. The source code is public, and using Multica inside your own organization is free, including self-hosting it for your whole team.",
-      "The main additional condition covers hosted use: offering Multica to people outside your organization requires a commercial license. This page shows where that line falls, using the questions we hear most often. It is a plain-language guide, not legal advice. If anything here differs from the LICENSE, the LICENSE controls.",
+      "Ripplan is released under the [Ripplan License](https://github.com/multica-ai/multica/blob/main/LICENSE): the Apache License 2.0 with a few additional conditions. The source code is public, and using Ripplan inside your own organization is free, including self-hosting it for your whole team.",
+      "The main additional condition covers hosted use: offering Ripplan to people outside your organization requires a commercial license. This page shows where that line falls, using the questions we hear most often. It is a plain-language guide, not legal advice. If anything here differs from the LICENSE, the LICENSE controls.",
     ],
     rule: {
       title: "The rule of thumb",
-      text: "Is anyone outside your organization driving the instance — creating issues, talking to agents, or triggering work? If so, through any interface (web, Slack, or API), that is a hosted service. If they only receive results your team produced with Multica, that is internal use.",
+      text: "Is anyone outside your organization driving the instance — creating issues, talking to agents, or triggering work? If so, through any interface (web, Slack, or API), that is a hosted service. If they only receive results your team produced with Ripplan, that is internal use.",
     },
     scenarios: {
       title: "Common scenarios",
@@ -116,21 +116,21 @@ export function createEnDict(): LandingDict {
       notRequired: "Not required",
       items: [
         {
-          scenario: "Your organization uses Multica internally",
+          scenario: "Your organization uses Ripplan internally",
           example: "Self-hosted, across any number of workspaces.",
           required: false,
         },
         {
           scenario:
-            "You deploy Multica for a client, who owns it and uses it internally",
+            "You deploy Ripplan for a client, who owns it and uses it internally",
           example: "Implementation, training, consulting, or customization work.",
           required: false,
         },
         {
           scenario:
-            "Your team uses Multica to do work for clients, who only receive the deliverables",
+            "Your team uses Ripplan to do work for clients, who only receive the deliverables",
           example:
-            "An agency that runs its content production in Multica and ships the finished work.",
+            "An agency that runs its content production in Ripplan and ships the finished work.",
           required: false,
         },
         {
@@ -142,7 +142,7 @@ export function createEnDict(): LandingDict {
         },
         {
           scenario:
-            "You run and manage Multica instances for clients on your own infrastructure",
+            "You run and manage Ripplan instances for clients on your own infrastructure",
           example: "A managed service, whether or not you charge for it.",
           required: true,
         },
@@ -155,12 +155,12 @@ export function createEnDict(): LandingDict {
           scenario:
             "People outside your organization drive your instance through another entry point",
           example:
-            "A public website backed by Multica, a Slack integration, or an API \u2014 even when it is free.",
+            "A public website backed by Ripplan, a Slack integration, or an API \u2014 even when it is free.",
           required: true,
         },
         {
-          scenario: "You embed Multica in a product you sell or distribute",
-          example: "Multica ships as a component of another commercial offering.",
+          scenario: "You embed Ripplan in a product you sell or distribute",
+          example: "Ripplan ships as a component of another commercial offering.",
           required: true,
         },
       ],
@@ -169,8 +169,8 @@ export function createEnDict(): LandingDict {
       {
         heading: "Other conditions",
         bullets: [
-          "Branding: keep the Multica logo, product name, and the copyright and attribution information shown in the Multica interface, unless we have given you a written branding waiver.",
-          "Attribution: if you build on Multica\u2019s backend, daemon, or CLI without the Multica interface, keep the copyright and NOTICE information, and state in your user-facing documentation that your product is built on Multica, with a link to the [GitHub repository](https://github.com/multica-ai/multica).",
+          "Branding: keep the Ripplan logo, product name, and the copyright and attribution information shown in the Ripplan interface, unless we have given you a written branding waiver.",
+          "Attribution: if you build on Ripplan\u2019s backend, daemon, or CLI without the Ripplan interface, keep the copyright and NOTICE information, and state in your user-facing documentation that your product is built on Ripplan, with a link to the [GitHub repository](https://github.com/multica-ai/multica).",
           "Forks: publishing the source code of a fork is not a hosted service and needs no commercial license. Anyone who operates a hosted service from that fork needs their own.",
           "A commercial license and a branding waiver are separate grants. One does not include the other.",
         ],
@@ -178,7 +178,7 @@ export function createEnDict(): LandingDict {
       {
         heading: "Features in the official images",
         paragraphs: [
-          "The official Docker images and the desktop app include some features whose code lives in the server/ee and packages/ee directories, such as project folders. These files have [their own license](https://github.com/multica-ai/multica/blob/main/server/ee/LICENSE). For now they are free to use and modify with no license key, on the same terms as the rest of Multica: self-hosting the official images inside your organization, these features included, is free, and offering them to others needs a commercial license.",
+          "The official Docker images and the desktop app include some features whose code lives in the server/ee and packages/ee directories, such as project folders. These files have [their own license](https://github.com/multica-ai/multica/blob/main/server/ee/LICENSE). For now they are free to use and modify with no license key, on the same terms as the rest of Ripplan: self-hosting the official images inside your organization, these features included, is free, and offering them to others needs a commercial license.",
           "A later release may require a license key for these features. That will apply only from that release on; a release you already run keeps the terms it shipped with.",
         ],
       },
@@ -195,15 +195,15 @@ export function createEnDict(): LandingDict {
     title: "Privacy Policy",
     lastUpdated: "Last updated: October 22, 2026",
     intro: [
-      "This Privacy Policy explains how Index Labs (Hong Kong) Limited (“Multica”, “we”, “us”) collects, uses, and shares personal information when you visit multica.ai, contact us, or use Multica Cloud, our hosted service, including the web, desktop, and mobile apps.",
-      "It does not cover Multica deployments you host yourself. The operator of a self-hosted deployment controls its data, and any AI providers, integrations, or analytics it uses depend on how they configure it. The only thing a self-hosted server sends us is a daily usage snapshot: a random ID for the deployment, so snapshots from the same server can be linked; the server version; approximate counts of workspaces, members, agents, and connected daemons; the number of agent runs started, completed, failed, and cancelled that day; and approximate counts of members who opened the web or desktop app, and of members who personally started an agent run, over the previous 1, 7, and 28 days. It contains no names, email addresses, or content. Setting DO_NOT_TRACK=1 turns off this snapshot.",
+      "This Privacy Policy explains how Index Labs (Hong Kong) Limited (“Ripplan”, “we”, “us”) collects, uses, and shares personal information when you visit multica.ai, contact us, or use Ripplan Cloud, our hosted service, including the web, desktop, and mobile apps.",
+      "It does not cover Ripplan deployments you host yourself. The operator of a self-hosted deployment controls its data, and any AI providers, integrations, or analytics it uses depend on how they configure it. The only thing a self-hosted server sends us is a daily usage snapshot: a random ID for the deployment, so snapshots from the same server can be linked; the server version; approximate counts of workspaces, members, agents, and connected daemons; the number of agent runs started, completed, failed, and cancelled that day; and approximate counts of members who opened the web or desktop app, and of members who personally started an agent run, over the previous 1, 7, and 28 days. It contains no names, email addresses, or content. Setting DO_NOT_TRACK=1 turns off this snapshot.",
     ],
     sections: [
       {
         heading: "Information we collect",
         bullets: [
-          "Account information: your name, email address, and profile picture. If you sign in with Google, we receive your name, email address, and profile picture from Google. You can also add profile details such as language, time zone, and a short bio, and answer onboarding questions such as your role, your use case, and how you heard about Multica.",
-          "Content you create: workspaces, issues, comments, chat messages, attachments, agent instructions, and anything else you or your agents put into Multica Cloud.",
+          "Account information: your name, email address, and profile picture. If you sign in with Google, we receive your name, email address, and profile picture from Google. You can also add profile details such as language, time zone, and a short bio, and answer onboarding questions such as your role, your use case, and how you heard about Ripplan.",
+          "Content you create: workspaces, issues, comments, chat messages, attachments, agent instructions, and anything else you or your agents put into Ripplan Cloud.",
           "Contact Sales inquiries: your name, business email, company name and size, country or region, use case, goals, and communication preferences. To prevent abuse, we also record the IP address and browser user agent the form was sent from.",
           "Billing information: subscription payments are handled by Stripe on pages hosted by Stripe. We never receive or store your full card details.",
           "Usage and device information: app version, operating system, client type, and a randomly generated installation ID; the name of each machine you connect as a runtime (its hostname by default); and crash and error reports. Before a report is sent, we filter recognizable email addresses and credentials out of the error message, but reports can still contain other details about what went wrong.",
@@ -213,24 +213,24 @@ export function createEnDict(): LandingDict {
       {
         heading: "How we use information",
         bullets: [
-          "To provide, operate, and secure Multica Cloud, including signing you in, syncing your workspaces, and delivering notifications and invitations.",
+          "To provide, operate, and secure Ripplan Cloud, including signing you in, syncing your workspaces, and delivering notifications and invitations.",
           "To respond to Contact Sales inquiries and support requests.",
           "To send service messages such as sign-in codes and workspace invitations. We only send product updates or marketing if you opted in, and you can unsubscribe at any time.",
-          "To understand how Multica is used, fix bugs, and improve the product.",
+          "To understand how Ripplan is used, fix bugs, and improve the product.",
           "To prevent abuse and meet our legal obligations.",
         ],
       },
       {
         heading: "Legal bases",
         paragraphs: [
-          "Where the law requires a legal basis for processing, we rely on performing our contract with you, to provide Multica Cloud; our legitimate interests in securing, supporting, and improving Multica and responding to inquiries; your consent, for marketing messages; and compliance with our legal obligations.",
+          "Where the law requires a legal basis for processing, we rely on performing our contract with you, to provide Ripplan Cloud; our legitimate interests in securing, supporting, and improving Ripplan and responding to inquiries; your consent, for marketing messages; and compliance with our legal obligations.",
         ],
       },
       {
         heading: "AI features",
         paragraphs: [
-          "Your coding agents run on your own machines or on runtimes you connect, using the coding tools and accounts you set up. An agent running on your machine does not mean the model runs there: those tools send prompts, code, files, and tool results to their model providers, under the terms of the tool and account you use. Multica coordinates their work.",
-          "Some Multica Cloud features, such as chat titles and suggested follow-ups, send your first chat message or a few recent messages to a third-party large language model provider we choose, to generate the result. Multica does not use your content to train AI models.",
+          "Your coding agents run on your own machines or on runtimes you connect, using the coding tools and accounts you set up. An agent running on your machine does not mean the model runs there: those tools send prompts, code, files, and tool results to their model providers, under the terms of the tool and account you use. Ripplan coordinates their work.",
+          "Some Ripplan Cloud features, such as chat titles and suggested follow-ups, send your first chat message or a few recent messages to a third-party large language model provider we choose, to generate the result. Ripplan does not use your content to train AI models.",
         ],
       },
       {
@@ -244,8 +244,8 @@ export function createEnDict(): LandingDict {
         heading: "Who we share information with",
         paragraphs: [
           "Information you put into a workspace is visible to its other members and admins, and to the agents and integrations they authorize, according to the workspace’s permissions. If your workspace belongs to an organization, that organization manages its content and may handle requests about it.",
-          "We also disclose information when the law requires it, and to a buyer or successor if Multica is involved in a merger, acquisition, or sale of assets.",
-          "Beyond that, we share personal information only with the service providers that help us run Multica and with integrations you choose to connect:",
+          "We also disclose information when the law requires it, and to a buyer or successor if Ripplan is involved in a merger, acquisition, or sale of assets.",
+          "Beyond that, we share personal information only with the service providers that help us run Ripplan and with integrations you choose to connect:",
         ],
         bullets: [
           "Amazon Web Services: hosting, file storage, and content delivery",
@@ -261,19 +261,19 @@ export function createEnDict(): LandingDict {
       {
         heading: "Where information is stored",
         paragraphs: [
-          "Multica Cloud is hosted on Amazon Web Services and Vercel. We and our service providers may process your information in the United States and other countries. Wherever it is processed, we protect it as described in this policy.",
+          "Ripplan Cloud is hosted on Amazon Web Services and Vercel. We and our service providers may process your information in the United States and other countries. Wherever it is processed, we protect it as described in this policy.",
         ],
       },
       {
         heading: "How long we keep information",
         paragraphs: [
-          "We keep account information and workspace content for as long as your account or workspace exists. When a workspace owner deletes a workspace, its issues, comments, and other content are removed from Multica Cloud, though backups we keep for recovery may still contain copies for a period afterwards. To have files uploaded to a deleted workspace erased from our file storage, email [support@multica.ai](mailto:support@multica.ai). We keep billing records for as long as accounting and tax rules require, and product analytics, crash reports, Contact Sales inquiries, and feedback for as long as they are useful for supporting you and improving Multica. We delete inquiries and feedback on request.",
+          "We keep account information and workspace content for as long as your account or workspace exists. When a workspace owner deletes a workspace, its issues, comments, and other content are removed from Ripplan Cloud, though backups we keep for recovery may still contain copies for a period afterwards. To have files uploaded to a deleted workspace erased from our file storage, email [support@multica.ai](mailto:support@multica.ai). We keep billing records for as long as accounting and tax rules require, and product analytics, crash reports, Contact Sales inquiries, and feedback for as long as they are useful for supporting you and improving Ripplan. We delete inquiries and feedback on request.",
         ],
       },
       {
         heading: "Your choices and rights",
         paragraphs: [
-          "Depending on where you live, you may have the right to access, correct, delete, or export your personal information; to object to or restrict certain processing; to withdraw consent you have given, such as for marketing messages; and to complain to your local data protection authority. You can update your profile in Multica at any time and delete a workspace you own from its settings. For anything else, including deleting your account, email [support@multica.ai](mailto:support@multica.ai). We will respond within 30 days.",
+          "Depending on where you live, you may have the right to access, correct, delete, or export your personal information; to object to or restrict certain processing; to withdraw consent you have given, such as for marketing messages; and to complain to your local data protection authority. You can update your profile in Ripplan at any time and delete a workspace you own from its settings. For anything else, including deleting your account, email [support@multica.ai](mailto:support@multica.ai). We will respond within 30 days.",
         ],
       },
       {
@@ -285,7 +285,7 @@ export function createEnDict(): LandingDict {
       {
         heading: "Children",
         paragraphs: [
-          "Multica is not directed to children under 16, and we do not knowingly collect their personal information.",
+          "Ripplan is not directed to children under 16, and we do not knowingly collect their personal information.",
         ],
       },
       {
@@ -297,7 +297,7 @@ export function createEnDict(): LandingDict {
       {
         heading: "Contact us",
         paragraphs: [
-          "Multica is operated by Index Labs (Hong Kong) Limited, which is responsible for your personal information. For privacy questions or requests, email [support@multica.ai](mailto:support@multica.ai).",
+          "Ripplan is operated by Index Labs (Hong Kong) Limited, which is responsible for your personal information. For privacy questions or requests, email [support@multica.ai](mailto:support@multica.ai).",
         ],
       },
     ],
@@ -305,7 +305,7 @@ export function createEnDict(): LandingDict {
 
   changelog: {
     title: "Changelog",
-    subtitle: "New updates and improvements to Multica.",
+    subtitle: "New updates and improvements to Ripplan.",
     toc: "All releases",
     categories: {
       features: "New Features",
@@ -323,7 +323,7 @@ export function createEnDict(): LandingDict {
           "Open questions show in your Inbox and as Waiting for answer in the Issue header, which jumps to them.",
           "Choose which statuses auto-start agents in Settings → Workflows; existing workspaces keep agents paused in Backlog.",
           "Issues in a paused status show the waiting agent, with a one-click Move to Todo & start.",
-          "Limit who can view a skill to specific members; on Multica Cloud, this is a Business feature.",
+          "Limit who can view a skill to specific members; on Ripplan Cloud, this is a Business feature.",
           "Type $ in chat or a comment to pick a skill for that run, even one the agent doesn't have.",
           "Click Quota in the bottom bar to see how much of each runtime's plan limit is left.",
           "In the Inbox, press D or click Done to mark the Issue done and archive its notification.",
@@ -388,7 +388,7 @@ export function createEnDict(): LandingDict {
           "Where Connected Apps is enabled, Droid, Amp, and some OpenCode 2.x runs no longer fail before starting.",
           "On Windows, Codex runs using the unelevated sandbox now work when your profile folder has a long name.",
           "Agents using multica[bot] can check out private repositories on machines without GitHub credentials, and broken repo caches repair themselves.",
-          "Telegram replies link Issue references to their Multica page and render italics written with underscores.",
+          "Telegram replies link Issue references to their Ripplan page and render italics written with underscores.",
           "Connecting Feishu / Lark now grants the permissions lark-cli needs, so agents can read mail subjects and bodies.",
           "Self-hosted servers can send sign-in emails through SMTP servers that only support LOGIN authentication.",
           "Switching workspaces while a chat message sends no longer clears your draft or sends it to the wrong workspace.",
@@ -401,10 +401,10 @@ export function createEnDict(): LandingDict {
       {
         version: "0.16.0",
         date: "2026-12-15",
-        title: "Multica Cloud plans and billing with a free Business trial, plus CLI sign-in without a browser",
+        title: "Ripplan Cloud plans and billing with a free Business trial, plus CLI sign-in without a browser",
         changes: [],
         features: [
-          "Multica Cloud launches Free, Pro, and Business plans, priced per human member, with unlimited agents and runtimes on every plan.",
+          "Ripplan Cloud launches Free, Pro, and Business plans, priced per human member, with unlimited agents and runtimes on every plan.",
           "Try Business free for 14 days with no card, then upgrade and manage billing in Settings → Billing.",
           "Yearly billing saves 20%, and until January 31, 2027, a new yearly plan is 30% off its first year.",
           "On a machine without a browser, run multica login --remote, approve on any device, and paste the code back.",
@@ -471,19 +471,19 @@ export function createEnDict(): LandingDict {
       {
         version: "0.15.0",
         date: "2026-12-11",
-        title: "Multica MCP for your AI tools, personal docs, Issues from doc text, and agent commits as multica[bot]",
+        title: "Ripplan MCP for your AI tools, personal docs, Issues from doc text, and agent commits as multica[bot]",
         changes: [],
         features: [
-          "Connect Claude Code, Codex, Cursor, or any MCP client from Settings → Multica MCP and approve it in your browser.",
+          "Connect Claude Code, Codex, Cursor, or any MCP client from Settings → Ripplan MCP and approve it in your browser.",
           "Connected MCP clients can search and read Issues, docs, and projects, create and update Issues and docs, and comment.",
-          "Comments posted over MCP carry a via MCP badge, and Settings → Multica MCP lists connected clients and call logs.",
+          "Comments posted over MCP carry a via MCP badge, and Settings → Ripplan MCP lists connected clients and call logs.",
           "Stdio clients can connect through multica mcp with your CLI login; scripts can use a workspace-only MCP token.",
           "Create personal docs under Only me, visible only to you and agents you run, and publish them when ready.",
           "In docs, select text or hover a to-do and click Create issue to make an Issue linked in place.",
           "Agents can commit as multica[bot] and list whoever started the run as co-author, from the Git identity in Settings → Profile. Existing workspaces can switch in Settings → Code.",
           "For large monorepos, agents can check out only the folders a run needs, with defaults per repository or project.",
           "New checkouts can reuse dependency folders listed in .multica/worktree.toml instead of reinstalling them.",
-          "On desktop, Settings → Storage shows how much disk Multica uses locally and frees up what can be cleaned.",
+          "On desktop, Settings → Storage shows how much disk Ripplan uses locally and frees up what can be cleaned.",
           "An Issue's Activity records project, label, parent, blocker, PR link, and custom property changes, and stopped or rerun runs.",
           "The desktop menu bar icon lists active and recent local runs and opens a new Issue or the Inbox. On macOS, the run count beside it is now off by default; turn it on in Settings.",
           "Pin as many comments as you need on an Issue; the three-comment limit is gone.",
@@ -535,7 +535,7 @@ export function createEnDict(): LandingDict {
           "Add to current run works with attached files too, in comments, chat, and the CLI.",
           "⌘K finds commands from loose abbreviations, ranks the ones you use most first, and lists recent docs, chats, and views.",
           "On an Issue, press ⇧L to copy its link or ⌘. to copy its ID.",
-          "Multica Cloud's Terms of Service are at multica.ai/terms, and its sign-in page links to them and the Privacy Policy.",
+          "Ripplan Cloud's Terms of Service are at multica.ai/terms, and its sign-in page links to them and the Privacy Policy.",
         ],
         improvements: [
           "The Inbox delivers an agent's or squad's report when its work on an Issue finishes, not at every handoff. To follow each step, turn on Include squad handoffs in Settings → Notifications.",
@@ -589,7 +589,7 @@ export function createEnDict(): LandingDict {
           "On an agent's page, opening a current or recent run jumps to the comment that started it.",
           "Agent working status, wakeups, and PR check tracking are lighter on the server.",
           "In the CLI, issue list leaves out cancelled and other closed Issues by default.",
-          "Code under ee/, such as project folders, is licensed for free use, on the same terms as Multica.",
+          "Code under ee/, such as project folders, is licensed for free use, on the same terms as Ripplan.",
           "The official backend image moves to a supported Alpine release.",
         ],
         fixes: [
@@ -616,7 +616,7 @@ export function createEnDict(): LandingDict {
         title: "Delete your own account, fold runs that left no comment, and steadier task delivery to daemons",
         changes: [],
         features: [
-          "Delete your account from Settings → Profile on web and desktop. On servers connected to Multica Cloud, this needs Cloud's pre-deletion check to be available.",
+          "Delete your account from Settings → Profile on web and desktop. On servers connected to Ripplan Cloud, this needs Cloud's pre-deletion check to be available.",
           "Consecutive runs that left no comment fold into one line in an Issue; click it to see them.",
           "Open a runtime's settings from the ⋯ menu on its machine's row in the Runtimes list.",
           "Turn off the Inbox action bar in Settings → Preferences; Inbox shortcuts keep working.",
@@ -654,7 +654,7 @@ export function createEnDict(): LandingDict {
           "Move through Issue lists, tables, and boards with J and K, and select rows with X.",
           "Press S, A, P, or L to change the status, assignee, priority, or labels of the Issue in front of you.",
           "Press ? to see every shortcut, current page first, and record two-key shortcuts in Settings → Shortcuts.",
-          "Multica is available in Brazilian Portuguese.",
+          "Ripplan is available in Brazilian Portuguese.",
           "Where Cloud billing is enabled, eligible owners and admins can start a Business trial and see active yearly discounts.",
           "Workspaces with a Cloud guest limit show guest usage on Members and invite pages and say when it's full.",
           "Change a sub-Issue's stage right from a stage row in the Relations section.",
@@ -815,7 +815,7 @@ export function createEnDict(): LandingDict {
         fixes: [
           "Resending a comment after a lost response no longer posts it twice, and a doubled reaction is saved once.",
           "Completed Issues keep their status when agents run on them, and stage and squad handoffs fire once, on time.",
-          "Agent output hides Multica tokens, and agent tokens can no longer delete a workspace or see your other workspaces.",
+          "Agent output hides Ripplan tokens, and agent tokens can no longer delete a workspace or see your other workspaces.",
           "Duplicate marks in project activity and Issue timelines no longer reveal Issues in private projects you can't see.",
           "Annotation drafts survive new replies, image toolbars no longer cover thumbnails, and switching Issues no longer leaks memory.",
           "Saved Idle views keep their filter, and My work includes only squads led by your own agents.",
@@ -893,7 +893,7 @@ export function createEnDict(): LandingDict {
           "Desktop stable updates arrive only once every platform's build is ready, failed updates recover, and Windows arm64 no longer downgrades.",
           "Custom runtimes stay on the machine you chose instead of being copied to everyone's machines.",
           "Tasks waiting for a local folder no longer block others, and task pickup no longer deadlocks with chat sends.",
-          "Multica's temporary run instructions in a tracked AGENTS.md or CLAUDE.md no longer end up in agent commits.",
+          "Ripplan's temporary run instructions in a tracked AGENTS.md or CLAUDE.md no longer end up in agent commits.",
           "Skills you pick with / in chat or an Issue comment are now actually used by the agent.",
           "Settings → Code manages several GitHub connections, and pasted GitHub branch links fill in the right branch.",
           "Expired image links load again in the viewer, and anchors and links in HTML attachment previews work.",
@@ -959,7 +959,7 @@ export function createEnDict(): LandingDict {
           "Open a run to see the instructions, skills, and MCP servers it received.",
           "Run tasks on Factory Droid and Amp.",
           "The desktop app has one right-click menu everywhere, with quick actions for Issues.",
-          "Quick chat moves into a new bottom bar, and Shift+Cmd+J starts a new Ask Multica chat.",
+          "Quick chat moves into a new bottom bar, and Shift+Cmd+J starts a new Ask Ripplan chat.",
           "Select text in an agent's chat reply to annotate it, and the note is sent with your next message.",
           "Choose whether chat replies send system notifications, and desktop background chat alerts and the Dock unread count work again.",
           "Telegram replies show what the agent is doing as it works, with more detail in private chats than in groups.",
@@ -976,7 +976,7 @@ export function createEnDict(): LandingDict {
           "Messaging channels belong to agents and connect with one click, and GitHub authorization brings you back with the repository selected.",
           "Agent filters share one meaning of \"my agents\", add Idle, and Issues show who actually requested an agent's work.",
           "Execution logs show command input line by line, and the runtime usage page keeps its time range.",
-          "Lark tasks include message, thread, and sender IDs, and Qoder sessions are marked as coming from Multica.",
+          "Lark tasks include message, thread, and sender IDs, and Qoder sessions are marked as coming from Ripplan.",
           "The CLI links local images in a body to the attachments uploaded with it.",
           "The web app caches translations for each language, so pages load less repeated data.",
         ],
@@ -1004,7 +1004,7 @@ export function createEnDict(): LandingDict {
         title: "Appearance themes, private projects for everyone, and Issue environments",
         changes: [],
         features: [
-          "The Multica website is redesigned, with its own address for each language (/zh, /ja, /ko).",
+          "The Ripplan website is redesigned, with its own address for each language (/zh, /ja, /ko).",
           "Settings → Appearance: pick one of five built-in themes and set fonts, sizes, density, and contrast.",
           "Private projects are available in every workspace. Their Issues are visible only to project members and workspace owners and admins.",
           "An Issue's sidebar lists the services its runs started under Environments. On macOS and Linux, agents can keep a service running with multica env start.",
@@ -1014,7 +1014,7 @@ export function createEnDict(): LandingDict {
           "Turn on Include sub-issues in the execution log to see runs and cost across all sub-Issues.",
           "Filter the Inbox the same way as Issues.",
           "Hand a workflow step to a squad.",
-          "Multica is available in Russian.",
+          "Ripplan is available in Russian.",
           "Run a personal agent on Muse app with the new museapp backend.",
           "Qoder can use the workspace's GitHub App to access repositories.",
           "Open an Issue from the web app in the desktop app.",
@@ -1058,7 +1058,7 @@ export function createEnDict(): LandingDict {
           "Pin workspaces to the top of the workspace switcher.",
           "When creating a sub-Issue, you can copy fields from its parent Issue.",
           "Open ? → What's new to see the highlights of each release.",
-          "Multica is available in Spanish (Spain). Switch the language in Settings or from the account menu.",
+          "Ripplan is available in Spanish (Spain). Switch the language in Settings or from the account menu.",
           "Qoder Cloud Agents can connect IM integrations, receive chat attachments and send files back to the chat, and be picked as a squad leader in quick create.",
           "Agents can read saved views with view list and view issues, using the same filters and paging as the app.",
           "Plugins can read a task's messages with GET /v1/tasks/{task_id}/messages and fetch only new ones by seq.",
@@ -1079,7 +1079,7 @@ export function createEnDict(): LandingDict {
           "Long chat histories and an agent's recent work list stay fast.",
           "The Runtimes sidebar shows how many machines are online.",
           "The docs are available in Traditional Chinese, and the app links to them when you use Traditional Chinese.",
-          "Multica has a Japanese README.",
+          "Ripplan has a Japanese README.",
           "In every workspace, owners and admins can delete any Issue, while members can delete only Issues they or their agents created, and agents only their own. This applies to single and bulk deletes.",
           "Project creators can delete their own projects. Deleting asks for confirmation and closes only after the server confirms.",
           "Filters show a loading state while their data loads and a retry if it fails, instead of an empty list.",
@@ -1136,14 +1136,14 @@ export function createEnDict(): LandingDict {
           "Set up a WeCom bot by scanning a QR code, and see the agent's progress while it replies.",
           "Qoder Cloud Agents supports chat, quick create, and Issue attachments, and shows Qoder credits for each run.",
           "Run tasks on ZCode.",
-          "Send extra instructions to a running Pi agent. Pi also loads the skills Multica installs.",
+          "Send extra instructions to a running Pi agent. Pi also loads the skills Ripplan installs.",
           "Limit how many tasks a runtime runs at once.",
           "Manage workflows from the CLI.",
           "See Hermes tokens and cost while a run is in progress.",
           "Resolved threads show their conclusion, so agents skip settled discussions.",
         ],
         improvements: [
-          "Multica has a refreshed logo, icons, and colors.",
+          "Ripplan has a refreshed logo, icons, and colors.",
           "The agent list has search again, and agent settings open from more places.",
           "Empty pages share one look and suggest a next step.",
           "Attachment previews have a pager below the file.",
@@ -1189,7 +1189,7 @@ export function createEnDict(): LandingDict {
           "On narrow screens, a button jumps the timeline to the latest activity. Desktop keeps the navigation rail on the right.",
         ],
         improvements: [
-          "Multica's own icons are used across the app, with consistent menu spacing and text sizes.",
+          "Ripplan's own icons are used across the app, with consistent menu spacing and text sizes.",
           "Tooltips with the full text appear only when a label is cut off, after a short delay, so they pop up less while you move the mouse.",
           "Click a run to open its full record. The execution log folds queued runs and compacts history and costs, while active runs and stop buttons stay in view.",
           "The workflow list shows project usage on one line, with the full list a click away, and handoff steps show the handler's name.",
@@ -1306,7 +1306,7 @@ export function createEnDict(): LandingDict {
         ],
         fixes: [
           "Task credentials can no longer reach other workspaces or be swapped for long-lived ones, and a daemon can only claim and update tasks for runtimes its owner controls.",
-          "When an agent delivers to another branch or rewrites its starting point, Multica repairs it once if your base content is safe; failures show as local folder errors, not provider outages.",
+          "When an agent delivers to another branch or rewrites its starting point, Ripplan repairs it once if your base content is safe; failures show as local folder errors, not provider outages.",
           "Removing injected instructions keeps the file's original line endings and your own edits, with no unrelated commits.",
           "Kiro runs that panic fail quickly, and broken resumed sessions are retired instead of hanging.",
           "OpenCode checks for future timestamps before resuming a session, and bundled OpenCode 2.x runs are no longer marked failed when the final step event is missing.",
@@ -1537,7 +1537,7 @@ export function createEnDict(): LandingDict {
           "Add new instructions to a Grok Build task while it is still running.",
           "Browse every attachment on an Issue full-window and page through them.",
           "Read the whole documentation site in French.",
-          "Find licensing answers, the privacy policy, and the team behind Multica on the site.",
+          "Find licensing answers, the privacy policy, and the team behind Ripplan on the site.",
           "Self-hosted admins can make automatic titles and quick actions respond faster.",
         ],
         improvements: [
@@ -1598,7 +1598,7 @@ export function createEnDict(): LandingDict {
           "Choose the branch or commit a project's repository work starts from.",
           "Copy a direct link to any comment or reply, and open it with that comment highlighted.",
           "A WeCom answer comes back inside the message you asked from.",
-          "Point a self-hosted Multica at Gitea or a compatible mirror for updates.",
+          "Point a self-hosted Ripplan at Gitea or a compatible mirror for updates.",
         ],
         improvements: [
           "A long WeCom answer arrives in full instead of being dropped.",
@@ -1903,8 +1903,8 @@ export function createEnDict(): LandingDict {
         features: [
           "Use Huawei Cloud CodeArts as a native agent runtime.",
           "Pick its models, pick up past sessions, and bring your MCP servers and local Skills.",
-          "Install Multica natively on iPad, in any screen orientation.",
-          "WeCom bot replies still arrive when you self-host Multica across several servers.",
+          "Install Ripplan natively on iPad, in any screen orientation.",
+          "WeCom bot replies still arrive when you self-host Ripplan across several servers.",
           "See how many WeCom replies never made it out, and why.",
         ],
         improvements: [
@@ -2161,7 +2161,7 @@ export function createEnDict(): LandingDict {
           "You can now create a share link that lets someone join your workspace directly.",
           "The transcript now reads as steps, with a two-lane timeline and an outcome summary.",
           "Files sent in Slack now arrive in the conversation as attachments.",
-          "You can now add Multica to your phone's home screen and open it like an app.",
+          "You can now add Ripplan to your phone's home screen and open it like an app.",
           "Browser tabs are now named after the workspace page you have open.",
           "Imported skills now show where they came from.",
           "A mention of the Issue you are reading now reads as \"This issue\".",
@@ -2321,7 +2321,7 @@ export function createEnDict(): LandingDict {
           "Oh-My-Pi can now run your agents as well.",
           "Voice notes sent in WeCom now reach your agents as text.",
           "Kimi and Pi agents can now be set to think harder or faster.",
-          "Cmd/Ctrl+click or middle-click any link in Multica to open it in a new tab.",
+          "Cmd/Ctrl+click or middle-click any link in Ripplan to open it in a new tab.",
           "When WeCom cannot connect, the page now says whether it was refused or simply unreachable.",
         ],
         improvements: [
@@ -2527,7 +2527,7 @@ export function createEnDict(): LandingDict {
           "Every workspace can now label agents and Skills to keep them organized.",
           "Codex on Linux now uses the tools and logins already set up on that machine.",
           "Built-in Skills have consistent names and take up far less of each agent run.",
-          "Dimmed text across Multica is now solid and readable instead of washed out.",
+          "Dimmed text across Ripplan is now solid and readable instead of washed out.",
         ],
         fixes: [
           "Multi-line prompts sent to Copilot on Windows no longer lose their line breaks.",
@@ -2556,14 +2556,14 @@ export function createEnDict(): LandingDict {
         ],
         improvements: [
           "Issue tables stay responsive when you switch workspaces.",
-          "Multica's interface and four-language docs are more consistent and readable.",
+          "Ripplan's interface and four-language docs are more consistent and readable.",
           "Attachment-heavy CLI and agent workflows now transfer less data.",
           "Self-hosted setup now carries your configuration into the daemon.",
         ],
         fixes: [
           "Codex file changes are now preserved in task transcripts.",
           "Hermes agents now recover from a lost resumed session.",
-          "Qoder CLI is now found when Multica starts from a desktop app.",
+          "Qoder CLI is now found when Ripplan starts from a desktop app.",
           "Daemon updates no longer wait forever while the machine is idle.",
           "Issue activity labels no longer clip letters below the baseline.",
         ],
@@ -2614,7 +2614,7 @@ export function createEnDict(): LandingDict {
           "Long pasted text now becomes a text attachment automatically.",
           "Uploads now appear once and become draft content only after they finish.",
           "Webhook URLs now hide their secret tokens until you choose to reveal them.",
-          "Starting Multica with many workspaces now launches far fewer agent checks.",
+          "Starting Ripplan with many workspaces now launches far fewer agent checks.",
           "Usage rankings now focus on the top agents and sort failures more clearly.",
           "Each composer now leaves the cursor where that surface expects it.",
         ],
@@ -2789,7 +2789,7 @@ export function createEnDict(): LandingDict {
           "Your settings now save reliably after you reopen the panel.",
           "Resumed Codex tasks now report their usage accurately.",
           "Comments no longer turn the wrong text into links.",
-          "Direct chat replies now stay in Multica.",
+          "Direct chat replies now stay in Ripplan.",
           "AI-assisted creation is now always available.",
           "The Issues page no longer stutters when you first open it.",
           "Codex agents on Linux now save their Git details correctly.",
@@ -3093,7 +3093,7 @@ export function createEnDict(): LandingDict {
         changes: [],
         features: [
           "The task transcript remembers your filter and expansion choices, and restores them the next time you open the run.",
-          "Self-hosted (Helm): a new `postgres.external.enabled` toggle points Multica at an externally managed PostgreSQL (RDS, CNPG, Cloud SQL, Neon…) and skips the built-in database.",
+          "Self-hosted (Helm): a new `postgres.external.enabled` toggle points Ripplan at an externally managed PostgreSQL (RDS, CNPG, Cloud SQL, Neon…) and skips the built-in database.",
         ],
         fixes: [
           "Ordered-list caret no longer strands on the block below when a comment draft with an empty `1. ` line reloads.",
@@ -3147,8 +3147,8 @@ export function createEnDict(): LandingDict {
         title: "Slack /issue slash command, ByteDance TRAE CLI runtime, and Claude Sonnet 5",
         changes: [],
         features: [
-          "Slack's native /issue slash command creates a Multica Issue and replies to you privately with the link.",
-          "A Slack user who already linked their account to one Multica bot no longer re-links when the same Slack workspace connects a second bot.",
+          "Slack's native /issue slash command creates a Ripplan Issue and replies to you privately with the link.",
+          "A Slack user who already linked their account to one Ripplan bot no longer re-links when the same Slack workspace connects a second bot.",
           "Slack channel context is now driven by two focused reads: a channel overview and a per-thread read.",
           "ByteDance TRAE CLI (traecli) joins the built-in agent runtimes over the standard ACP transport.",
           "Claude Sonnet 5 is now available in the Anthropic model catalog with introductory pricing.",
@@ -3164,7 +3164,7 @@ export function createEnDict(): LandingDict {
           "Cursor and Kiro runtime completion transcripts are recovered so the final result no longer goes missing.",
           "Self-host: MULTICA_SLACK_SECRET_KEY is now passed through to the backend container in docker-compose.selfhost.yml. (Community-reported.)",
           "The Issues board \"N working\" chip counts distinct Issues instead of distinct agents.",
-          "Anonymous self-host source-channel reports go back to the official Multica API endpoint.",
+          "Anonymous self-host source-channel reports go back to the official Ripplan API endpoint.",
           "Comment deep-link highlights are now background-only and consistent between root comments and replies.",
         ],
       },
@@ -3175,7 +3175,7 @@ export function createEnDict(): LandingDict {
         changes: [],
         features: [
           "Autopilots now have a clear write-permission layer, plus a Manage Access dialog that lets the creator grant write access to specific workspace members.",
-          "Slack channels can backfill their conversation history into Multica, so an agent has the prior context the moment it joins.",
+          "Slack channels can backfill their conversation history into Ripplan, so an agent has the prior context the moment it joins.",
           "Slack messages show a 👀 reaction while an agent is preparing its reply, and the reaction is always cleared on the way out.",
           "Skill bundles can be installed from a local .skill or .zip archive.",
           "multica issue commands no longer accept short UUID prefixes — use the issue key (MUL-123) or the full UUID.",
@@ -3203,7 +3203,7 @@ export function createEnDict(): LandingDict {
           "Issues now have a Remove parent action, so you can detach a sub-Issue without first having to pick a different parent.",
         ],
         improvements: [
-          "The local daemon reconnects to Multica through a more resilient WebSocket flow with bounded backoff, so brief network drops recover smoothly instead of stalling.",
+          "The local daemon reconnects to Ripplan through a more resilient WebSocket flow with bounded backoff, so brief network drops recover smoothly instead of stalling.",
           "The daemon now bounds each runtime probe with its own timeout, so a single wedged CLI can no longer block every other runtime from coming online.",
         ],
         fixes: [
@@ -3440,7 +3440,7 @@ export function createEnDict(): LandingDict {
         title: "CodeBuddy Runtime",
         changes: [],
         features: [
-          "CodeBuddy can now run local Multica agents, with its available model and effort choices shown automatically",
+          "CodeBuddy can now run local Ripplan agents, with its available model and effort choices shown automatically",
           "Quick-created Issues now keep uploaded files attached from the first draft through the final Issue",
         ],
         improvements: [
@@ -3482,15 +3482,15 @@ export function createEnDict(): LandingDict {
           "Comment boxes now show which agents or squads will start work before you send, with controls to avoid accidental runs",
           "Run transcripts now include timestamps, making agent progress and handoffs easier to review",
           "Autopilot detail pages now show who created each autopilot",
-          "Claude Fable 5 is now available in Multica's supported model and pricing list",
+          "Claude Fable 5 is now available in Ripplan's supported model and pricing list",
           "Issue conversations can now resolve a specific reply, making long threads easier to close while keeping the final answer visible",
-          "Lark and Feishu conversations now show a typing reaction while Multica is preparing a reply, then clear it before the answer is sent",
+          "Lark and Feishu conversations now show a typing reaction while Ripplan is preparing a reply, then clear it before the answer is sent",
           "Agent runs now know who started each task, making handoffs, audit trails, and privacy-aware behavior more accurate",
-          "OpenClaw users can point Multica at a custom app location and data folder from their local configuration",
+          "OpenClaw users can point Ripplan at a custom app location and data folder from their local configuration",
         ],
         improvements: [
           "Comment trigger indicators are quieter, clearer, and less likely to crowd long agent names",
-          "Desktop now disables daemon start and stop controls when the daemon is managed outside Multica, such as in WSL2",
+          "Desktop now disables daemon start and stop controls when the daemon is managed outside Ripplan, such as in WSL2",
           "The active agent indicator in an Issue header is easier to read, with motion only while work is running and clearer queued wording otherwise",
           "The CLI now gives clearer guidance around common errors, sign-in problems, and project setup values",
         ],
@@ -3514,7 +3514,7 @@ export function createEnDict(): LandingDict {
         title: "Web Notifications and /note Command",
         changes: [],
         features: [
-          "The web app can now show native browser notification banners, making workspace activity easier to catch while Multica is in the background",
+          "The web app can now show native browser notification banners, making workspace activity easier to catch while Ripplan is in the background",
           "Comments that start with /note can record context without waking the assigned agent, so teams can leave coordination notes without triggering a run",
           "Antigravity is now available as a per-agent model choice for daemon-run agents",
           "The CLI now explains common request failures in plain language and points to the next action",
@@ -3572,10 +3572,10 @@ export function createEnDict(): LandingDict {
         title: "Lark Bot Integration",
         changes: [],
         features: [
-          "Multica now supports Lark as a third-party integration, so teams can scan a QR code and create a Multica agent as a Lark Bot",
+          "Ripplan now supports Lark as a third-party integration, so teams can scan a QR code and create a Ripplan agent as a Lark Bot",
           "Chat now has a searchable agent picker and an explicit context picker, making it easier to choose who should respond and what they should see",
           "Descriptions and comments now support checkbox task lists for lightweight planning inside an Issue",
-          "Agents now include built-in Multica skills so they can follow workspace workflows more consistently",
+          "Agents now include built-in Ripplan skills so they can follow workspace workflows more consistently",
         ],
         improvements: [
           "Chat context is represented with clear mentions, making handoffs and later review easier to understand",
@@ -3619,7 +3619,7 @@ export function createEnDict(): LandingDict {
         title: "Japanese Support and /skill Command",
         changes: [],
         features: [
-          "Multica now supports Japanese across the app, site, and docs",
+          "Ripplan now supports Japanese across the app, site, and docs",
           "Chat now supports a /skill command for choosing an agent Skill",
           "Workspaces can now show a custom logo",
           "Teams can add Skills to an agent without replacing existing Skills",
@@ -3675,7 +3675,7 @@ export function createEnDict(): LandingDict {
         changes: [],
         features: [
           "Agents that continue work from an Issue comment now resume the previous session instead of starting over, keeping the task context intact",
-          "Multica now supports Korean across the app, public site, and documentation, including Korean docs pages and localized date formatting",
+          "Ripplan now supports Korean across the app, public site, and documentation, including Korean docs pages and localized date formatting",
           "Issue pages now keep active agent work visible near the title, with a cleaner view when multiple agents are working at once",
           "Agents can scan Issue discussions faster with thread previews, reply counts, and recent activity before opening the full conversation",
           "OpenClaw runtimes can use the MCP setup saved on an agent, and Claude Opus 4.8 is available in model selection and usage estimates",
@@ -3723,7 +3723,7 @@ export function createEnDict(): LandingDict {
         title: "Local Working Directories",
         changes: [],
         features: [
-          "Projects can now use a local working directory on Desktop, so tasks can run in an existing folder while Multica shows when another task is waiting for that directory",
+          "Projects can now use a local working directory on Desktop, so tasks can run in an existing folder while Ripplan shows when another task is waiting for that directory",
           "Autopilot webhook triggers can now filter incoming events and actions before work starts, with docs linked directly from the setup flow",
           "Swimlane views can group Issues by parent Issue, project, or assignee, making large boards easier to slice by how the team plans work",
           "Comments now support selecting multiple attachments and keeping, removing, or replacing attachments while editing",
@@ -3770,11 +3770,11 @@ export function createEnDict(): LandingDict {
       {
         version: "0.3.8",
         date: "2026-05-25",
-        title: "Multica for iOS, Helm Self-Hosting & Smoother Collaboration",
+        title: "Ripplan for iOS, Helm Self-Hosting & Smoother Collaboration",
         changes: [],
         features: [
-          "Multica for iOS is now available as our first official usable mobile client, covering login, workspaces, inbox, Issues, projects, chat, comments, reactions, presence, and live updates; it is not on the App Store yet, so users need to build and install it manually",
-          "Self-hosted teams can now deploy Multica to Kubernetes with a Helm chart, while Docker-based installs keep clearer port and URL controls",
+          "Ripplan for iOS is now available as our first official usable mobile client, covering login, workspaces, inbox, Issues, projects, chat, comments, reactions, presence, and live updates; it is not on the App Store yet, so users need to build and install it manually",
+          "Self-hosted teams can now deploy Ripplan to Kubernetes with a Helm chart, while Docker-based installs keep clearer port and URL controls",
           "Project resource pickers now include repository search, and workspace repository settings can store descriptions that help agents understand each codebase",
           "Runtime usage now recognizes DeepSeek, Kimi K2.6, Zhipu GLM, and long-context Claude Opus model costs more accurately",
           "The public site now supports use-case pages and a clearer path to Docs, Changelog, and getting started",
@@ -3788,7 +3788,7 @@ export function createEnDict(): LandingDict {
         ],
         fixes: [
           "Issue timelines stay in chronological order when live comments and activity arrive close together",
-          "Codex runs no longer inherit hidden host memory during Multica tasks, and Pi runs receive a cleaner end-of-input signal",
+          "Codex runs no longer inherit hidden host memory during Ripplan tasks, and Pi runs receive a cleaner end-of-input signal",
           "Local runtime delete actions now avoid self-healing rows that would immediately reappear, and dependency updates close server security advisories",
           "Title fields now refresh safely after external updates, and markdown code no longer uses ligatures that can distort command flags",
         ],
@@ -3918,7 +3918,7 @@ export function createEnDict(): LandingDict {
         ],
         improvements: [
           "Failed issue actions now show clearer error messages so teams can understand what happened without digging through logs",
-          "GitHub-linked pull requests now surface CI and merge-conflict status inside Multica",
+          "GitHub-linked pull requests now surface CI and merge-conflict status inside Ripplan",
           "Self-hosted deployments get safer defaults and clearer guidance for reverse proxies, auth limits, and local-only services",
           "Search results are ranked more usefully and include better snippets",
         ],
@@ -4010,7 +4010,7 @@ export function createEnDict(): LandingDict {
         title: "GitHub Integration, Chat Attachments & Safer Issue Navigation",
         changes: [],
         features: [
-          "Connect GitHub so linked pull requests appear on Multica issues, sync their status, and close the Multica issue automatically when the PR closes",
+          "Connect GitHub so linked pull requests appear on Ripplan issues, sync their status, and close the Ripplan issue automatically when the PR closes",
           "Chat messages can include file attachments and image previews",
           "Agents and runtimes can now be kept public or private for clearer team access",
           "Stopping a single agent task now asks for confirmation before it is terminated",
@@ -4021,7 +4021,7 @@ export function createEnDict(): LandingDict {
           "Long issue timelines scroll more smoothly",
           "The feedback dialog now points contributors toward GitHub discussions and issues",
           "Self-hosted Caddy guidance now calls out real-time connection requirements",
-          "Linux desktop packages show the Multica app icon again",
+          "Linux desktop packages show the Ripplan app icon again",
         ],
         fixes: [
           "Downloaded attachments keep their original filenames",
@@ -4123,7 +4123,7 @@ export function createEnDict(): LandingDict {
           "Linux daemon self-restart uses `brew prefix` symlinks, so Homebrew Cellar deletion no longer orphans runtimes",
           "CLI short IDs now route correctly — copied prefixes no longer 404",
           "Windows non-ASCII comment / description input lands via new `--content-file` / `--description-file` flags",
-          "Windows / Linux desktop replaces the Electron placeholder icon with the Multica asterisk",
+          "Windows / Linux desktop replaces the Electron placeholder icon with the Ripplan asterisk",
           "Orphaned timeline replies are now correctly surfaced",
           "Timeline comment pagination budget excludes activities, so heavy activity no longer crowds out real comments",
         ],
@@ -4227,7 +4227,7 @@ export function createEnDict(): LandingDict {
         ],
         improvements: [
           "Daemon `/tasks/claim` polling uses a Redis empty-claim fast-path, dropping idle DB load and reclaiming disk on long-open issues",
-          "Multica Agent commits include a `Co-authored-by` trailer for proper Git attribution",
+          "Ripplan Agent commits include a `Co-authored-by` trailer for proper Git attribution",
           "Desktop blocks Cmd+R / Ctrl+R / F5 from reloading the app and shows the real version in dev and Updates settings",
         ],
         fixes: [
@@ -4839,14 +4839,14 @@ export function createEnDict(): LandingDict {
     hero: {
       eyebrow: "Desktop app",
       title: {
-        mac: "Download Multica for macOS",
-        windows: "Download Multica for Windows",
-        linux: "Download Multica for Linux",
-        other: "Download Multica",
+        mac: "Download Ripplan for macOS",
+        windows: "Download Ripplan for Windows",
+        linux: "Download Ripplan for Linux",
+        other: "Download Ripplan",
       },
       lead: "The desktop app comes with the agent daemon, so Claude Code, Codex and the other coding agents on this computer connect on their own.",
       leadOther: "Desktop apps for macOS, Windows and Linux, each with the agent daemon built in.",
-      mobileNote: "Multica’s desktop app runs on macOS, Windows and Linux. Open this page on your computer to download it.",
+      mobileNote: "Ripplan’s desktop app runs on macOS, Windows and Linux. Open this page on your computer to download it.",
       primary: {
         macArm64Dmg: "Download for Apple Silicon",
         macX64Dmg: "Download for Intel",
@@ -4892,26 +4892,26 @@ export function createEnDict(): LandingDict {
       allDownloads: "All downloads",
       install: {
         title: "Install",
-        dmg: "Open the .dmg and drag Multica into Applications.",
-        zip: "Unzip it and move Multica into Applications.",
-        exe: "Run the installer. Multica opens when it finishes.",
+        dmg: "Open the .dmg and drag Ripplan into Applications.",
+        zip: "Unzip it and move Ripplan into Applications.",
+        exe: "Run the installer. Ripplan opens when it finishes.",
         appImage: "Make the AppImage executable, then run it.",
         deb: "Install the .deb with apt or your package manager.",
         rpm: "Install the .rpm with dnf or your package manager.",
       },
       signIn: {
         title: "Sign in",
-        body: "Open Multica and sign in with your account.",
+        body: "Open Ripplan and sign in with your account.",
         installed: "Already installed?",
-        open: "Open Multica",
+        open: "Open Ripplan",
       },
       agents: {
         title: "Bring your agents",
-        body: "Multica finds Claude Code, Codex and the other coding agents on this computer.",
+        body: "Ripplan finds Claude Code, Codex and the other coding agents on this computer.",
       },
       community: {
         label: "While it downloads",
-        githubTitle: "Follow Multica on GitHub",
+        githubTitle: "Follow Ripplan on GitHub",
         githubBody: "Star the repo to hear about new releases, or read the code behind the app you just downloaded.",
         star: "Star on GitHub",
         stars: "{count} stars",
@@ -4927,7 +4927,7 @@ export function createEnDict(): LandingDict {
   contactSales: {
     pageTitle: "Contact Sales",
     pageDescription:
-      "Talk to the Multica team about bringing your engineering team and coding agents onto one workspace.",
+      "Talk to the Ripplan team about bringing your engineering team and coding agents onto one workspace.",
     eyebrow: "Contact Sales",
     title: "Let’s understand your needs",
     fields: {
@@ -4939,7 +4939,7 @@ export function createEnDict(): LandingDict {
       companyName: "Company name",
       companySize: "Company size",
       countryRegion: "Country / Region",
-      useCase: "How do you plan to use or collaborate with Multica?",
+      useCase: "How do you plan to use or collaborate with Ripplan?",
       goals: "Your goals or challenges",
       selectPlaceholder: "Please select",
       submit: "Submit",
@@ -4954,10 +4954,10 @@ export function createEnDict(): LandingDict {
       { value: "1000+", label: "1,000+ employees" },
     ],
     useCases: [
-      { value: "evaluate", label: "Evaluating Multica for my team" },
-      { value: "adopt_team", label: "Rolling out Multica to a team or company" },
+      { value: "evaluate", label: "Evaluating Ripplan for my team" },
+      { value: "adopt_team", label: "Rolling out Ripplan to a team or company" },
       { value: "self_host", label: "Self-hosting on our own infrastructure" },
-      { value: "integrate", label: "Integrating Multica with existing tools" },
+      { value: "integrate", label: "Integrating Ripplan with existing tools" },
       { value: "partner", label: "Partnership or reseller inquiry" },
       { value: "other", label: "Something else" },
     ],
@@ -5005,22 +5005,22 @@ export function createEnDict(): LandingDict {
     ],
     consent: {
       intro:
-        "Multica respects your privacy. We’ll use your personal information only to manage your account and deliver the products or services you’ve requested. Occasionally, we’d love to share product updates, best practices, and insights that may be relevant to you. Please let us know below if you’d like to hear from us.",
+        "Ripplan respects your privacy. We’ll use your personal information only to manage your account and deliver the products or services you’ve requested. Occasionally, we’d love to share product updates, best practices, and insights that may be relevant to you. Please let us know below if you’d like to hear from us.",
       outreach:
-        "I’d like to receive one-to-one communication from Multica, including service updates, support inquiries, and business-related follow-ups.",
+        "I’d like to receive one-to-one communication from Ripplan, including service updates, support inquiries, and business-related follow-ups.",
       updates:
-        "I’d like to receive product updates, insights, and event invitations from Multica.",
+        "I’d like to receive product updates, insights, and event invitations from Ripplan.",
       unsubscribe:
         "You can unsubscribe from our communications at any time. For more details on how we handle your data and privacy rights, please review our",
       submitConsent:
-        "By clicking “Submit,” you consent to allow Multica to store and process your information for the purpose of delivering the requested content.",
+        "By clicking “Submit,” you consent to allow Ripplan to store and process your information for the purpose of delivering the requested content.",
       privacyLinkLabel: "Privacy Policy.",
       privacyLinkHref: "/privacy",
     },
     success: {
       title: "Thanks — we got it.",
       message:
-        "A member of the Multica team will respond within three business days. In the meantime, feel free to explore the docs or star us on GitHub.",
+        "A member of the Ripplan team will respond within three business days. In the meantime, feel free to explore the docs or star us on GitHub.",
       cta: "Back to home",
     },
     errors: {

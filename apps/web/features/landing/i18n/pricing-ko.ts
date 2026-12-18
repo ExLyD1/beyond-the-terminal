@@ -60,7 +60,7 @@ export const koPricingCopy: PricingDict = {
       audience: "보안, 컴플라이언스, 셀프 호스팅이 필요할 때.",
       cadence: "연간 계약",
       cta: "영업팀에 문의",
-      ctaNote: "Multica Cloud 또는 셀프 호스팅",
+      ctaNote: "Ripplan Cloud 또는 셀프 호스팅",
       includes: "Business의 모든 기능, 그리고",
       features: [
         { label: "SAML SSO와 SCIM" },
@@ -75,7 +75,7 @@ export const koPricingCopy: PricingDict = {
   },
   customPrice: "맞춤 견적",
   selfHost: {
-    title: "Multica를 직접 호스팅하시나요?",
+    title: "Ripplan를 직접 호스팅하시나요?",
     body: "커뮤니티 에디션은 조직 내부에서 무료로 쓸 수 있습니다. Enterprise는 SSO, 감사 로그, 맞춤 브랜딩, 셀프 호스팅 배포 지원을 더합니다.",
     contactSales: "영업팀에 문의",
     licensing: "라이선스",
@@ -183,7 +183,7 @@ export const koPricingCopy: PricingDict = {
         answer: "{date}까지 Pro나 Business를 연간 결제로 구독하면 첫해 30% 할인됩니다. 갱신은 정상 연간 요금으로 진행됩니다.",
       },
       {
-        question: "Multica를 직접 호스팅할 수 있나요?",
+        question: "Ripplan를 직접 호스팅할 수 있나요?",
         answer:
           "네. 커뮤니티 에디션은 조직 내부에서 무료로 쓸 수 있습니다. Enterprise는 SSO, 감사 로그, 맞춤 브랜딩, 셀프 호스팅 배포 지원을 더합니다.",
       },

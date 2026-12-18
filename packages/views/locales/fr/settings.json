@@ -453,7 +453,7 @@
         "description": "Ouvrir ou fermer la fenêtre de discussion flottante. À l'ouverture, le champ de message reçoit le focus."
       },
       "newChat": {
-        "label": "Demander à Multica",
+        "label": "Demander à Ripplan",
         "description": "Démarrer une nouvelle discussion dans la fenêtre de discussion flottante."
       },
       "findInIssue": {
@@ -650,7 +650,7 @@
   "chat": {
     "floating_label": "Fenêtre de discussion flottante",
     "floating_hint": "Afficher le bouton de chat flottant sur chaque page.",
-    "ask_agent_label": "Agent de Demander à Multica",
+    "ask_agent_label": "Agent de Demander à Ripplan",
     "ask_agent_hint": "L'agent avec lequel démarre une nouvelle discussion depuis la barre du bas, dans cet espace de travail.",
     "ask_agent_last_used": "Dernier utilisé"
   },
@@ -728,7 +728,7 @@
       "channels": "Messagerie",
       "workflows": "Workflows",
       "voice_input": "Saisie vocale",
-      "multica_mcp": "Multica MCP"
+      "multica_mcp": "Ripplan MCP"
     },
     "groups": {
       "personal": "Personnel",
@@ -1042,7 +1042,7 @@
       "git_name_hint": "Nom affiché dans la ligne Co-authored-by.",
       "git_name_placeholder": "Votre nom",
       "git_email_label": "E-mail de commit Git",
-      "git_email_hint": "Utilisez une adresse liée à votre hébergeur Git. Votre e-mail de connexion Multica n'est jamais utilisé automatiquement.",
+      "git_email_hint": "Utilisez une adresse liée à votre hébergeur Git. Votre e-mail de connexion Ripplan n'est jamais utilisé automatiquement.",
       "git_email_placeholder": "you@example.com",
       "preview_label": "Aperçu de la signature",
       "toast_connected": "Identité GitHub associée",
@@ -1147,7 +1147,7 @@
     },
     "system": {
       "title": "Notifications système",
-      "label": "Afficher les notifications système lorsque Multica est en arrière-plan"
+      "label": "Afficher les notifications système lorsque Ripplan est en arrière-plan"
     },
     "browser": {
       "label": "Notifications du navigateur",
@@ -1295,13 +1295,13 @@
     "add_account": "Ajouter un compte ou une organisation",
     "disconnect_account": "Déconnecter {{login}}",
     "errors": {
-      "missing_authorization": "GitHub n’a pas renvoyé d’autorisation utilisateur. Reconnectez-vous et terminez l’autorisation. Si cela se répète pour une installation existante, contactez votre opérateur Multica.",
+      "missing_authorization": "GitHub n’a pas renvoyé d’autorisation utilisateur. Reconnectez-vous et terminez l’autorisation. Si cela se répète pour une installation existante, contactez votre opérateur Ripplan.",
       "installation_not_authorized": "Pour une installation personnelle, utilisez le compte GitHub propriétaire. Pour une organisation, utilisez un compte administrateur de tous les dépôts autorisés et sélectionnez au moins un dépôt.",
       "invalid_state": "Cette demande de connexion GitHub a expiré ou est invalide. Recommencez depuis Paramètres → Code.",
       "incomplete_callback": "GitHub a renvoyé une réponse de connexion incomplète. Recommencez depuis Paramètres → Code.",
       "bad_workspace": "L’espace de travail de cette connexion est introuvable. Ouvrez l’espace souhaité et réessayez depuis Paramètres → Code.",
-      "verification_failed": "Impossible de vérifier votre accès à l’installation GitHub. Réessayez ; si cela se répète, demandez à votre opérateur Multica de vérifier la configuration de la GitHub App.",
-      "persist_failed": "Impossible d’enregistrer la connexion GitHub. Réessayez depuis Paramètres → Code ; si cela se répète, contactez votre opérateur Multica."
+      "verification_failed": "Impossible de vérifier votre accès à l’installation GitHub. Réessayez ; si cela se répète, demandez à votre opérateur Ripplan de vérifier la configuration de la GitHub App.",
+      "persist_failed": "Impossible d’enregistrer la connexion GitHub. Réessayez depuis Paramètres → Code ; si cela se répète, contactez votre opérateur Ripplan."
     },
     "feature_co_author_bot_description": "En mode Bot géré, l'agent est auteur principal du commit et ajoute le déclencheur en Co-authored-by (omis si non lié ou en exécution autonome)."
   },
@@ -1375,7 +1375,7 @@
     "install_error_expired": "Le QR code a expiré avant l'autorisation. Scannez à nouveau.",
     "install_error_access_denied": "Installation annulée dans Lark.",
     "install_error_protocol": "Lark a refusé l'installation — réessayez.",
-    "install_error_bot_info": "Autorisation obtenue, mais Multica n'a pas pu récupérer l'identité du bot. Réessayez.",
+    "install_error_bot_info": "Autorisation obtenue, mais Ripplan n'a pas pu récupérer l'identité du bot. Réessayez.",
     "install_error_conflict": "Impossible d'enregistrer l'installation. Un autre bot est peut-être déjà associé à cet agent.",
     "install_error_installer_bind": "Le bot a été installé, mais votre identité Lark n'a pas pu être associée. Réessayez ou contactez le support.",
     "install_error_session_lost": "La session d'installation a expiré ou a été perdue. Scannez à nouveau pour recommencer.",
@@ -1420,7 +1420,7 @@
     "group_mentions_other": "{{count}} mentions",
     "group_forget": "Oublier",
     "group_forget_title": "Oublier ce groupe ?",
-    "group_forget_description": "Retire ce groupe de la liste de Multica sans supprimer de messages dans DingTalk.",
+    "group_forget_description": "Retire ce groupe de la liste de Ripplan sans supprimer de messages dans DingTalk.",
     "group_forget_cancel": "Annuler",
     "group_forget_confirm": "Oublier le groupe",
     "group_forget_success": "Groupe retiré de l'inventaire",
@@ -1477,7 +1477,7 @@
     "byo_secret_label": "Secret de connexion longue",
     "byo_secret_placeholder": "Collez le secret affiché une seule fois dans la console",
     "byo_bot_name_label": "Nom du bot dans la discussion (facultatif)",
-    "byo_bot_name_placeholder": "ex. Multica Bot",
+    "byo_bot_name_placeholder": "ex. Ripplan Bot",
     "byo_bot_name_hint": "Nécessaire uniquement si le nom contient une espace, pour que le bot distingue sa propre @-mention de la commande tapée à sa suite. Pour le changer ensuite — y compris après avoir renommé le bot dans la console WeCom — déconnectez ce bot et reconnectez-le.",
     "byo_submit": "Connecter",
     "byo_submitting": "Connexion…",
@@ -1485,7 +1485,7 @@
     "byo_success_toast": "Bot WeCom connecté",
     "byo_conflict_same_workspace": "Ce bot est déjà connecté à un autre agent de cet espace de travail. Déconnectez-le là-bas d'abord, puis connectez-le ici.",
     "byo_conflict_archived_agent": "Ce bot est connecté à un agent archivé de cet espace de travail. Restaurez cet agent, ou déconnectez son bot, avant de le connecter ici.",
-    "byo_conflict_other_workspace": "Ce bot est déjà connecté à un autre espace de travail Multica. Déconnectez-le là-bas avant de le connecter ici.",
+    "byo_conflict_other_workspace": "Ce bot est déjà connecté à un autre espace de travail Ripplan. Déconnectez-le là-bas avant de le connecter ici.",
     "byo_rejected": "Impossible de connecter le bot. Vérifiez l'ID du bot et le secret dans la console d'administration WeCom, et qu'il s'agit bien d'un bot intelligent avec la connexion longue activée.",
     "byo_credentials_rejected": "WeCom a rejeté cet ID de bot et ce secret. Vérifiez les deux dans la console d'administration WeCom, et qu'il s'agit bien d'un bot intelligent avec la connexion longue activée.",
     "byo_credentials_unverifiable": "Impossible de joindre WeCom pour vérifier ce bot. Vos identifiants n'ont pas été modifiés — réessayez dans un instant.",
@@ -1524,7 +1524,7 @@
     "disconnect": "Déconnecter",
     "disconnecting": "Déconnexion…",
     "disconnect_confirm_title": "Déconnecter ce bot Telegram ?",
-    "disconnect_confirm_description": "Le bot cessera de recevoir les messages Telegram pour cet espace de travail. L'historique des discussions dans Multica est conservé ; vous pourrez le reconnecter plus tard depuis le même agent.",
+    "disconnect_confirm_description": "Le bot cessera de recevoir les messages Telegram pour cet espace de travail. L'historique des discussions dans Ripplan est conservé ; vous pourrez le reconnecter plus tard depuis le même agent.",
     "disconnect_confirm_cancel": "Annuler",
     "toast_disconnected": "Bot Telegram déconnecté",
     "toast_disconnect_failed": "La déconnexion a échoué",
@@ -1633,7 +1633,7 @@
       "codex_hooks_external": "Configurez et redémarrez le daemon sur sa machine.",
       "codex_hooks_unavailable": "Réglage indisponible. Vérifiez la version et le profil du daemon.",
       "auto_start_title": "Démarrage automatique à l'ouverture",
-      "auto_start_description": "Démarre automatiquement le daemon local au lancement de Multica Desktop",
+      "auto_start_description": "Démarre automatiquement le daemon local au lancement de Ripplan Desktop",
       "auto_stop_title": "Arrêt automatique à la fermeture",
       "auto_stop_description": "Arrêter le daemon à la fermeture de Desktop.",
       "show_tray_task_count_title": "Afficher le nombre de tâches actives dans la barre des menus",
@@ -1719,8 +1719,8 @@
     },
     "storage": {
       "title": "Stockage",
-      "description": "Multica automatically clears completed task caches and idle workspaces.",
-      "description_with_quota": "Multica automatically clears completed task caches and frees idle workspaces above {{quota}}.",
+      "description": "Ripplan automatically clears completed task caches and idle workspaces.",
+      "description_with_quota": "Ripplan automatically clears completed task caches and frees idle workspaces above {{quota}}.",
       "refresh": "Actualiser",
       "used_label": "used",
       "reclaimable_summary": "{{size}} can be safely freed without affecting active tasks or uncommitted changes.",
@@ -1988,7 +1988,7 @@
     "title": "Donner des outils aux agents",
     "current": "Cette page",
     "mcp": "Ajoutés par les administrateurs, partagés dans l'espace de travail puis attribués agent par agent.",
-    "apps": "Des comptes d'équipe ou personnels connectés via Multica et ajoutés à chaque agent.",
+    "apps": "Des comptes d'équipe ou personnels connectés via Ripplan et ajoutés à chaque agent.",
     "plugins": "Paquets installés pouvant ajouter des outils, des hooks planifiés et du stockage, chacun avec ses propres autorisations."
   },
   "weixin": {
@@ -2364,13 +2364,13 @@
       "selected_domains": "Domaines sélectionnés ({{count}})",
       "incremental_scopes_badge": "droits supplémentaires",
       "scan_auth_hint": "Scannez pour approuver l’accès",
-      "token_managed_note": "Les jetons sont chiffrés sur le serveur Multica et renouvelés automatiquement.",
+      "token_managed_note": "Les jetons sont chiffrés sur le serveur Ripplan et renouvelés automatiquement.",
       "auto_resume_note": "Les agents en attente reprennent automatiquement une fois connecté.",
       "manage_scopes": "Gérer les domaines",
       "granted_domains_summary": "{{count}} domaines autorisés",
       "team_coming_soon_badge": "Bientôt",
       "team_coming_soon_hint": "Feishu / Lark accepte uniquement les comptes personnels pour le moment.",
-      "capabilities_note": "Encadré par les droits Feishu / Lark et les règles du proxy Multica. Les fichiers locaux fonctionnent directement ; les abonnements permanents et commandes locales de configuration sont désactivés.",
+      "capabilities_note": "Encadré par les droits Feishu / Lark et les règles du proxy Ripplan. Les fichiers locaux fonctionnent directement ; les abonnements permanents et commandes locales de configuration sont désactivés.",
       "grant_scopes_cta": "Accorder les permissions",
       "domains": {
         "docs": "Docs",
@@ -2575,7 +2575,7 @@
     "disconnect": "Déconnecter",
     "disconnect_dialog": {
       "title": "Déconnecter le client ?",
-      "description": "{{name}} perdra immédiatement l’accès à Multica MCP.",
+      "description": "{{name}} perdra immédiatement l’accès à Ripplan MCP.",
       "cancel": "Annuler",
       "confirm": "Déconnecter"
     },
@@ -2586,7 +2586,7 @@
     "connect_description": "Connexion via MCP OAuth 2.1 standard : autorisez dans votre navigateur, sans clé statique à copier.",
     "oauth_badge": "OAuth 2.1 · Sans clé",
     "oauth_hint": {
-      "claude": "Lancez /mcp après l’ajout : votre navigateur ouvrira la page d’autorisation Multica.",
+      "claude": "Lancez /mcp après l’ajout : votre navigateur ouvrira la page d’autorisation Ripplan.",
       "codex": "Collez dans ~/.codex/config.toml puis connectez-vous dans le navigateur.",
       "cursor": "Cliquez sur Ajouter à Cursor ou ajoutez-le à mcp.json, puis autorisez dans le navigateur.",
       "claude_ai": "Collez cette URL dans Claude.ai → Settings → Connectors → Add custom connector.",

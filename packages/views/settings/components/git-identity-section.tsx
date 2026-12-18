@@ -92,7 +92,7 @@ export function GitIdentitySection() {
 
   // On Desktop, OAuth completes in the external browser and returns a static
   // confirmation page rather than redirecting the app window. Refresh /api/me
-  // when the user returns to Multica so the linked handle appears immediately.
+  // when the user returns to Ripplan so the linked handle appears immediately.
   useEffect(() => {
     if (!awaitingDesktopSync || typeof window === "undefined") return;
     let active = true;

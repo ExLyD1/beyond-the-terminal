@@ -15,8 +15,8 @@ export const PWA_START_URL = "/inbox";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Multica",
-    short_name: "Multica",
+    name: "Ripplan",
+    short_name: "Ripplan",
     description:
       "The team workspace for coding agents — assign tasks, run recurring checks, and review every result together.",
     start_url: PWA_START_URL,

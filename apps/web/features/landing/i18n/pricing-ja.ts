@@ -60,7 +60,7 @@ export const jaPricingCopy: PricingDict = {
       audience: "セキュリティ、コンプライアンス、セルフホストのニーズに。",
       cadence: "年間契約",
       cta: "営業に問い合わせる",
-      ctaNote: "Multica Cloud またはセルフホスト",
+      ctaNote: "Ripplan Cloud またはセルフホスト",
       includes: "Business のすべてに加えて",
       features: [
         { label: "SAML SSO と SCIM" },
@@ -75,7 +75,7 @@ export const jaPricingCopy: PricingDict = {
   },
   customPrice: "要相談",
   selfHost: {
-    title: "Multica をセルフホストしますか？",
+    title: "Ripplan をセルフホストしますか？",
     body: "コミュニティ版は、組織内での利用なら無料です。Enterprise では SSO、監査ログ、独自のブランド、セルフホスト環境へのサポートが加わります。",
     contactSales: "営業に問い合わせる",
     licensing: "ライセンス",
@@ -184,7 +184,7 @@ export const jaPricingCopy: PricingDict = {
         answer: "{date}までに Pro か Business を年払いで契約すると、初年度が 30% オフになります。更新時は通常の年払い料金です。",
       },
       {
-        question: "Multica はセルフホストできますか？",
+        question: "Ripplan はセルフホストできますか？",
         answer:
           "はい。コミュニティ版は組織内での利用なら無料です。Enterprise では SSO、監査ログ、独自のブランド、セルフホスト環境へのサポートが加わります。",
       },

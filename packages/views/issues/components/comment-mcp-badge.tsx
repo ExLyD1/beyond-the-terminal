@@ -19,12 +19,12 @@ type CommentMcpBadgeProps = {
 };
 
 /**
- * Explicit source marker for comments authored through external Multica MCP
+ * Explicit source marker for comments authored through external Ripplan MCP
  * (MUL-10961). Renders nothing (without subscribing to workspace hooks) for
  * ordinary web/desktop/CLI/agent comments.
  *
  * Every viewer sees the badge and hover details; the comment's own non-guest
- * author can also click through to the matching entry in Settings -> Multica MCP -> Logs.
+ * author can also click through to the matching entry in Settings -> Ripplan MCP -> Logs.
  */
 export function CommentMcpBadge(props: CommentMcpBadgeProps) {
   if (props.entry.actor_source !== "mcp") return null;

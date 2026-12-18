@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Global scrollbar activity tracker for Multica's quiet slim-capsule scrollbars.
+ * Global scrollbar activity tracker for Ripplan's quiet slim-capsule scrollbars.
  *
  * Keeps fine-pointer WebKit/Blink scrollbars invisible at rest and reveals only
  * the specific container being scrolled (wheel, trackpad, keyboard, thumb drag)

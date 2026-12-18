@@ -148,10 +148,10 @@ describe("LoginPage", () => {
     expect(screen.queryByText(/your session expired/i)).not.toBeInTheDocument();
   });
 
-  it("renders email form with 'Sign in to Multica' title", () => {
+  it("renders email form with 'Sign in to Ripplan' title", () => {
     renderWithI18n(<LoginPage onSuccess={onSuccess} />);
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to ripplan/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/enter your email to get a sign-in code/i),
@@ -618,7 +618,7 @@ describe("LoginPage", () => {
     );
 
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to ripplan/i),
     ).toBeInTheDocument();
   });
 
@@ -815,7 +815,7 @@ describe("LoginPage", () => {
     await user.click(screen.getByRole("button", { name: /back/i }));
 
     expect(
-      screen.getByText(/sign in to multica/i),
+      screen.getByText(/sign in to ripplan/i),
     ).toBeInTheDocument();
   });
 

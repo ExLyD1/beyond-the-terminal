@@ -8,10 +8,10 @@
     "agent_link_no_access": "Vous n'avez pas accès à la discussion avec cet agent."
   },
   "fab": {
-    "running": "Multica travaille...",
+    "running": "Ripplan travaille...",
     "unread_one": "{{count}} discussion non lue",
     "unread_other": "{{count}} discussions non lues",
-    "default": "Demander à Multica"
+    "default": "Demander à Ripplan"
   },
   "bar": {
     "history": "Historique des discussions",
