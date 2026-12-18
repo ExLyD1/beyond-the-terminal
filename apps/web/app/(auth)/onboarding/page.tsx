@@ -56,12 +56,17 @@ export default function OnboardingPage() {
     // Mika setup can run. The new entry-point
     // judgment in callback / login handles "where should this user go on
     // login" so OnboardingPage no longer needs to second-guess it.
-    if (hasOnboarded) {
-      router.replace(resolvePostAuthDestination(workspaces, hasOnboarded));
+    if (hasOnboarded || workspaces.length > 0) {
+      const first = workspaces[0];
+      router.replace(
+        first
+          ? paths.workspace(first.slug).issues()
+          : resolvePostAuthDestination(workspaces, hasOnboarded),
+      );
     }
   }, [isLoading, user, hasOnboarded, workspacesReady, workspaces, router]);
 
-  if (isLoading || !user || hasOnboarded) return null;
+  if (isLoading || !user || !workspacesReady || hasOnboarded || workspaces.length > 0) return null;
 
   // Layout: page owns its own scroll (root layout sets `body {
   // overflow: hidden }` for the app-shell convention). OnboardingFlow
@@ -70,21 +75,9 @@ export default function OnboardingPage() {
   return (
     <div className="h-full overflow-y-auto bg-background">
       <OnboardingFlow
-        onComplete={(ws, destination) => {
+        onComplete={(ws) => {
           completingRef.current = true;
-          if (ws && destination?.kind === "chat") {
-            router.push(
-              paths.workspace(ws.slug).chatSession(destination.sessionId),
-            );
-          } else if (ws && destination?.kind === "issue") {
-            router.push(
-              paths.workspace(ws.slug).issueDetail(destination.issueRef),
-            );
-          } else if (ws) {
-            router.push(paths.workspace(ws.slug).issues());
-          } else {
-            router.push(paths.root());
-          }
+          router.push(ws ? paths.workspace(ws.slug).issues() : paths.root());
         }}
         runtimeInstructions={<CliInstallInstructions />}
       />

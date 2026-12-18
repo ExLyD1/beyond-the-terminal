@@ -124,6 +124,11 @@ const QUICK_SWITCH_SHORTCUTS: readonly ShortcutChord[] = ["1", "2", "3"].map((ke
 // description + agent across the agent→manual flip; project_id rides through
 // the same carry channel manual→agent uses, so the manual panel reads it
 // from `data?.project_id` without a parallel store.
+/** Demo: priority and due date stay in this form and are not drawn. */
+function demoShowsCreateField(field: "priority" | "due_date"): boolean {
+  return !["priority", "due_date"].includes(field);
+}
+
 export function AgentCreatePanel({
   onClose,
   onSwitchMode,
@@ -919,7 +924,7 @@ export function AgentCreatePanel({
               onOpenChange={(open) => setFieldPickerOpen(open ? "project" : null)}
             />
           )}
-          {(visibleFields.includes("priority") ||
+          {demoShowsCreateField("priority") && (visibleFields.includes("priority") ||
             priority !== "none" ||
             fieldPickerOpen === "priority") && (
             <PriorityPicker
@@ -937,7 +942,7 @@ export function AgentCreatePanel({
               onOpenChange={(open) => setFieldPickerOpen(open ? "priority" : null)}
             />
           )}
-          {(visibleFields.includes("due_date") ||
+          {demoShowsCreateField("due_date") && (visibleFields.includes("due_date") ||
             dueDate !== null ||
             fieldPickerOpen === "due_date") && (
             <DueDatePicker
@@ -971,13 +976,13 @@ export function AgentCreatePanel({
                   {t(($) => $.create_issue.agent.set_project)}
                 </DropdownMenuItem>
               )}
-              {!visibleFields.includes("priority") && priority === "none" && (
+              {demoShowsCreateField("priority") && !visibleFields.includes("priority") && priority === "none" && (
                 <DropdownMenuItem onClick={() => setFieldPickerOpen("priority")}>
                   <PriorityIcon priority="none" className="size-3.5" />
                   {t(($) => $.create_issue.agent.set_priority)}
                 </DropdownMenuItem>
               )}
-              {!visibleFields.includes("due_date") && dueDate === null && (
+              {demoShowsCreateField("due_date") && !visibleFields.includes("due_date") && dueDate === null && (
                 <DropdownMenuItem onClick={() => setFieldPickerOpen("due_date")}>
                   <CalendarDays className="size-3.5 text-muted-foreground" />
                   {t(($) => $.create_issue.agent.set_due_date)}

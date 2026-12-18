@@ -14,6 +14,7 @@ import { ProjectIcon } from "../../projects/components/project-icon";
 import { useT } from "../../i18n";
 import { PanelBody, PanelCount, PanelHeader, PanelLink, PanelList, PanelSection, isPathWithin } from "../panel-nav";
 import { routeIconForPath } from "../route-icon-components";
+import { isDesktopShell } from "../../platform";
 import { InboxSection, useInboxSectionRows } from "./inbox-section";
 
 const EMPTY_PROJECTS: Project[] = [];
@@ -65,14 +66,14 @@ export function GuestWorkPanel() {
             active={isPathWithin(pathname, p.myIssues())}
           />
         </PanelList>
-        {wsId && (
+        {wsId && isDesktopShell() && (
           <InboxSection
             wsId={wsId}
             rows={inboxRows}
             pathname={pathname}
           />
         )}
-        {wsId && <AutoArchivePromptDialog wsId={wsId} active={!!inboxOpenKey} />}
+        {wsId && isDesktopShell() && <AutoArchivePromptDialog wsId={wsId} active={!!inboxOpenKey} />}
         <PanelSection label={t(($) => $.panels.work.shared_projects)}>
           <PanelList>
             {shared.map((project) => (

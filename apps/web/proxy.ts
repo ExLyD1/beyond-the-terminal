@@ -171,19 +171,16 @@ function routeRequest(req: NextRequest): NextResponse {
     return NextResponse.redirect(url);
   }
 
-  // --- Root path: redirect logged-in users to their last workspace ---
-  // The official cloud host also serves the public marketing site. Visiting
-  // https://multica.ai/ must remain a public-site navigation even when a local
-  // desktop/runtime session has fresh auth cookies; explicit app routes such
-  // as /acme/issues and legacy /issues still route to the workspace app.
-  if (
-    pathname === "/" &&
-    hasSession &&
-    lastSlug &&
-    !isOfficialMarketingHost(req.nextUrl.hostname)
-  ) {
+  // Demo: the site root (and a language-prefixed root) opens the issues
+  // board, or login when no workspace is remembered. Skips the marketing site.
+  if (pathname === "/" || pathname === "/zh" || pathname === "/ko" || pathname === "/ja") {
     const url = req.nextUrl.clone();
-    url.pathname = `/${lastSlug}/issues`;
+    if (hasSession && lastSlug) {
+      url.pathname = `/${lastSlug}/issues`;
+    } else {
+      url.pathname = "/login";
+      url.search = "";
+    }
     return NextResponse.redirect(url);
   }
 

@@ -148,18 +148,18 @@ function ListRowContent({
 
   const cardCustomProperties = cardPropertyIds
     .map((id) => workspaceProperties.find((p) => p.id === id))
-    .filter((p): p is IssueProperty => !!p && issue.properties?.[p.id] !== undefined);
+    .filter((p): p is IssueProperty => !!p && issue.properties?.[p.id] !== undefined && !/estimate/i.test(`${p.name} ${p.id}`));
   const labels = issue.labels ?? [];
 
   const isDone = issueBehavesAsAny(issue, ["done", "closed"]);
   const hasAssignee = !!issue.assignee_type && !!issue.assignee_id;
-  const showPrioritySlot = !!storeProperties.priority;
+  const showPrioritySlot = false && !!storeProperties.priority;
   const showProjectSlot = !!storeProperties.project && !hideProjectSlot;
   const showChildProgress = !!storeProperties.childProgress && !!childProgress;
   const showAssigneeSlot = !!storeProperties.assignee;
   const showStartDateSlot = !!storeProperties.startDate;
-  const showDueDateSlot = !!storeProperties.dueDate;
-  const showLabels = !!storeProperties.labels && labels.length > 0;
+  const showDueDateSlot = false && !!storeProperties.dueDate;
+  const showLabels = false && !!storeProperties.labels && labels.length > 0;
   const pullRequests = useIssuePullRequestSummaries(issue.id, storeProperties.pullRequests);
   const showPullRequests = !!storeProperties.pullRequests && pullRequests.length > 0;
 

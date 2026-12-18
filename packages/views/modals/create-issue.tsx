@@ -165,6 +165,15 @@ function WorkflowHandoffHint({ projectId, status }: { projectId?: string; status
   );
 }
 
+/** Demo: these fields stay in the form code and are not drawn. */
+function demoShowsCreateField(field: "priority" | "labels" | "due_date"): boolean {
+  return !["priority", "labels", "due_date"].includes(field);
+}
+
+function demoShowsProperty(property: { id: string; name: string }): boolean {
+  return !/estimate/i.test(`${property.name} ${property.id}`);
+}
+
 export function ManualCreatePanel({
   onClose,
   onSwitchMode,
@@ -324,6 +333,7 @@ export function ManualCreatePanel({
   // Fetch parent issue details for the chip (status/identifier/title).
   // List cache usually has it already, so this resolves synchronously.
   const { data: workspaceProperties = [] } = useQuery(propertyListOptions(wsId));
+  const shownProperties = workspaceProperties.filter(demoShowsProperty);
   const { data: parentIssue } = useQuery({
     ...issueDetailOptions(wsId, parentIssueId ?? ""),
     enabled: !!parentIssueId,
@@ -1075,7 +1085,7 @@ export function ManualCreatePanel({
                   <CopyParentFields
                     key={parentIssue.id}
                     parent={parentIssue}
-                    properties={workspaceProperties}
+                    properties={shownProperties}
                     disabled={submitBusy}
                     onCopy={(copy) => {
                       if (copy.priority !== undefined) updatePriority(copy.priority);
@@ -1223,7 +1233,7 @@ export function ManualCreatePanel({
               )}
 
               {/* Priority */}
-              {showField.priority && (
+              {showField.priority && demoShowsCreateField("priority") && (
                 <PriorityPicker
                   priority={priority}
                   onUpdate={(u) => { if (u.priority) updatePriority(u.priority); }}
@@ -1257,7 +1267,7 @@ export function ManualCreatePanel({
                   add-label entry is exposed directly on the dialog. Draft mode:
                   selection is local until the issue is created (handleSubmit
                   attaches the labels afterward). */}
-              {showField.labels && (
+              {showField.labels && demoShowsCreateField("labels") && (
                 <LabelPicker
                   selectedIds={labelIds}
                   onSelectedIdsChange={updateLabelIds}
@@ -1320,7 +1330,7 @@ export function ManualCreatePanel({
               {/* Due date — collapsed into the ⋯ menu by default (moved off
                   the toolbar to make room for Labels). Same reveal rule as
                   start date. */}
-              {showField.due_date && (
+              {showField.due_date && demoShowsCreateField("due_date") && (
                 <DueDatePicker
                   dueDate={dueDate}
                   onUpdate={(u) => updateDueDate(u.due_date ?? null)}
@@ -1334,7 +1344,7 @@ export function ManualCreatePanel({
 
               {/* Workspace-defined fields use the same typed editors as issue
                   detail, but write into the persisted draft until creation. */}
-              {workspaceProperties
+              {shownProperties
                 .filter(
                   (property) =>
                     Object.prototype.hasOwnProperty.call(propertyValues, property.id) ||
@@ -1469,7 +1479,7 @@ export function ManualCreatePanel({
                       {t(($) => $.create_issue.set_status)}
                     </DropdownMenuItem>
                   )}
-                  {!showField.priority && (
+                  {!showField.priority && demoShowsCreateField("priority") && (
                     <DropdownMenuItem onClick={() => setFieldPickerOpen("priority")}>
                       <PriorityIcon priority="none" className="h-3.5 w-3.5" />
                       {t(($) => $.create_issue.set_priority)}
@@ -1481,7 +1491,7 @@ export function ManualCreatePanel({
                       {t(($) => $.create_issue.set_assignee)}
                     </DropdownMenuItem>
                   )}
-                  {!showField.labels && (
+                  {!showField.labels && demoShowsCreateField("labels") && (
                     <DropdownMenuItem onClick={() => setFieldPickerOpen("labels")}>
                       <Tag className="h-3.5 w-3.5" />
                       {t(($) => $.create_issue.set_labels)}
@@ -1493,7 +1503,7 @@ export function ManualCreatePanel({
                       {t(($) => $.create_issue.set_project)}
                     </DropdownMenuItem>
                   )}
-                  {!showField.due_date && (
+                  {!showField.due_date && demoShowsCreateField("due_date") && (
                     <DropdownMenuItem onClick={() => setDueDatePickerOpen(true)}>
                       <CalendarDays className="h-3.5 w-3.5" />
                       {t(($) => $.create_issue.set_due_date)}
@@ -1520,14 +1530,14 @@ export function ManualCreatePanel({
                     <ArrowDown className="h-3.5 w-3.5" />
                     {t(($) => $.create_issue.add_subissue)}
                   </DropdownMenuItem>
-                  {workspaceProperties.length > 0 && (
+                  {shownProperties.length > 0 && (
                     <DropdownMenuSub>
                       <DropdownMenuSubTrigger>
                         <Shapes className="h-3.5 w-3.5" />
                         {t(($) => $.create_issue.custom_properties)}
                       </DropdownMenuSubTrigger>
                       <DropdownMenuSubContent className="w-56">
-                        {workspaceProperties.map((property) => (
+                        {shownProperties.map((property) => (
                           <DropdownMenuItem
                             key={property.id}
                             disabled={Object.prototype.hasOwnProperty.call(

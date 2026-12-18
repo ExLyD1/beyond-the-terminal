@@ -48,6 +48,8 @@ async function resolveLoggedInDestination(
   hasOnboarded: boolean,
   workspaces: Workspace[],
 ): Promise<string> {
+  const first = workspaces[0];
+  if (first) return paths.workspace(first.slug).issues();
   if (!hasOnboarded) {
     try {
       const invites = await api.listMyInvitations();

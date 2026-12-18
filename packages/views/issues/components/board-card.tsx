@@ -84,7 +84,7 @@ export const BoardCardContent = memo(function BoardCardContent({
   const cardCustomProperties = cardPropertyIds
     .filter((id) => id !== groupedPropertyId)
     .map((id) => workspaceProperties.find((p) => p.id === id))
-    .filter((p): p is IssueProperty => !!p && issue.properties?.[p.id] !== undefined);
+    .filter((p): p is IssueProperty => !!p && issue.properties?.[p.id] !== undefined && !/estimate/i.test(`${p.name} ${p.id}`));
   const labels = issue.labels ?? [];
 
   const surfaceActions = useIssueSurfaceActionsOptional();
@@ -108,16 +108,16 @@ export const BoardCardContent = memo(function BoardCardContent({
   const canEdit = editable && !!surfaceActions;
 
   const hasAssignee = !!issue.assignee_type && !!issue.assignee_id;
-  const showPriority = storeProperties.priority && issue.priority !== "none";
+  const showPriority = false && storeProperties.priority && issue.priority !== "none";
   const showDescription = storeProperties.description && issue.description;
   const showAssigneeSection =
     storeProperties.assignee && cardGrouping !== "assignee" && hasAssignee;
   const showStartDate = storeProperties.startDate && issue.start_date;
-  const showDueDate = storeProperties.dueDate && issue.due_date;
+  const showDueDate = false && storeProperties.dueDate && issue.due_date;
   const showProject =
     storeProperties.project && cardGrouping !== "project" && project;
   const showChildProgress = storeProperties.childProgress && childProgress;
-  const showLabels = storeProperties.labels && labels.length > 0;
+  const showLabels = false && storeProperties.labels && labels.length > 0;
   const pullRequests = useIssuePullRequestSummaries(issue.id, storeProperties.pullRequests);
   const showPullRequests = storeProperties.pullRequests && pullRequests.length > 0;
   // Keeps the chip row from rendering an empty flex container when the status

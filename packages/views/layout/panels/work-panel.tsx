@@ -20,6 +20,7 @@ import { inboxTabFromParam } from "../../inbox/components/inbox-view";
 import { IssueContextMenuProvider } from "../../issues/actions";
 import { useIssueViewActions } from "../../issue-views/use-view-actions";
 import { useT } from "../../i18n";
+import { isDesktopShell } from "../../platform";
 import { PanelBody, PanelHeader, isPathWithin } from "../panel-nav";
 import { INBOX_LIST, InboxSection, useInboxSectionRows } from "./inbox-section";
 import { PinnedSection, usePanelPins } from "./pinned-section";
@@ -238,14 +239,14 @@ export function WorkPanel() {
         <PanelBody onClickCapture={rememberClickedIssue} onAuxClickCapture={rememberClickedIssue}>
           {wsId && <PinnedSection pins={pins} wsId={wsId} />}
 
-          {wsId && (
+          {wsId && isDesktopShell() && (
             <InboxSection
               wsId={wsId}
               rows={inboxRows}
               pathname={pathname}
             />
           )}
-          {wsId && <AutoArchivePromptDialog wsId={wsId} active={!!inboxOpenKey} />}
+          {wsId && isDesktopShell() && <AutoArchivePromptDialog wsId={wsId} active={!!inboxOpenKey} />}
 
           {wsId && (
             <ViewsSection

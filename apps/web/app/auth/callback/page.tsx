@@ -180,6 +180,12 @@ function CallbackContent() {
             return;
           }
 
+          const firstWorkspace = wsList[0];
+          if (firstWorkspace) {
+            router.push(paths.workspace(firstWorkspace.slug).issues());
+            return;
+          }
+
           // 2. Un-onboarded users may have pending invitations on their
           //    email even when no `next=` was carried (came from a fresh
           //    login on multica.ai instead of clicking the email link,

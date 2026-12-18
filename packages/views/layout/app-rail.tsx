@@ -62,6 +62,7 @@ import { isPathWithin } from "./panel-nav";
 import { useTeamAgentStatus } from "./panels/team-status";
 import { RAIL_ICON_BUTTON_CLASS } from "./rail-styles";
 import { RailWorkspaces } from "./rail-workspaces";
+import { isDesktopShell } from "../platform";
 import { routeIconForPath } from "./route-icon-components";
 import { useDragClickGuard } from "./use-drag-click-guard";
 
@@ -406,6 +407,10 @@ export function AppRail({
   const savedOrder = useRailOrderStore((s) => s.order);
   const setOrder = useRailOrderStore((s) => s.setOrder);
   const order = useMemo(() => resolveRailOrder(savedOrder), [savedOrder]);
+  const desktopShell = isDesktopShell();
+  const visibleOrder = desktopShell
+    ? order
+    : order.filter((id) => id !== "docs" && id !== "chat" && id !== "autopilots");
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const { arm: armClickGuard, release: releaseClickGuard } = useDragClickGuard();
 
@@ -483,9 +488,9 @@ export function AppRail({
           onDragEnd={onDragEnd}
           onDragCancel={releaseClickGuard}
         >
-          <SortableContext items={order} strategy={verticalListSortingStrategy}>
+          <SortableContext items={visibleOrder} strategy={verticalListSortingStrategy}>
             <ul className="flex flex-col items-center gap-0.5">
-              {order.map((id) => (
+              {visibleOrder.map((id) => (
                 <SortableRailItem key={id} id={id}>
                   <RailSpaceLink
                     space={id}
@@ -502,7 +507,7 @@ export function AppRail({
       )}
       <div className="mt-auto flex flex-col items-center gap-1 pt-2">
         {footerSlot}
-        <HelpLauncher />
+        {desktopShell && <HelpLauncher />}
         <TooltipHint label={t(($) => $.nav.settings)} side="right">
           <AppLink
             href={shell?.spaceHref("settings", p.settings()) ?? p.settings()}
