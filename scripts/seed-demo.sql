@@ -203,10 +203,14 @@ BEGIN
     ('Connect the shared mailbox', 'done', lena, grok_build, 1),
     ('Sort incoming tenant emails', 'in_progress', tom, claude, 2),
     ('Reply drafts from the knowledge base', 'blocked', sara, opencode, 3),
-    ('Test with 50 real tenant emails', 'todo', lena, NULL, 4);
+    ('Test with 50 real tenant emails', 'todo', lena, NULL, 4),
+    ('Map mailbox folders', 'todo', lena, NULL, 5),
+    ('Draft tenant FAQ replies', 'in_progress', sara, opencode, 6),
+    ('Confirm SMS sender ID', 'blocked', tom, claude, 7),
+    ('Archive old mailbox rules', 'done', tom, claude, 8);
 
   -- Extra issues from a previous Replan (for example "SMS notifications")
-  -- leave the default board so a fresh seed is the four issues below.
+  -- leave the default board so a fresh seed is the demo issues below.
   UPDATE issue
   SET status = 'cancelled', updated_at = now()
   WHERE workspace_id = ws
@@ -215,7 +219,11 @@ BEGIN
       'Connect the shared mailbox',
       'Sort incoming tenant emails',
       'Reply drafts from the knowledge base',
-      'Test with 50 real tenant emails'
+      'Test with 50 real tenant emails',
+      'Map mailbox folders',
+      'Draft tenant FAQ replies',
+      'Confirm SMS sender ID',
+      'Archive old mailbox rules'
     )
     AND status IS DISTINCT FROM 'cancelled';
 
@@ -330,6 +338,71 @@ BEGIN
   WHERE issue_id = demo_issue_id
     AND id IS DISTINCT FROM qid
     AND deleted_at IS NULL;
+
+  -- Agent progress notes on the extra Lindenhof tasks. Idempotent by issue
+  -- title + exact comment text.
+  CREATE TEMP TABLE demo_progress (
+    title text NOT NULL,
+    agent uuid NOT NULL,
+    content text NOT NULL
+  ) ON COMMIT DROP;
+
+  INSERT INTO demo_progress (title, agent, content) VALUES
+    ('Connect the shared mailbox', grok_build, 'Shared mailbox is connected and receiving tenant mail.'),
+    ('Sort incoming tenant emails', claude, 'Sorting rules now cover repair, rent, and noise emails.'),
+    ('Draft tenant FAQ replies', opencode, 'Drafted replies for rent receipts and visiting hours.'),
+    ('Confirm SMS sender ID', claude, 'Need the registered SMS sender ID from the caretaker office.'),
+    ('Archive old mailbox rules', claude, 'Old mailbox rules are archived. New sorting rules stay in place.');
+
+  FOR rec IN SELECT * FROM demo_progress LOOP
+    SELECT i.id INTO demo_issue_id
+    FROM issue i
+    WHERE i.workspace_id = ws AND i.title = rec.title
+    ORDER BY i.created_at
+    LIMIT 1;
+
+    IF demo_issue_id IS NULL THEN
+      CONTINUE;
+    END IF;
+
+    SELECT c.id INTO qid
+    FROM comment c
+    WHERE c.issue_id = demo_issue_id
+      AND c.content = rec.content
+      AND c.deleted_at IS NULL
+    ORDER BY c.created_at
+    LIMIT 1;
+
+    IF qid IS NULL THEN
+      INSERT INTO comment (issue_id, workspace_id, author_type, author_id, content, type)
+      VALUES (demo_issue_id, ws, 'agent', rec.agent, rec.content, 'comment');
+    ELSE
+      UPDATE comment
+      SET author_type = 'agent',
+          author_id = rec.agent,
+          deleted_at = NULL,
+          updated_at = now()
+      WHERE id = qid;
+    END IF;
+  END LOOP;
+
+  -- Drop leftover demo-run comments so a fresh seed restores the starting board.
+  UPDATE comment c
+  SET deleted_at = now(), updated_at = now()
+  FROM issue i
+  WHERE c.issue_id = i.id
+    AND i.workspace_id = ws
+    AND i.project_id = proj
+    AND i.title IN (SELECT title FROM demo_issue)
+    AND c.deleted_at IS NULL
+    AND NOT (
+      i.title = 'Reply drafts from the knowledge base'
+      AND c.question IS NOT NULL
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM demo_progress p
+      WHERE p.title = i.title AND p.content = c.content
+    );
 END $$;
 
 COMMIT;
