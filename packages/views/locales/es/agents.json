@@ -65,6 +65,7 @@
     "model": "Modelo",
     "created": "Creado",
     "owner": "Propietario",
+    "current_task": "Tarea",
     "access": "Acceso"
   },
   "row": {

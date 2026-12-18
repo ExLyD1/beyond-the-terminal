@@ -1333,6 +1333,7 @@ function collectThreadCommentIds(
  */
 export function useAnswerCommentQuestion(issueId: string) {
   const qc = useQueryClient();
+  const wsId = useWorkspaceId();
   return useMutation({
     mutationFn: ({ commentId, answers }: { commentId: string; answers: AgentQuestionAnswerItem[] }) =>
       api.answerCommentQuestion(commentId, answers),
@@ -1354,6 +1355,8 @@ export function useAnswerCommentQuestion(issueId: string) {
       });
       // The answer starts the asking agent's next run.
       qc.invalidateQueries({ queryKey: issueKeys.tasks(issueId) });
+      qc.invalidateQueries({ queryKey: issueKeys.detail(wsId, issueId) });
+      qc.invalidateQueries({ queryKey: issueKeys.list(wsId) });
     },
     onError: () => {
       qc.invalidateQueries({ queryKey: issueKeys.timeline(issueId) });

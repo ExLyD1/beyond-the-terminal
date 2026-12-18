@@ -137,10 +137,11 @@ func (h *Handler) AnswerCommentQuestion(w http.ResponseWriter, r *http.Request) 
 		ID:          question.AuthorID,
 		WorkspaceID: issue.WorkspaceID,
 	})
-	if err != nil || question.AuthorType != "agent" || agent.ArchivedAt.Valid || !agent.RuntimeID.Valid {
+	if err != nil || question.AuthorType != "agent" || agent.ArchivedAt.Valid {
 		writeError(w, http.StatusConflict, "the agent that asked cannot continue right now")
 		return
 	}
+	mockAgent := !agent.RuntimeID.Valid
 	originatorUserID := h.invokeOriginatorFromRequest(r, actorType, actorID)
 	if !h.canInvokeAgent(r.Context(), agent, actorType, actorID, originatorUserID, workspaceID) {
 		h.writeDispatchBlocked(w, http.StatusForbidden, ReasonInvocationNotAllowed)
@@ -239,23 +240,26 @@ func (h *Handler) AnswerCommentQuestion(w http.ResponseWriter, r *http.Request) 
 	startCtx, cancelStart := context.WithTimeout(context.WithoutCancel(r.Context()), questionStartTimeout)
 	defer cancelStart()
 
-	// Start the asking agent before anyone hears about the answer. If no run
-	// takes it (the agent lost its runtime a moment ago, a store error), the
-	// answer is taken back and the question reopened, so the card stays
-	// answerable instead of closed with nothing acting on it.
-	triggers, _ := h.computeCommentAgentTriggers(startCtx, issue, answer.Content, &result.question, actorType, actorID, commentTriggerComputeOptions{
-		ExcludeTriggerCommentID: answer.ID,
-		OriginatorUserID:        originatorUserID,
-		QuestionAnswer:          true,
-		FreshReply:              true,
-	})
-	started := commentResultsTriggeredAgent(h.enqueueCommentAgentTriggers(startCtx, issue, commentDeliverySource{Comment: answer, ActorType: actorType, ActorID: actorID, OriginatorUserID: originatorUserID}, triggers))
+	started := mockAgent
+	if !mockAgent {
+		// Start the asking agent before anyone hears about the answer. If no run
+		// takes it (the agent lost its runtime a moment ago, a store error), the
+		// answer is taken back and the question reopened, so the card stays
+		// answerable instead of closed with nothing acting on it.
+		triggers, _ := h.computeCommentAgentTriggers(startCtx, issue, answer.Content, &result.question, actorType, actorID, commentTriggerComputeOptions{
+			ExcludeTriggerCommentID: answer.ID,
+			OriginatorUserID:        originatorUserID,
+			QuestionAnswer:          true,
+			FreshReply:              true,
+		})
+		started = commentResultsTriggeredAgent(h.enqueueCommentAgentTriggers(startCtx, issue, commentDeliverySource{Comment: answer, ActorType: actorType, ActorID: actorID, OriginatorUserID: originatorUserID}, triggers))
+	}
 
 	// Everything after the start attempt has its own deadline, so a start
 	// that used up its time cannot also starve the follow-up.
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), questionFollowUpTimeout)
 	defer cancel()
-	if !started {
+	if !mockAgent && !started {
 		// The start may have failed only from our side: an enqueue that was
 		// still committing when its deadline passed. A run that carries the
 		// answer is a started agent.
@@ -263,7 +267,7 @@ func (h *Handler) AnswerCommentQuestion(w http.ResponseWriter, r *http.Request) 
 			started = true
 		}
 	}
-	if !started {
+	if !mockAgent && !started {
 		slog.Warn("answer question: asking agent not started; withdrawing the answer", append(logger.RequestAttrs(r),
 			"question_comment_id", uuidToString(question.ID), "agent_id", uuidToString(agent.ID))...)
 		switch err := h.withdrawQuestionAnswer(ctx, issue, agent, answer); {
@@ -283,6 +287,18 @@ func (h *Handler) AnswerCommentQuestion(w http.ResponseWriter, r *http.Request) 
 	}
 	if started {
 		h.archiveActorInboxOnAgentTrigger(ctx, workspaceID, uuidToString(issue.ID), actorType, actorID)
+	}
+	if issue.Status == "blocked" {
+		if updated, err := h.Queries.UpdateIssueStatus(ctx, db.UpdateIssueStatusParams{
+			ID:          issue.ID,
+			Status:      "in_progress",
+			WorkspaceID: issue.WorkspaceID,
+		}); err != nil {
+			slog.Warn("answer question: resume issue failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+		} else {
+			h.publishIssueUpdated(r.WithContext(ctx), issue, updated, actorType, actorID)
+			issue = updated
+		}
 	}
 
 	questionResp, answerResp := h.publishQuestionAnswer(r.WithContext(ctx), issue, result.question, result.answer, actorType, actorID)

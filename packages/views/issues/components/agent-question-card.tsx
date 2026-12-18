@@ -96,12 +96,17 @@ function AgentQuestionCard({ issueId, entry, question }: { issueId: string; entr
   const multi = questions.length > 1;
   const isLast = step >= questions.length - 1;
   const allComplete = questions.every((q) => isDraftComplete(drafts[q.id]));
+  const oneClick = questions.length === 1 && current.type === "single" && !current.allow_other;
   const choiceIds = useMemo(
     () => [...current.options.map((o) => o.id), ...(current.allow_other ? [OTHER] : [])],
     [current],
   );
 
   const toggle = (id: string) => {
+    if (oneClick && id !== OTHER) {
+      submitAnswers([{ question_id: current.id, option_ids: [id] }]);
+      return;
+    }
     setDrafts((prev) => {
       const cur = prev[current.id] ?? { selected: [], other: "" };
       const selected = current.type === "multiple"
@@ -112,9 +117,8 @@ function AgentQuestionCard({ issueId, entry, question }: { issueId: string; entr
     if (id === OTHER) requestAnimationFrame(() => otherRef.current?.focus());
   };
 
-  const submit = () => {
-    if (!allComplete || answer.isPending) return;
-    const answers = questions.map((q) => toAnswer(q, drafts[q.id]!));
+  const submitAnswers = (answers: AgentQuestionAnswerItem[]) => {
+    if (answer.isPending) return;
     answer.mutateAsync({ commentId: entry.id, answers }).then(
       (result) => {
         // Saved, but the agent did not start: a reply in the thread starts it.
@@ -126,6 +130,11 @@ function AgentQuestionCard({ issueId, entry, question }: { issueId: string; entr
         toast.error(answerErrorMessage(err, agentName, t));
       },
     );
+  };
+
+  const submit = () => {
+    if (!allComplete || answer.isPending) return;
+    submitAnswers(questions.map((q) => toAnswer(q, drafts[q.id]!)));
   };
 
   const advance = () => {

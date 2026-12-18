@@ -67,6 +67,7 @@ export const EMPTY_AGENT_FILTERS: AgentListFilters = {
 export type AgentColumnKey =
   | "status"
   | "owner"
+  | "currentTask"
   | "access"
   | "runtime"
   | "lastActive"
@@ -75,18 +76,18 @@ export type AgentColumnKey =
   | "created";
 
 /** Model stays on by default — comparing which model each agent runs is a
- *  core use of the list (GitHub #9500). Owner, access and created are opt-in
- *  so the default columns fit a 1280px window without horizontal scrolling;
- *  owner is also constant in the default "mine" scope. */
+ *  core use of the list (GitHub #9500). Access and created stay opt-in so
+ *  the default columns fit a 1280px window. Owner and current task stay
+ *  visible so the list shows who owns each agent and what it is doing. */
 export const AGENT_DEFAULT_HIDDEN_COLUMNS: AgentColumnKey[] = [
-  "owner",
   "access",
   "created",
 ];
 
 /** Persist schema version. v0 hid the model column by default; v1 shows it;
- *  v2 also hides owner and access by default. */
-const AGENT_VIEW_STORE_VERSION = 2;
+ *  v2 also hides owner and access by default. v3 shows every agent with
+ *  owner and current task. */
+const AGENT_VIEW_STORE_VERSION = 3;
 
 export interface AgentsViewState
   extends CollectionViewCore<AgentSortField, AgentColumnKey, AgentListFilters> {
@@ -120,7 +121,17 @@ export const useAgentsViewStore = createCollectionViewStore<
       p.hiddenColumns.length === 1 &&
       p.hiddenColumns[0] === "created"
     ) {
-      p = { ...p, hiddenColumns: [...AGENT_DEFAULT_HIDDEN_COLUMNS] };
+      p = { ...p, hiddenColumns: ["owner", "access", "created"] };
+    }
+    // v2 → v3: the demo list shows every agent, its owner, and current task.
+    if (version < 3) {
+      p = { ...p, scope: "all" };
+      if (Array.isArray(p.hiddenColumns)) {
+        p = {
+          ...p,
+          hiddenColumns: p.hiddenColumns.filter((k) => k !== "owner"),
+        };
+      }
     }
     return p;
   },
@@ -128,9 +139,7 @@ export const useAgentsViewStore = createCollectionViewStore<
   sortDefaultDirection: AGENT_SORT_DEFAULT_DIRECTION,
   defaultHiddenColumns: AGENT_DEFAULT_HIDDEN_COLUMNS,
   emptyFilters: EMPTY_AGENT_FILTERS,
-  // "mine" is the historical default — most members care about their own
-  // agents first; admins flip to "all".
-  extraState: { scope: "mine" },
+  extraState: { scope: "all" },
   // "Mine" is the clean personal view: entering it clears all filters, so
   // Mine never carries filters. Switching to all/archived leaves filters
   // intact (you can carry "owner = Bob" between them).

@@ -97,6 +97,7 @@ vi.mock("@multica/core/agents", () => ({
   isAgentRuntimeBound: (agent: { runtime_id: string; runtime_bound?: boolean }) =>
     agent.runtime_bound !== false && agent.runtime_id.length > 0,
   agentRunCounts30dOptions: () => ({ queryKey: ["agent-run-counts"] }),
+  agentTaskSnapshotOptions: () => ({ queryKey: ["agent-task-snapshot"] }),
   useWorkspaceActivityMap: () => mocks.activity,
   useWorkspacePresenceMap: () => mocks.presence,
   VISIBILITY_TOOLTIP: { private: "Private", workspace: "Workspace" },
@@ -145,6 +146,10 @@ vi.mock("@multica/core/workspace/queries", () => ({
 
 vi.mock("@multica/core/runtimes", () => ({
   runtimeListOptions: () => ({ queryKey: ["runtimes"] }),
+}));
+
+vi.mock("@multica/core/issues/queries", () => ({
+  issueListOptions: () => ({ queryKey: ["issues"] }),
 }));
 
 // View-layer children with heavy / portal deps — stub to keep the test focused

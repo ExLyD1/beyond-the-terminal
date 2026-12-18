@@ -65,6 +65,7 @@
     "model": "Model",
     "created": "Created",
     "owner": "Owner",
+    "current_task": "Task",
     "access": "Access"
   },
   "row": {

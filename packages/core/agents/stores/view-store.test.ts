@@ -26,7 +26,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   localStorage.clear();
-  useAgentsViewStore.setState({ scope: "mine", search: "" });
+  useAgentsViewStore.setState({ scope: "all", search: "" });
   setCurrentWorkspace(null, null);
 });
 
@@ -72,10 +72,10 @@ describe("useAgentsViewStore", () => {
     setCurrentWorkspace("beta", "ws_b");
     await flush();
     await flush();
-    expect(useAgentsViewStore.getState().scope).toBe("mine");
+    expect(useAgentsViewStore.getState().scope).toBe("all");
   });
 
-  it("resets to 'mine' when switching to a workspace with no persisted value", async () => {
+  it("resets to 'all' when switching to a workspace with no persisted value", async () => {
     localStorage.setItem(
       "multica_agents_view:acme",
       JSON.stringify({ state: { scope: "all" }, version: 0 }),
@@ -89,7 +89,7 @@ describe("useAgentsViewStore", () => {
     setCurrentWorkspace("beta", "ws_b");
     await flush();
     await flush();
-    expect(useAgentsViewStore.getState().scope).toBe("mine");
+    expect(useAgentsViewStore.getState().scope).toBe("all");
     expect(localStorage.getItem("multica_agents_view:acme")).not.toBeNull();
   });
 
@@ -238,7 +238,6 @@ describe("useAgentsViewStore", () => {
       await flush();
 
       expect(useAgentsViewStore.getState().hiddenColumns).toEqual([
-        "owner",
         "access",
         "created",
       ]);

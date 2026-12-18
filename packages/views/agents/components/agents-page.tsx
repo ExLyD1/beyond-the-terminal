@@ -10,11 +10,14 @@ import { useQuery } from "@tanstack/react-query";
 import type {
   Agent,
   AgentRuntime,
+  AgentTask,
+  Issue,
   MemberWithUser,
 } from "@multica/core/types";
 import {
   type AgentActivity,
   agentRunCounts30dOptions,
+  agentTaskSnapshotOptions,
   effectiveAccessScope,
   isAgentRuntimeBound,
   useWorkspaceActivityMap,
@@ -37,6 +40,7 @@ import {
   agentListOptions,
   memberListOptions,
 } from "@multica/core/workspace/queries";
+import { issueListOptions } from "@multica/core/issues/queries";
 import { runtimeDisplayLabel, runtimeListOptions } from "@multica/core/runtimes";
 import { Button } from "@multica/ui/components/ui/button";
 import {
@@ -85,8 +89,42 @@ export interface AgentListRow {
   /** Days since the last bucket with runs; null = nothing in the window. */
   lastActiveDays: number | null;
   owner: MemberWithUser | null;
+  currentTask?: string | null;
   isOwnedByMe: boolean;
   canManage: boolean;
+}
+
+const ACTIVE_TASK_STATUSES = new Set([
+  "queued",
+  "dispatched",
+  "waiting_local_directory",
+  "running",
+]);
+
+const OPEN_ISSUE_STATUSES = new Set(["todo", "backlog", "in_progress", "blocked", "in_review"]);
+
+function currentTaskForAgent(
+  agentId: string,
+  issues: readonly Issue[],
+  tasks: readonly AgentTask[],
+): string | null {
+  const live = tasks.find(
+    (task) =>
+      task.agent_id === agentId &&
+      ACTIVE_TASK_STATUSES.has(task.status) &&
+      (task.issue_title || task.issue_id),
+  );
+  if (live?.issue_title) return live.issue_title;
+  if (live?.issue_id) {
+    const issue = issues.find((item) => item.id === live.issue_id);
+    if (issue) return issue.title;
+  }
+  const assigned = issues.find((issue) => {
+    if (!OPEN_ISSUE_STATUSES.has(issue.status)) return false;
+    if (issue.assignee_type === "agent" && issue.assignee_id === agentId) return true;
+    return issue.metadata?.demo_agent_id === agentId;
+  });
+  return assigned?.title ?? null;
 }
 
 // Most recent activity bucket with runs, as "days ago" (0 = today).
@@ -262,11 +300,12 @@ function StatusCell({ row }: { row: AgentListRow }) {
   const { agent, presence } = row;
   if (agent.archived_at) return <span>{t(($) => $.row.archived)}</span>;
   if (!isAgentRuntimeBound(agent)) {
+    const visual = availabilityConfig.offline;
     return (
       <>
-        <AlertCircle className="size-3.5 shrink-0 text-warning" />
-        <span className="truncate text-warning">
-          {t(($) => $.row.needs_runtime)}
+        <span className={`size-1.5 shrink-0 rounded-full ${visual.dotClass}`} />
+        <span className={`truncate ${visual.textClass}`}>
+          {t(($) => $.availability.offline)}
         </span>
       </>
     );
@@ -389,6 +428,8 @@ export function AgentsPage(_props: AgentsPageProps = {}) {
     runtimeListOptions(wsId),
   );
   const { data: members = [] } = useQuery(memberListOptions(wsId));
+  const { data: issues = [] } = useQuery(issueListOptions(wsId));
+  const { data: taskSnapshot = [] } = useQuery(agentTaskSnapshotOptions(wsId));
   const { data: runCountsRaw = [], isPending: runCountsPending } = useQuery(
     agentRunCounts30dOptions(wsId),
   );
@@ -401,7 +442,7 @@ export function AgentsPage(_props: AgentsPageProps = {}) {
     new Set(),
   );
   const rawScope = useAgentsViewStore((s) => s.scope);
-  const scope = AGENT_SCOPES.includes(rawScope) ? rawScope : "mine";
+  const scope = AGENT_SCOPES.includes(rawScope) ? rawScope : "all";
   const setScope = useAgentsViewStore((s) => s.setScope);
   const sortField = useAgentsViewStore((s) => s.sortField);
   const sortDirection = useAgentsViewStore((s) => s.sortDirection);
@@ -481,6 +522,7 @@ export function AgentsPage(_props: AgentsPageProps = {}) {
         runCount: runCountsById.get(agent.id) ?? 0,
         lastActiveDays: lastActiveDaysAgo(activity),
         owner: agent.owner_id ? membersById.get(agent.owner_id) ?? null : null,
+        currentTask: currentTaskForAgent(agent.id, issues, taskSnapshot),
         isOwnedByMe: isOwner,
         canManage: isWorkspaceAdmin || isOwner,
       };
@@ -495,6 +537,8 @@ export function AgentsPage(_props: AgentsPageProps = {}) {
     activityMap,
     runCountsById,
     isWorkspaceAdmin,
+    issues,
+    taskSnapshot,
   ]);
 
   // Visible rows: search and filters, then sort.
@@ -583,6 +627,20 @@ export function AgentsPage(_props: AgentsPageProps = {}) {
         width: 132,
         hideable: true,
         cell: (row) => <OwnerCell row={row} />,
+      },
+      {
+        key: "currentTask",
+        header: t(($) => $.columns.current_task),
+        width: 220,
+        hideable: true,
+        cell: (row) =>
+          row.currentTask ? (
+            <TruncatedTooltip content={row.currentTask}>
+              <span className="min-w-0 truncate">{row.currentTask}</span>
+            </TruncatedTooltip>
+          ) : (
+            <CollectionEmptyValue />
+          ),
       },
       {
         key: "access",

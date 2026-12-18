@@ -64,6 +64,7 @@
     "model": "模型",
     "created": "建立時間",
     "owner": "owner",
+    "current_task": "任務",
     "access": "訪問權限"
   },
   "row": {

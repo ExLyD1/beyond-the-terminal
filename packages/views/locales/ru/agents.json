@@ -67,6 +67,7 @@
     "model": "Модель",
     "created": "Создан",
     "owner": "Владелец",
+    "current_task": "Задача",
     "access": "Доступ"
   },
   "row": {

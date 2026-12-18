@@ -64,6 +64,7 @@
     "model": "モデル",
     "created": "作成日時",
     "owner": "オーナー",
+    "current_task": "タスク",
     "access": "アクセス"
   },
   "row": {
