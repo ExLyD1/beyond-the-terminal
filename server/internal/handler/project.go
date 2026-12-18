@@ -66,6 +66,10 @@ type ProjectResponse struct {
 	ArchivedAt     *string `json:"archived_at"`
 	ArchivedByType *string `json:"archived_by_type"`
 	ArchivedByID   *string `json:"archived_by_id"`
+	// ClientName and ClientRequest are the nullable client identity for the
+	// project board. Existing clients that ignore unknown fields stay valid.
+	ClientName    *string `json:"client_name"`
+	ClientRequest *string `json:"client_request"`
 }
 
 func projectToResponse(p db.Project) ProjectResponse {
@@ -94,6 +98,8 @@ func projectToResponse(p db.Project) ProjectResponse {
 		ArchivedAt:     timestampToPtr(p.ArchivedAt),
 		ArchivedByType: textToPtr(p.ArchivedByType),
 		ArchivedByID:   uuidToPtr(p.ArchivedByID),
+		ClientName:     textToPtr(p.ClientName),
+		ClientRequest:  textToPtr(p.ClientRequest),
 	}
 }
 
@@ -949,6 +955,13 @@ func (h *Handler) DeleteProject(w http.ResponseWriter, r *http.Request) {
 		WorkspaceID: project.WorkspaceID,
 	}); err != nil {
 		writeError(w, http.StatusInternalServerError, "failed to delete project subscribers")
+		return
+	}
+	if err := qtx.DeleteClientChangesByProject(r.Context(), db.DeleteClientChangesByProjectParams{
+		ProjectID:   project.ID,
+		WorkspaceID: project.WorkspaceID,
+	}); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to delete project client changes")
 		return
 	}
 	if err := qtx.DeleteProject(r.Context(), db.DeleteProjectParams{

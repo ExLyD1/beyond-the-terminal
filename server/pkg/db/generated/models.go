@@ -757,6 +757,17 @@ type CliLoginCode struct {
 	ConsumedAt    pgtype.Timestamptz `json:"consumed_at"`
 }
 
+type ClientChange struct {
+	ID          pgtype.UUID        `json:"id"`
+	WorkspaceID pgtype.UUID        `json:"workspace_id"`
+	ProjectID   pgtype.UUID        `json:"project_id"`
+	Text        string             `json:"text"`
+	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	CreatedBy   pgtype.UUID        `json:"created_by"`
+	Status      string             `json:"status"`
+	Proposal    json.RawMessage    `json:"proposal"`
+}
+
 type ClientUsageDaily struct {
 	UserID          pgtype.UUID        `json:"user_id"`
 	ClientType      string             `json:"client_type"`
@@ -1977,6 +1988,8 @@ type Project struct {
 	ArchivedByType pgtype.Text        `json:"archived_by_type"`
 	ArchivedByID   pgtype.UUID        `json:"archived_by_id"`
 	FolderID       pgtype.UUID        `json:"folder_id"`
+	ClientName     pgtype.Text        `json:"client_name"`
+	ClientRequest  pgtype.Text        `json:"client_request"`
 }
 
 type ProjectFolder struct {

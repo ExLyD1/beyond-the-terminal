@@ -2730,6 +2730,8 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					r.Post("/resources", h.CreateProjectResource)
 					r.Put("/resources/{resourceId}", h.UpdateProjectResource)
 					r.Delete("/resources/{resourceId}", h.DeleteProjectResource)
+					r.Get("/client-change", h.GetProjectClientChange)
+					r.Post("/client-change", h.CreateProjectClientChange)
 				})
 			})
 

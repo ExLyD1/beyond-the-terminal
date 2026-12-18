@@ -17,6 +17,8 @@ sql:
           - column: "chat_wakeup.condition"
             go_type: "encoding/json.RawMessage"
             nullable: true
+          - column: "client_change.proposal"
+            go_type: "encoding/json.RawMessage"
   # Commercial (ee/) packages generate their own query code so open-source
   # packages never compile against it.
   - engine: "postgresql"
