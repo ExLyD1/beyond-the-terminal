@@ -1973,6 +1973,10 @@ export const ProjectSchema = z.object({
   archived_at: z.string().nullable().default(null).catch(null),
   archived_by_type: z.enum(["member", "agent"]).nullable().default(null).catch(null),
   archived_by_id: z.string().nullable().default(null).catch(null),
+  // Older servers omit client fields; default to null so the project still parses.
+  client_name: z.string().nullable().default(null).catch(null),
+  client_request: z.string().nullable().default(null).catch(null),
+  last_applied_change: z.string().nullable().default(null).catch(null),
 }).loose();
 
 export const ArchiveProjectResponseSchema = ProjectSchema.extend({

@@ -163,6 +163,14 @@ export interface Project {
   archived_at?: string | null;
   archived_by_type?: "member" | "agent" | null;
   archived_by_id?: string | null;
+  /**
+   * Client this project is for. Older servers omit these; the board card
+   * renders only when client_request is a non-empty string.
+   */
+  client_name?: string | null;
+  client_request?: string | null;
+  /** Last applied client-change text, when the project payload includes it. */
+  last_applied_change?: string | null;
 }
 
 export interface ArchiveProjectResponse extends Project {

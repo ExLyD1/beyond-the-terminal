@@ -5424,6 +5424,13 @@ export class ApiClient {
     return parseWithFallback(raw, ProjectSchema, EMPTY_PROJECT, { endpoint: "PUT /api/projects/:id" });
   }
 
+  async submitClientChange(id: string, text: string): Promise<void> {
+    await this.fetch(`/api/projects/${id}/client-change`, {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    });
+  }
+
   async deleteProject(id: string): Promise<void> {
     await this.fetch(`/api/projects/${id}`, { method: "DELETE" });
   }

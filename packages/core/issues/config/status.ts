@@ -44,10 +44,10 @@ export const BUILT_IN_STATUS_CATEGORY: Record<BuiltInIssueStatus, IssueStatusCat
 
 export const BUILT_IN_STATUS_LABEL: Record<BuiltInIssueStatus, string> = {
   backlog: "Backlog",
-  todo: "Todo",
-  in_progress: "In Progress",
+  todo: "Up next",
+  in_progress: "In progress",
   in_review: "In Review",
-  blocked: "Blocked",
+  blocked: "Needs input",
   done: "Done",
   cancelled: "Cancelled",
 };

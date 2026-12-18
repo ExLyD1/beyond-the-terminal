@@ -174,7 +174,7 @@ const BUILT_IN_ICON_COLOR: Record<BuiltInIssueStatus, string> = {
   in_progress: "text-status-in-progress",
   in_review: "text-status-in-review",
   done: "text-status-done",
-  blocked: "text-status-blocked",
+  blocked: "text-warning",
   cancelled: "text-status-cancelled",
 };
 

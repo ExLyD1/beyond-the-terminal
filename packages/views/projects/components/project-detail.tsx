@@ -29,6 +29,7 @@ import { ProjectActivityPage } from "./project-activity";
 import { getIssueSurfaceViewStore } from "@multica/core/issues/stores";
 import { issueScopeKey } from "@multica/core/issues/surface/scope";
 import { ProjectOverviewBody, ProjectOverviewHeader, ProjectTabs } from "./project-overview";
+import { ClientRequestCard } from "./client-request-card";
 import {
   defaultProjectTab,
   isProjectTab,
@@ -314,7 +315,9 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
   const rememberTab = useProjectTabStore((s) => s.remember);
   const tab: ProjectTab = isProjectTab(tabParam)
     ? tabParam
-    : defaultProjectTab(rememberedTab, project?.issue_count ?? 0);
+    : project?.client_request?.trim()
+      ? "issues"
+      : defaultProjectTab(rememberedTab, project?.issue_count ?? 0);
   useEffect(() => {
     if (isProjectTab(tabParam)) rememberTab(projectId, tabParam);
   }, [projectId, tabParam, rememberTab]);
@@ -613,6 +616,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
               <ArchivedProjectNotice project={project} readOnly={guest} />
             </div>
           )}
+          <ClientRequestCard project={project} readOnly={guest || archived} />
           {tab === "overview" ? (
             <ProjectOverviewBody
               project={project}
@@ -646,6 +650,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
                   <ArchivedProjectNotice project={project} readOnly={guest} />
                 </div>
               )}
+              <ClientRequestCard project={project} readOnly={guest || archived} />
             </>
           )}
         />

@@ -126,10 +126,23 @@ export const BoardCardContent = memo(function BoardCardContent({
 
   const showAssigneeName = showAssigneeSection && hasAssignee && !showStartDate && !showDueDate;
   const showUpdatedHint = showAssigneeName && !showChildProgress;
-  const { getActorName } = useActorName();
+  const { getActorName, hasActor } = useActorName();
   const assigneeName =
     showAssigneeName && issue.assignee_type && issue.assignee_id
       ? getActorName(issue.assignee_type, issue.assignee_id)
+      : null;
+  // Seeded demo issues keep the person as assignee and the agent in metadata.
+  // An agent assignee is already named on the card, so the chip is only the
+  // second actor beside that person.
+  const demoAgentId =
+    typeof issue.metadata?.demo_agent_id === "string" && issue.metadata.demo_agent_id
+      ? issue.metadata.demo_agent_id
+      : null;
+  const agentChipId =
+    demoAgentId && issue.assignee_type !== "agent" ? demoAgentId : null;
+  const agentChipName =
+    agentChipId && hasActor("agent", agentChipId) === true
+      ? getActorName("agent", agentChipId)
       : null;
 
   const priorityLabel = t(($) => $.priority[issue.priority]);
@@ -200,7 +213,7 @@ export const BoardCardContent = memo(function BoardCardContent({
     )
   ) : null;
 
-  const showMetaRow = showAssigneeSection || showStartDate || showDueDate || showChildProgress;
+  const showMetaRow = showAssigneeSection || !!agentChipName || showStartDate || showDueDate || showChildProgress;
   const showRightMeta = !!showStartDate || !!showDueDate || !!showChildProgress || showUpdatedHint;
 
   return (
@@ -275,9 +288,17 @@ export const BoardCardContent = memo(function BoardCardContent({
       {/* Meta row: assignee (left), start date, due date, child progress (right) */}
       {showMetaRow && (
         <div className="mt-2 flex items-center justify-between gap-2">
-          {showAssigneeSection && (
-            <div className="min-w-0 flex-1">
-              {assigneeNode}
+          {(showAssigneeSection || agentChipName) && (
+            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+              {showAssigneeSection ? assigneeNode : null}
+              {agentChipName && (
+                <span
+                  data-mc="board-agent-chip"
+                  className="inline-flex max-w-[140px] shrink-0 items-center truncate rounded-full bg-muted/60 px-1.5 py-0.5 text-micro text-muted-foreground"
+                >
+                  {agentChipName}
+                </span>
+              )}
             </div>
           )}
           {showRightMeta && (

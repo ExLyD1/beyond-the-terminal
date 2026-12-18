@@ -165,6 +165,19 @@ export function useJoinPrivateProject() {
   });
 }
 
+export function useSubmitClientChange() {
+  const qc = useQueryClient();
+  const wsId = useWorkspaceId();
+  return useMutation({
+    mutationFn: ({ id, text }: { id: string; text: string }) =>
+      api.submitClientChange(id, text),
+    onSettled: (_data, _err, vars) => {
+      qc.invalidateQueries({ queryKey: projectKeys.detail(wsId, vars.id) });
+      qc.invalidateQueries({ queryKey: issueKeys.all(wsId) });
+    },
+  });
+}
+
 export function useSetProjectSubscription() {
   const qc = useQueryClient();
   const wsId = useWorkspaceId();
