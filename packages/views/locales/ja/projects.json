@@ -305,5 +305,12 @@
     "toast_completed": "「{{name}}」を完了にしました",
     "notice": "このプロジェクトはアーカイブ済みです。一覧や選択肢に表示されず、新しいタスクは作成できません。既存のタスクは閲覧・編集できます。",
     "prop_label": "アーカイブ"
+  },
+  "client": {
+    "request": "Client request",
+    "change": "Client change",
+    "submit": "Submit",
+    "replan": "Replan",
+    "dismiss": "Dismiss"
   }
 }

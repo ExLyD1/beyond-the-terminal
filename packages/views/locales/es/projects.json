@@ -314,5 +314,12 @@
     "toast_completed": "«{{name}}» está completado",
     "notice": "Este proyecto está archivado. No aparece en las listas ni en los selectores de proyectos y no acepta tareas nuevas; sus tareas se pueden seguir viendo y editando.",
     "prop_label": "Archivado"
+  },
+  "client": {
+    "request": "Client request",
+    "change": "Client change",
+    "submit": "Submit",
+    "replan": "Replan",
+    "dismiss": "Dismiss"
   }
 }

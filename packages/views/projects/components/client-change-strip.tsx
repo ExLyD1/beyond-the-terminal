@@ -6,6 +6,7 @@ import { useApplyClientChange, useDismissClientChange } from "@multica/core/proj
 import { issueListOptions } from "@multica/core/issues/queries";
 import { useWorkspaceId } from "@multica/core/hooks";
 import { Button } from "@multica/ui/components/ui/button";
+import { useT } from "../../i18n";
 
 export function ClientChangeStrip({
   projectId,
@@ -14,6 +15,7 @@ export function ClientChangeStrip({
   projectId: string;
   readOnly?: boolean;
 }) {
+  const { t } = useT("projects");
   const wsId = useWorkspaceId();
   const { data: change } = useQuery(pendingClientChangeOptions(wsId, projectId));
   const { data: issues = [] } = useQuery(issueListOptions(wsId));
@@ -63,7 +65,7 @@ export function ClientChangeStrip({
               disabled={apply.isPending || dismiss.isPending}
               onClick={() => apply.mutate({ changeId: change.id, projectId })}
             >
-              Replan
+              {t(($) => $.client.replan)}
             </Button>
             <button
               type="button"
@@ -71,7 +73,7 @@ export function ClientChangeStrip({
               disabled={apply.isPending || dismiss.isPending}
               onClick={() => dismiss.mutate({ changeId: change.id, projectId })}
             >
-              Dismiss
+              {t(($) => $.client.dismiss)}
             </button>
           </div>
         ) : null}

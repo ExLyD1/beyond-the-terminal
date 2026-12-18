@@ -332,5 +332,12 @@
     "toast_completed": "«{{name}}» завершён",
     "notice": "Проект в архиве: он скрыт из списков и выбора проектов и не принимает новые задачи; существующие задачи можно смотреть и редактировать.",
     "prop_label": "В архиве"
+  },
+  "client": {
+    "request": "Client request",
+    "change": "Client change",
+    "submit": "Submit",
+    "replan": "Replan",
+    "dismiss": "Dismiss"
   }
 }

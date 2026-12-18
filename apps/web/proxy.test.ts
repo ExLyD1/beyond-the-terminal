@@ -121,9 +121,11 @@ describe("proxy legacy workspace route redirects", () => {
   });
 
   it.each(["multica.ai", "www.multica.ai"])(
-    "does not redirect public marketing root on %s",
+    "redirects public marketing root on %s to the last workspace board",
     (host) => {
-      expect(redirectLocation("/", sessionCookies, host)).toBeNull();
+      expect(redirectLocation("/", sessionCookies, host)).toBe(
+        `https://${host}/acme/issues`,
+      );
     },
   );
 
@@ -303,8 +305,11 @@ describe("proxy marketing-site language URLs", () => {
   const withAcceptLanguage = (path: string, acceptLanguage: string) =>
     new NextRequest(`https://www.multica.ai${path}`, { headers: { "accept-language": acceptLanguage } });
 
+  it("sends a language-prefixed root to login when no workspace is remembered", () => {
+    expect(redirectLocation("/zh")).toBe("https://app.multica.test/login");
+  });
+
   it.each([
-    ["/zh", "/", "zh-Hans"],
     ["/zh/download", "/download", "zh-Hans"],
     ["/ko/usecases/auto-data-analysis", "/usecases/auto-data-analysis", "ko"],
     ["/ja/about?ref=x", "/about?ref=x", "ja"],
@@ -331,8 +336,13 @@ describe("proxy marketing-site language URLs", () => {
     expect(localeOf(res)).toBe("fr");
   });
 
+  it("sends / to login when no workspace is remembered", () => {
+    expect(redirectLocation("/", { "multica-locale": "zh-Hans" }, "www.multica.ai")).toBe(
+      "https://www.multica.ai/login",
+    );
+  });
+
   it.each([
-    ["/", { "multica-locale": "zh-Hans" }, "/zh"],
     ["/download?started=mac", { "multica-locale": "ko" }, "/ko/download?started=mac"],
     ["/about", { "multica-locale": "zh-Hant" }, "/zh/about"],
   ])("sends %s to the language the visitor picked", (path, cookies, location) => {

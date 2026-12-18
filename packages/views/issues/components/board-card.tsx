@@ -108,16 +108,16 @@ export const BoardCardContent = memo(function BoardCardContent({
   const canEdit = editable && !!surfaceActions;
 
   const hasAssignee = !!issue.assignee_type && !!issue.assignee_id;
-  const showPriority = false && storeProperties.priority && issue.priority !== "none";
+  const showPriority = false;
   const showDescription = storeProperties.description && issue.description;
   const showAssigneeSection =
     storeProperties.assignee && cardGrouping !== "assignee" && hasAssignee;
   const showStartDate = storeProperties.startDate && issue.start_date;
-  const showDueDate = false && storeProperties.dueDate && issue.due_date;
+  const showDueDate = false;
   const showProject =
     storeProperties.project && cardGrouping !== "project" && project;
   const showChildProgress = storeProperties.childProgress && childProgress;
-  const showLabels = false && storeProperties.labels && labels.length > 0;
+  const showLabels = false;
   const pullRequests = useIssuePullRequestSummaries(issue.id, storeProperties.pullRequests);
   const showPullRequests = storeProperties.pullRequests && pullRequests.length > 0;
   // Keeps the chip row from rendering an empty flex container when the status

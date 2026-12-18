@@ -13,6 +13,7 @@ import {
 } from "@multica/ui/components/ui/card";
 import { PAGE_GUTTER } from "../../layout/page-header";
 import { cn } from "@multica/ui/lib/utils";
+import { useT } from "../../i18n";
 import { ClientChangeStrip } from "./client-change-strip";
 
 export function ClientRequestCard({
@@ -22,6 +23,7 @@ export function ClientRequestCard({
   project: Project;
   readOnly?: boolean;
 }) {
+  const { t } = useT("projects");
   const request = project.client_request?.trim() ?? "";
   const clientName = project.client_name?.trim() ?? "";
   const lastApplied = project.last_applied_change?.trim() ?? "";
@@ -47,7 +49,7 @@ export function ClientRequestCard({
     <div className={cn("shrink-0 pt-2", PAGE_GUTTER)} data-testid="client-request-card">
       <Card size="sm">
         <CardHeader>
-          <CardTitle>{clientName || "Client request"}</CardTitle>
+          <CardTitle>{clientName || t(($) => $.client.request)}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           <p className="text-body">{request}</p>
@@ -57,14 +59,14 @@ export function ClientRequestCard({
           {!readOnly && !open ? (
             <div>
               <Button type="button" size="sm" onClick={() => setOpen(true)}>
-                Client change
+                {t(($) => $.client.change)}
               </Button>
             </div>
           ) : null}
           {!readOnly && open ? (
             <div className="flex flex-col gap-2">
               <Textarea
-                aria-label="Client change"
+                aria-label={t(($) => $.client.change)}
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 disabled={submit.isPending}
@@ -77,7 +79,7 @@ export function ClientRequestCard({
                   aria-busy={submit.isPending}
                   onClick={handleSubmit}
                 >
-                  Submit
+                  {t(($) => $.client.submit)}
                 </Button>
               </div>
             </div>

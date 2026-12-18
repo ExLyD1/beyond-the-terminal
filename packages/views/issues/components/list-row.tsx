@@ -153,13 +153,13 @@ function ListRowContent({
 
   const isDone = issueBehavesAsAny(issue, ["done", "closed"]);
   const hasAssignee = !!issue.assignee_type && !!issue.assignee_id;
-  const showPrioritySlot = false && !!storeProperties.priority;
+  const showPrioritySlot = false;
   const showProjectSlot = !!storeProperties.project && !hideProjectSlot;
   const showChildProgress = !!storeProperties.childProgress && !!childProgress;
   const showAssigneeSlot = !!storeProperties.assignee;
   const showStartDateSlot = !!storeProperties.startDate;
-  const showDueDateSlot = false && !!storeProperties.dueDate;
-  const showLabels = false && !!storeProperties.labels && labels.length > 0;
+  const showDueDateSlot = false;
+  const showLabels = false;
   const pullRequests = useIssuePullRequestSummaries(issue.id, storeProperties.pullRequests);
   const showPullRequests = !!storeProperties.pullRequests && pullRequests.length > 0;
 

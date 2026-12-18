@@ -314,5 +314,12 @@
     "toast_completed": "“{{name}}” is completed",
     "notice": "This project is archived. It's hidden from project lists and pickers and accepts no new issues; its issues stay readable and editable.",
     "prop_label": "Archived"
+  },
+  "client": {
+    "request": "Client request",
+    "change": "Client change",
+    "submit": "Submit",
+    "replan": "Replan",
+    "dismiss": "Dismiss"
   }
 }
