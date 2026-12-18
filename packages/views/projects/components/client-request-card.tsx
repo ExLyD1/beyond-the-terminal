@@ -13,6 +13,7 @@ import {
 } from "@multica/ui/components/ui/card";
 import { PAGE_GUTTER } from "../../layout/page-header";
 import { cn } from "@multica/ui/lib/utils";
+import { ClientChangeStrip } from "./client-change-strip";
 
 export function ClientRequestCard({
   project,
@@ -83,6 +84,7 @@ export function ClientRequestCard({
           ) : null}
         </CardContent>
       </Card>
+      <ClientChangeStrip projectId={project.id} readOnly={readOnly} />
     </div>
   );
 }

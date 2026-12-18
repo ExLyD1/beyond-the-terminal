@@ -70,6 +70,8 @@ type ProjectResponse struct {
 	// project board. Existing clients that ignore unknown fields stay valid.
 	ClientName    *string `json:"client_name"`
 	ClientRequest *string `json:"client_request"`
+	// LastAppliedChange is the text of the most recently applied client change.
+	LastAppliedChange *string `json:"last_applied_change"`
 }
 
 func projectToResponse(p db.Project) ProjectResponse {
@@ -380,7 +382,19 @@ func (h *Handler) GetProject(w http.ResponseWriter, r *http.Request) {
 	resp := projectToResponse(project)
 	h.fillProjectIssueStats(r.Context(), &resp, project)
 	resp.ResourceCount = h.loadProjectResourceCount(r.Context(), project.ID)
+	h.fillLastAppliedChange(r, &resp, project)
 	writeJSON(w, http.StatusOK, resp)
+}
+
+func (h *Handler) fillLastAppliedChange(r *http.Request, resp *ProjectResponse, project db.Project) {
+	text, err := h.Queries.GetLastAppliedClientChange(r.Context(), db.GetLastAppliedClientChangeParams{
+		ProjectID:   project.ID,
+		WorkspaceID: project.WorkspaceID,
+	})
+	if err != nil || strings.TrimSpace(text) == "" {
+		return
+	}
+	resp.LastAppliedChange = &text
 }
 
 // validProjectStatuses / validProjectPriorities mirror the CHECK constraints on

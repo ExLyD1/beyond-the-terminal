@@ -7,11 +7,13 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/multica-ai/multica/server/internal/clientchange"
 	"github.com/multica-ai/multica/server/internal/logger"
 	"github.com/multica-ai/multica/server/internal/projectaccess"
+	"github.com/multica-ai/multica/server/internal/util"
 	db "github.com/multica-ai/multica/server/pkg/db/generated"
 	"github.com/multica-ai/multica/server/pkg/dbid"
 	"github.com/multica-ai/multica/server/pkg/protocol"
@@ -103,6 +105,15 @@ func (h *Handler) CreateProjectClientChange(w http.ResponseWriter, r *http.Reque
 		clientRequest = project.ClientRequest.String
 	}
 	proposal := h.proposeClientChange(r, clientRequest, text, llmIssues)
+	issueByID := make(map[string]db.Issue, len(openIssues))
+	for _, issue := range openIssues {
+		issueByID[uuidToString(issue.ID)] = issue
+	}
+	for i, affected := range proposal.Affected {
+		if issue, found := issueByID[affected.IssueID]; found {
+			proposal.Affected[i].PrevStatus = issue.Status
+		}
+	}
 	proposalJSON, err := json.Marshal(proposal)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "failed to encode proposal")
@@ -136,10 +147,6 @@ func (h *Handler) CreateProjectClientChange(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	issueByID := make(map[string]db.Issue, len(openIssues))
-	for _, issue := range openIssues {
-		issueByID[uuidToString(issue.ID)] = issue
-	}
 	actorType, actorID := h.resolveActor(r, userID, uuidToString(project.WorkspaceID))
 	for _, affected := range proposal.Affected {
 		issue, found := issueByID[affected.IssueID]
@@ -235,6 +242,25 @@ func (h *Handler) markIssueNeedsInput(r *http.Request, issue db.Issue, reason, a
 		}
 		updated = next
 	}
+	reason = strings.TrimSpace(reason)
+	if reason != "" {
+		value, err := json.Marshal(reason)
+		if err == nil {
+			if _, err := h.Queries.SetIssueMetadataKey(r.Context(), db.SetIssueMetadataKeyParams{
+				Key:         "impact_reason",
+				Value:       value,
+				ID:          issue.ID,
+				WorkspaceID: issue.WorkspaceID,
+			}); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+				slog.Warn("store client change reason failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+			} else if reloaded, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
+				ID:          issue.ID,
+				WorkspaceID: issue.WorkspaceID,
+			}); err == nil {
+				updated = reloaded
+			}
+		}
+	}
 	prefix := h.getIssuePrefix(r.Context(), issue.WorkspaceID)
 	resp := issueToResponse(updated, prefix)
 	h.fillStatusCategory(r.Context(), updated.WorkspaceID, projectaccess.Hidden{}, &resp)
@@ -246,7 +272,6 @@ func (h *Handler) markIssueNeedsInput(r *http.Request, issue db.Issue, reason, a
 		"creator_id":     uuidToString(issue.CreatorID),
 	})
 
-	reason = strings.TrimSpace(reason)
 	if reason == "" {
 		return
 	}
@@ -271,5 +296,303 @@ func (h *Handler) markIssueNeedsInput(r *http.Request, issue db.Issue, reason, a
 		"issue_assignee_id":   uuidToPtr(updated.AssigneeID),
 		"issue_status":        updated.Status,
 		"issue_revision":      created.IssueRevision,
+	})
+}
+
+func (h *Handler) loadClientChange(w http.ResponseWriter, r *http.Request) (db.ClientChange, db.Project, bool) {
+	workspaceID := h.resolveWorkspaceID(r)
+	changeID, ok := parseUUIDOrBadRequest(w, chi.URLParam(r, "id"), "client change id")
+	if !ok {
+		return db.ClientChange{}, db.Project{}, false
+	}
+	wsUUID, ok := parseUUIDOrBadRequest(w, workspaceID, "workspace id")
+	if !ok {
+		return db.ClientChange{}, db.Project{}, false
+	}
+	row, err := h.Queries.GetClientChange(r.Context(), db.GetClientChangeParams{
+		ID:          changeID,
+		WorkspaceID: wsUUID,
+	})
+	if err != nil {
+		writeError(w, http.StatusNotFound, "client change not found")
+		return db.ClientChange{}, db.Project{}, false
+	}
+	project, err := h.Queries.GetProjectInWorkspace(r.Context(), db.GetProjectInWorkspaceParams{
+		ID:          row.ProjectID,
+		WorkspaceID: wsUUID,
+	})
+	if err != nil {
+		writeError(w, http.StatusNotFound, "project not found")
+		return db.ClientChange{}, db.Project{}, false
+	}
+	if !h.requireProjectVisible(w, r, workspaceID, project.ID, http.StatusNotFound, "project not found") {
+		return db.ClientChange{}, db.Project{}, false
+	}
+	return row, project, true
+}
+
+// ApplyClientChange creates the proposed tasks, returns affected issues to
+// in progress, and marks the change applied.
+func (h *Handler) ApplyClientChange(w http.ResponseWriter, r *http.Request) {
+	row, project, ok := h.loadClientChange(w, r)
+	if !ok {
+		return
+	}
+	if row.Status != "pending" {
+		writeError(w, http.StatusConflict, "client change is not pending")
+		return
+	}
+	userID, ok := requireUserID(w, r)
+	if !ok {
+		return
+	}
+	creatorID, ok := parseUUIDOrBadRequest(w, userID, "user id")
+	if !ok {
+		return
+	}
+	var proposal clientchange.Proposal
+	if err := json.Unmarshal(row.Proposal, &proposal); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to read proposal")
+		return
+	}
+	actorType, actorID := h.resolveActor(r, userID, uuidToString(project.WorkspaceID))
+	for _, task := range proposal.NewTasks {
+		title := strings.TrimSpace(task.Title)
+		if title == "" {
+			continue
+		}
+		if err := h.createProposedIssue(r, project, title, task.SuggestedAssignee, creatorID, actorType, actorID); err != nil {
+			slog.Warn("create proposed issue failed", append(logger.RequestAttrs(r), "error", err, "title", title)...)
+			writeError(w, http.StatusInternalServerError, "failed to create proposed task")
+			return
+		}
+	}
+	for _, affected := range proposal.Affected {
+		issueID, err := util.ParseUUID(affected.IssueID)
+		if err != nil {
+			continue
+		}
+		issue, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
+			ID:          issueID,
+			WorkspaceID: project.WorkspaceID,
+		})
+		if err != nil {
+			continue
+		}
+		h.reopenAffectedIssue(r, issue, actorType, actorID)
+	}
+	updated, err := h.Queries.SetClientChangeStatus(r.Context(), db.SetClientChangeStatusParams{
+		ID:          row.ID,
+		WorkspaceID: row.WorkspaceID,
+		Status:      "applied",
+	})
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to apply client change")
+		return
+	}
+	h.publishClientChange(r, project, updated, actorType, actorID)
+	writeJSON(w, http.StatusOK, clientChangeToResponse(updated))
+}
+
+// DismissClientChange restores affected issue statuses and marks the change dismissed.
+func (h *Handler) DismissClientChange(w http.ResponseWriter, r *http.Request) {
+	row, project, ok := h.loadClientChange(w, r)
+	if !ok {
+		return
+	}
+	if row.Status != "pending" {
+		writeError(w, http.StatusConflict, "client change is not pending")
+		return
+	}
+	userID, ok := requireUserID(w, r)
+	if !ok {
+		return
+	}
+	var proposal clientchange.Proposal
+	if err := json.Unmarshal(row.Proposal, &proposal); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to read proposal")
+		return
+	}
+	actorType, actorID := h.resolveActor(r, userID, uuidToString(project.WorkspaceID))
+	for _, affected := range proposal.Affected {
+		issueID, err := util.ParseUUID(affected.IssueID)
+		if err != nil {
+			continue
+		}
+		issue, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
+			ID:          issueID,
+			WorkspaceID: project.WorkspaceID,
+		})
+		if err != nil {
+			continue
+		}
+		h.restoreDismissedIssue(r, issue, affected.PrevStatus, actorType, actorID)
+	}
+	updated, err := h.Queries.SetClientChangeStatus(r.Context(), db.SetClientChangeStatusParams{
+		ID:          row.ID,
+		WorkspaceID: row.WorkspaceID,
+		Status:      "dismissed",
+	})
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to dismiss client change")
+		return
+	}
+	h.publishClientChange(r, project, updated, actorType, actorID)
+	writeJSON(w, http.StatusOK, clientChangeToResponse(updated))
+}
+
+func (h *Handler) createProposedIssue(r *http.Request, project db.Project, title, suggested string, creatorID pgtype.UUID, actorType, actorID string) error {
+	number, err := h.Queries.IncrementIssueCounter(r.Context(), project.WorkspaceID)
+	if err != nil {
+		return err
+	}
+	assigneeType, assigneeID := h.resolveSuggestedAssignee(r, project.WorkspaceID, suggested)
+	created, err := h.Queries.CreateIssue(r.Context(), db.CreateIssueParams{
+		WorkspaceID:  project.WorkspaceID,
+		Title:        title,
+		Status:       "todo",
+		Priority:     "none",
+		AssigneeType: assigneeType,
+		AssigneeID:   assigneeID,
+		CreatorType:  "member",
+		CreatorID:    creatorID,
+		Position:     0,
+		Number:       number,
+		ProjectID:    project.ID,
+		ID:           dbid.NewV7(),
+	})
+	if err != nil {
+		return err
+	}
+	prefix := h.getIssuePrefix(r.Context(), project.WorkspaceID)
+	resp := issueToResponse(created, prefix)
+	h.fillStatusCategory(r.Context(), created.WorkspaceID, projectaccess.Hidden{}, &resp)
+	h.publish(protocol.EventIssueCreated, uuidToString(project.WorkspaceID), actorType, actorID, map[string]any{
+		"issue": resp,
+	})
+	return nil
+}
+
+func (h *Handler) resolveSuggestedAssignee(r *http.Request, workspaceID pgtype.UUID, suggested string) (pgtype.Text, pgtype.UUID) {
+	suggested = strings.TrimSpace(suggested)
+	if suggested == "" {
+		return pgtype.Text{}, pgtype.UUID{}
+	}
+	if id, err := util.ParseUUID(suggested); err == nil {
+		return pgtype.Text{String: "member", Valid: true}, id
+	}
+	members, err := h.Queries.ListMembersWithUser(r.Context(), workspaceID)
+	if err != nil {
+		return pgtype.Text{}, pgtype.UUID{}
+	}
+	for _, member := range members {
+		if strings.EqualFold(member.UserName, suggested) {
+			return pgtype.Text{String: "member", Valid: true}, member.UserID
+		}
+	}
+	return pgtype.Text{}, pgtype.UUID{}
+}
+
+func (h *Handler) reopenAffectedIssue(r *http.Request, issue db.Issue, actorType, actorID string) {
+	updated := issue
+	if issue.Status != "in_progress" {
+		next, err := h.Queries.UpdateIssueStatus(r.Context(), db.UpdateIssueStatusParams{
+			ID:          issue.ID,
+			Status:      "in_progress",
+			WorkspaceID: issue.WorkspaceID,
+		})
+		if err != nil {
+			slog.Warn("reopen affected issue failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+			return
+		}
+		updated = next
+	}
+	h.clearImpactReason(r, &updated)
+	h.publishIssueUpdated(r, issue, updated, actorType, actorID)
+	h.addSystemComment(r, updated, "Scope updated")
+}
+
+func (h *Handler) restoreDismissedIssue(r *http.Request, issue db.Issue, prevStatus, actorType, actorID string) {
+	updated := issue
+	prevStatus = strings.TrimSpace(prevStatus)
+	if prevStatus != "" && prevStatus != issue.Status && issue.Status == "blocked" {
+		next, err := h.Queries.UpdateIssueStatus(r.Context(), db.UpdateIssueStatusParams{
+			ID:          issue.ID,
+			Status:      prevStatus,
+			WorkspaceID: issue.WorkspaceID,
+		})
+		if err != nil {
+			slog.Warn("restore dismissed issue failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+		} else {
+			updated = next
+		}
+	}
+	h.clearImpactReason(r, &updated)
+	h.publishIssueUpdated(r, issue, updated, actorType, actorID)
+}
+
+func (h *Handler) clearImpactReason(r *http.Request, issue *db.Issue) {
+	if _, err := h.Queries.DeleteIssueMetadataKey(r.Context(), db.DeleteIssueMetadataKeyParams{
+		Key:         "impact_reason",
+		ID:          issue.ID,
+		WorkspaceID: issue.WorkspaceID,
+	}); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		slog.Warn("clear impact reason failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+		return
+	}
+	if reloaded, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
+		ID:          issue.ID,
+		WorkspaceID: issue.WorkspaceID,
+	}); err == nil {
+		*issue = reloaded
+	}
+}
+
+func (h *Handler) publishIssueUpdated(r *http.Request, before, updated db.Issue, actorType, actorID string) {
+	prefix := h.getIssuePrefix(r.Context(), updated.WorkspaceID)
+	resp := issueToResponse(updated, prefix)
+	h.fillStatusCategory(r.Context(), updated.WorkspaceID, projectaccess.Hidden{}, &resp)
+	h.publish(protocol.EventIssueUpdated, uuidToString(updated.WorkspaceID), actorType, actorID, map[string]any{
+		"issue":          resp,
+		"status_changed": before.Status != updated.Status,
+		"prev_status":    before.Status,
+		"creator_type":   updated.CreatorType,
+		"creator_id":     uuidToString(updated.CreatorID),
+	})
+}
+
+func (h *Handler) addSystemComment(r *http.Request, issue db.Issue, content string) {
+	created, err := h.Queries.CreateComment(r.Context(), db.CreateCommentParams{
+		ID:          dbid.NewV7(),
+		IssueID:     issue.ID,
+		WorkspaceID: issue.WorkspaceID,
+		AuthorType:  "system",
+		AuthorID:    pgtype.UUID{Valid: true},
+		Content:     content,
+		Type:        "system",
+	})
+	if err != nil {
+		slog.Warn("client change scope comment failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+		return
+	}
+	comment := created.Comment()
+	h.publish(protocol.EventCommentCreated, uuidToString(issue.WorkspaceID), "system", "", map[string]any{
+		"comment":             commentToResponse(comment, nil, nil),
+		"issue_title":         issue.Title,
+		"issue_assignee_type": textToPtr(issue.AssigneeType),
+		"issue_assignee_id":   uuidToPtr(issue.AssigneeID),
+		"issue_status":        issue.Status,
+		"issue_revision":      created.IssueRevision,
+	})
+}
+
+func (h *Handler) publishClientChange(r *http.Request, project db.Project, row db.ClientChange, actorType, actorID string) {
+	resp := projectToResponse(project)
+	h.fillProjectIssueStats(r.Context(), &resp, project)
+	resp.ResourceCount = h.loadProjectResourceCount(r.Context(), project.ID)
+	h.fillLastAppliedChange(r, &resp, project)
+	h.publish(protocol.EventProjectUpdated, uuidToString(project.WorkspaceID), actorType, actorID, map[string]any{
+		"project":       resp,
+		"client_change": clientChangeToResponse(row),
 	})
 }

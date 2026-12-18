@@ -85,6 +85,7 @@ import type {
   IssueUnread,
   Label,
   Project,
+  ClientChange,
   ProjectProgressDetail,
   ProjectActivityPage,
   ListProjectsResponse,
@@ -1982,6 +1983,44 @@ export const ProjectSchema = z.object({
 export const ArchiveProjectResponseSchema = ProjectSchema.extend({
   paused_autopilot_ids: z.array(z.string()).default([]).catch([]),
 });
+
+export const ClientChangeProposalSchema = z.object({
+  summary: z.string().default("").catch(""),
+  affected: z.array(z.object({
+    issue_id: z.string().default("").catch(""),
+    reason: z.string().default("").catch(""),
+    prev_status: z.string().optional().catch(undefined),
+  }).loose()).default([]).catch([]),
+  new_tasks: z.array(z.object({
+    title: z.string().default("").catch(""),
+    suggested_assignee: z.string().default("").catch(""),
+    reason: z.string().default("").catch(""),
+  }).loose()).default([]).catch([]),
+}).loose();
+
+export const ClientChangeSchema = z.object({
+  id: z.string(),
+  project_id: z.string(),
+  text: z.string().default("").catch(""),
+  status: z.string().default("pending").catch("pending"),
+  proposal: ClientChangeProposalSchema.default({ summary: "", affected: [], new_tasks: [] }).catch({
+    summary: "",
+    affected: [],
+    new_tasks: [],
+  }),
+  created_at: z.string().default("").catch(""),
+  created_by: z.string().nullable().default(null).catch(null),
+}).loose();
+
+export const EMPTY_CLIENT_CHANGE: ClientChange = {
+  id: "",
+  project_id: "",
+  text: "",
+  status: "pending",
+  proposal: { summary: "", affected: [], new_tasks: [] },
+  created_at: "",
+  created_by: null,
+};
 
 export const EMPTY_PROJECT: Project = {
   id: "", workspace_id: "", title: "", description: null, icon: null,

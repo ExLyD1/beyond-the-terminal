@@ -16,6 +16,7 @@ export const projectKeys = {
   // refresh the trend and breakdown.
   progress: (wsId: string, id: string) => [...projectKeys.detail(wsId, id), "progress"] as const,
   activity: (wsId: string, id: string) => [...projectKeys.detail(wsId, id), "activity"] as const,
+  clientChange: (wsId: string, id: string) => [...projectKeys.detail(wsId, id), "client-change"] as const,
 };
 
 // The cached list includes archived projects: it doubles as the id → project
@@ -74,5 +75,14 @@ export function projectSubscriptionOptions(wsId: string, id: string) {
   return queryOptions({
     queryKey: projectKeys.subscription(wsId, id),
     queryFn: () => api.getProjectSubscription(id),
+  });
+}
+
+export function pendingClientChangeOptions(wsId: string, id: string) {
+  return queryOptions({
+    queryKey: projectKeys.clientChange(wsId, id),
+    queryFn: () => api.getPendingClientChange(id),
+    // The other browser has to see a pending proposal without a refresh.
+    refetchInterval: 2000,
   });
 }

@@ -32,6 +32,27 @@ DELETE FROM client_change
 WHERE project_id = sqlc.arg('project_id')
   AND workspace_id = sqlc.arg('workspace_id');
 
+-- name: GetClientChange :one
+SELECT * FROM client_change
+WHERE id = sqlc.arg('id')
+  AND workspace_id = sqlc.arg('workspace_id');
+
+-- name: SetClientChangeStatus :one
+UPDATE client_change
+SET status = sqlc.arg('status')
+WHERE id = sqlc.arg('id')
+  AND workspace_id = sqlc.arg('workspace_id')
+  AND status = 'pending'
+RETURNING *;
+
+-- name: GetLastAppliedClientChange :one
+SELECT text FROM client_change
+WHERE project_id = sqlc.arg('project_id')
+  AND workspace_id = sqlc.arg('workspace_id')
+  AND status = 'applied'
+ORDER BY created_at DESC, id DESC
+LIMIT 1;
+
 -- name: ListOpenProjectIssuesForClientChange :many
 SELECT id, title, status, assignee_type, assignee_id
 FROM issue

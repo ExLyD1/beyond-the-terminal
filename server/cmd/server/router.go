@@ -2735,6 +2735,13 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				})
 			})
 
+			r.Route("/api/client-changes", func(r chi.Router) {
+				r.Route("/{id}", func(r chi.Router) {
+					r.Post("/apply", h.ApplyClientChange)
+					r.Post("/dismiss", h.DismissClientChange)
+				})
+			})
+
 			// Squads
 			r.Route("/api/squads", func(r chi.Router) {
 				r.Get("/", h.ListSquads)

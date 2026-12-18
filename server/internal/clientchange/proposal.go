@@ -24,8 +24,9 @@ type OpenIssue struct {
 
 // AffectedIssue is one issue the change makes outdated.
 type AffectedIssue struct {
-	IssueID string `json:"issue_id"`
-	Reason  string `json:"reason"`
+	IssueID    string `json:"issue_id"`
+	Reason     string `json:"reason"`
+	PrevStatus string `json:"prev_status,omitempty"`
 }
 
 // NewTask is a proposed follow-up issue.

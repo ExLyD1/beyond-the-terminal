@@ -240,6 +240,12 @@ export const BoardCardContent = memo(function BoardCardContent({
         {issue.title}
       </p>
 
+      {issue.status === "blocked" && typeof issue.metadata?.impact_reason === "string" && issue.metadata.impact_reason ? (
+        <p className="mt-1 text-caption text-warning line-clamp-2">
+          {issue.metadata.impact_reason}
+        </p>
+      ) : null}
+
       {showDescription && (() => {
         const preview = descriptionPreview(issue.description!);
         if (!preview) return null;

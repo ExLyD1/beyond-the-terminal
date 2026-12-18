@@ -173,6 +173,34 @@ export interface Project {
   last_applied_change?: string | null;
 }
 
+export interface ClientChangeAffected {
+  issue_id: string;
+  reason: string;
+  prev_status?: string;
+}
+
+export interface ClientChangeNewTask {
+  title: string;
+  suggested_assignee: string;
+  reason: string;
+}
+
+export interface ClientChangeProposal {
+  summary: string;
+  affected: ClientChangeAffected[];
+  new_tasks: ClientChangeNewTask[];
+}
+
+export interface ClientChange {
+  id: string;
+  project_id: string;
+  text: string;
+  status: string;
+  proposal: ClientChangeProposal;
+  created_at: string;
+  created_by: string | null;
+}
+
 export interface ArchiveProjectResponse extends Project {
   /** Autopilots the archive paused because they file into this project. */
   paused_autopilot_ids: string[];

@@ -255,6 +255,10 @@ export type {
   CreateProjectResourceRequest,
   UpdateProjectResourceRequest,
   ListProjectResourcesResponse,
+  ClientChange,
+  ClientChangeProposal,
+  ClientChangeAffected,
+  ClientChangeNewTask,
 } from "./project";
 export type { PinnedItem, PinnedItemType, CreatePinRequest, ReorderPinsRequest } from "./pin";
 export type {

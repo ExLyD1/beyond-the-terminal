@@ -160,6 +160,7 @@ import type {
   StartMikaOnboardingResponse,
   CancelTaskResponse,
   Project,
+  ClientChange,
   ArchiveProjectResponse,
   ProjectProgressDetail,
   ProjectActivityPage,
@@ -447,6 +448,8 @@ import {
   ActiveRuntimeUpdateResponseSchema,
   SearchIssuesResponseSchema,
   ProjectSchema,
+  ClientChangeSchema,
+  EMPTY_CLIENT_CHANGE,
   ArchiveProjectResponseSchema,
   ProjectProgressDetailSchema,
   EMPTY_PROJECT_PROGRESS_DETAIL,
@@ -5428,6 +5431,36 @@ export class ApiClient {
     await this.fetch(`/api/projects/${id}/client-change`, {
       method: "POST",
       body: JSON.stringify({ text }),
+    });
+  }
+
+  async getPendingClientChange(id: string): Promise<ClientChange | null> {
+    try {
+      const raw = await this.fetch<unknown>(`/api/projects/${id}/client-change`);
+      return parseWithFallback(raw, ClientChangeSchema, EMPTY_CLIENT_CHANGE, {
+        endpoint: "GET /api/projects/:id/client-change",
+      });
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return null;
+      throw err;
+    }
+  }
+
+  async applyClientChange(id: string): Promise<ClientChange> {
+    const raw = await this.fetch<unknown>(`/api/client-changes/${id}/apply`, {
+      method: "POST",
+    });
+    return parseWithFallback(raw, ClientChangeSchema, EMPTY_CLIENT_CHANGE, {
+      endpoint: "POST /api/client-changes/:id/apply",
+    });
+  }
+
+  async dismissClientChange(id: string): Promise<ClientChange> {
+    const raw = await this.fetch<unknown>(`/api/client-changes/${id}/dismiss`, {
+      method: "POST",
+    });
+    return parseWithFallback(raw, ClientChangeSchema, EMPTY_CLIENT_CHANGE, {
+      endpoint: "POST /api/client-changes/:id/dismiss",
     });
   }
 

@@ -7,7 +7,7 @@ export {
   useProjectsPagePrefsSync,
   type ProjectsPagePrefs,
 } from "./page-prefs";
-export { projectKeys, projectListOptions, projectDetailOptions, projectSubscriptionOptions } from "./queries";
+export { projectKeys, projectListOptions, projectDetailOptions, projectSubscriptionOptions, pendingClientChangeOptions } from "./queries";
 export {
   useCreateProject,
   useUpdateProject,
@@ -16,6 +16,8 @@ export {
   useRestoreProject,
   useSetProjectSubscription,
   useSubmitClientChange,
+  useApplyClientChange,
+  useDismissClientChange,
   ProjectDeletionOfflineError,
 } from "./mutations";
 export { isProjectArchived, selectableProjects } from "./archive";

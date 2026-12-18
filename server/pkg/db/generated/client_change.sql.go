@@ -95,6 +95,54 @@ func (q *Queries) DismissPendingClientChanges(ctx context.Context, arg DismissPe
 	return err
 }
 
+const getClientChange = `-- name: GetClientChange :one
+SELECT id, workspace_id, project_id, text, created_at, created_by, status, proposal FROM client_change
+WHERE id = $1
+  AND workspace_id = $2
+`
+
+type GetClientChangeParams struct {
+	ID          pgtype.UUID `json:"id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+}
+
+func (q *Queries) GetClientChange(ctx context.Context, arg GetClientChangeParams) (ClientChange, error) {
+	row := q.db.QueryRow(ctx, getClientChange, arg.ID, arg.WorkspaceID)
+	var i ClientChange
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.ProjectID,
+		&i.Text,
+		&i.CreatedAt,
+		&i.CreatedBy,
+		&i.Status,
+		&i.Proposal,
+	)
+	return i, err
+}
+
+const getLastAppliedClientChange = `-- name: GetLastAppliedClientChange :one
+SELECT text FROM client_change
+WHERE project_id = $1
+  AND workspace_id = $2
+  AND status = 'applied'
+ORDER BY created_at DESC, id DESC
+LIMIT 1
+`
+
+type GetLastAppliedClientChangeParams struct {
+	ProjectID   pgtype.UUID `json:"project_id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+}
+
+func (q *Queries) GetLastAppliedClientChange(ctx context.Context, arg GetLastAppliedClientChangeParams) (string, error) {
+	row := q.db.QueryRow(ctx, getLastAppliedClientChange, arg.ProjectID, arg.WorkspaceID)
+	var text string
+	err := row.Scan(&text)
+	return text, err
+}
+
 const getPendingClientChange = `-- name: GetPendingClientChange :one
 SELECT id, workspace_id, project_id, text, created_at, created_by, status, proposal FROM client_change
 WHERE project_id = $1
@@ -171,4 +219,35 @@ func (q *Queries) ListOpenProjectIssuesForClientChange(ctx context.Context, arg 
 		return nil, err
 	}
 	return items, nil
+}
+
+const setClientChangeStatus = `-- name: SetClientChangeStatus :one
+UPDATE client_change
+SET status = $1
+WHERE id = $2
+  AND workspace_id = $3
+  AND status = 'pending'
+RETURNING id, workspace_id, project_id, text, created_at, created_by, status, proposal
+`
+
+type SetClientChangeStatusParams struct {
+	Status      string      `json:"status"`
+	ID          pgtype.UUID `json:"id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+}
+
+func (q *Queries) SetClientChangeStatus(ctx context.Context, arg SetClientChangeStatusParams) (ClientChange, error) {
+	row := q.db.QueryRow(ctx, setClientChangeStatus, arg.Status, arg.ID, arg.WorkspaceID)
+	var i ClientChange
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.ProjectID,
+		&i.Text,
+		&i.CreatedAt,
+		&i.CreatedBy,
+		&i.Status,
+		&i.Proposal,
+	)
+	return i, err
 }
