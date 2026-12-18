@@ -245,6 +245,11 @@ export const BoardCardContent = memo(function BoardCardContent({
           {issue.metadata.impact_reason}
         </p>
       ) : null}
+      {typeof issue.metadata?.scope_note === "string" && issue.metadata.scope_note ? (
+        <p className="mt-1 text-caption text-muted-foreground line-clamp-2">
+          {issue.metadata.scope_note}
+        </p>
+      ) : null}
 
       {showDescription && (() => {
         const preview = descriptionPreview(issue.description!);

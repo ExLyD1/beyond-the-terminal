@@ -508,6 +508,7 @@ func (h *Handler) reopenAffectedIssue(r *http.Request, issue db.Issue, actorType
 		updated = next
 	}
 	h.clearImpactReason(r, &updated)
+	h.setIssueNote(r, &updated, "scope_note", "Scope updated")
 	h.publishIssueUpdated(r, issue, updated, actorType, actorID)
 	h.addSystemComment(r, updated, "Scope updated")
 }
@@ -528,7 +529,36 @@ func (h *Handler) restoreDismissedIssue(r *http.Request, issue db.Issue, prevSta
 		}
 	}
 	h.clearImpactReason(r, &updated)
+	if _, err := h.Queries.DeleteIssueMetadataKey(r.Context(), db.DeleteIssueMetadataKeyParams{
+		Key:         "scope_note",
+		ID:          updated.ID,
+		WorkspaceID: updated.WorkspaceID,
+	}); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		slog.Warn("clear scope note failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(updated.ID))...)
+	}
 	h.publishIssueUpdated(r, issue, updated, actorType, actorID)
+}
+
+func (h *Handler) setIssueNote(r *http.Request, issue *db.Issue, key, note string) {
+	value, err := json.Marshal(note)
+	if err != nil {
+		return
+	}
+	if _, err := h.Queries.SetIssueMetadataKey(r.Context(), db.SetIssueMetadataKeyParams{
+		Key:         key,
+		Value:       value,
+		ID:          issue.ID,
+		WorkspaceID: issue.WorkspaceID,
+	}); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		slog.Warn("store issue note failed", append(logger.RequestAttrs(r), "error", err, "issue_id", uuidToString(issue.ID))...)
+		return
+	}
+	if reloaded, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
+		ID:          issue.ID,
+		WorkspaceID: issue.WorkspaceID,
+	}); err == nil {
+		*issue = reloaded
+	}
 }
 
 func (h *Handler) clearImpactReason(r *http.Request, issue *db.Issue) {
