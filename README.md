@@ -40,3 +40,34 @@ Two browser windows: A = Lena (PM), B = Sara (dev). Two tabs of the same login a
 7. Open **Test with 50 real tenant emails**, assign **Grok Build**, and confirm. Keep the local daemon running. The real Grok agent picks up the task and posts progress in it, live.
 
 Pitch: Your board knows *why* each task exists. When the client changes their mind, everyone sees what's outdated, and the PM re-plans in one click.
+
+- **[Steer a running agent](/providers#steer-a-running-run) →** Reply while it works and the message lands in the current run, not the next one. Claude Code, Codex, Cursor Agent, Grok, Hermes, Kiro, MiniMax Code, Pi, and Antigravity today.
+
+## Supported agent CLIs (31)
+
+Ripplan does not ship a model. It drives the agent CLIs you already have installed and
+authenticated — 31 of them — so switching providers is a dropdown, not a migration. The daemon
+detects every supported CLI on a machine, and different agents in one workspace can use different CLIs.
+
+| Provider | CLI | Provider | CLI |
+| --- | --- | --- | --- |
+| Claude Code | `claude` | OpenAI Codex | `codex` |
+| Cursor Agent | `cursor-agent` | GitHub Copilot CLI | `copilot` |
+| OpenCode | `opencode` | OpenClaw | `openclaw` |
+| Hermes | `hermes` | Pi | `pi` |
+| Antigravity | `agy` | CodeBuddy | `codebuddy` |
+| DevEco Code | `deveco` | Grok | `grok` |
+| Kimi | `kimi` | Kiro CLI | `kiro-cli` |
+| Qoder CLI | `qodercli` | Qoder CN | `qoderclicn` |
+| Qwen Code | `qwen` | QwenPaw | `qwenpaw` |
+| Reasonix | `reasonix` | Trae CLI | `traecli` |
+| DeepSeek Harness | `dsh` | Oh-My-Pi | `omp` |
+| MiniMax Code | `mcode` | Dim | `dim` |
+| Huawei Cloud CodeArts | `codearts` | ZeroClaw | `zeroclaw` |
+| Muse Code | `muse` | Devin CLI | `devin` |
+| Amp | `amp` | Factory Droid | `droid` |
+| ZCode | `zcode` / ZCode Desktop | | |
+
+Gemini CLI is not supported; it was removed from the built-in tools.
+
+See [Supported agent CLIs](#supported-agent-clis-31).
